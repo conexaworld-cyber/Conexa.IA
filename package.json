@@ -1,0 +1,9 @@
+{
+  "name": "conexa-ia-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx http-server public -p 3000",
+    "start": "npx http-server public -p 3000"
+  }
+}
