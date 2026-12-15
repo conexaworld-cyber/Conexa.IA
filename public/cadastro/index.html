@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fafafb">
+  <meta name="description" content="Crie sua conta Conexa IA."><title>Criar conta — Conexa IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-panel">
+      <a class="brand auth-brand" href="/" aria-label="Voltar para Conexa IA"><span class="brand-logo-frame"><img data-brand-logo alt="Conexa"></span><span class="brand-ia">IA</span></a>
+      <div class="auth-content auth-content-compact">
+        <a class="back-link" href="/">← Voltar para o início</a>
+        <span class="auth-kicker">COMECE POR AQUI</span>
+        <h1>Crie sua conta <em>Conexa.</em></h1>
+        <p class="auth-intro">Um novo espaço para descobrir produtos e criar conteúdo começa com você.</p>
+        <form class="auth-form" data-auth-form="register" novalidate>
+          <label for="name">Nome completo</label>
+          <input id="name" name="name" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required>
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+          <label for="password">Crie uma senha</label>
+          <div class="password-wrap"><input id="password" name="password" type="password" placeholder="Pelo menos 8 caracteres" autocomplete="new-password" minlength="8" required><button class="toggle-password" type="button" data-toggle-password aria-label="Mostrar senha">Mostrar</button></div>
+          <label for="confirm-password">Confirme sua senha</label>
+          <input id="confirm-password" name="confirmPassword" type="password" placeholder="Digite a senha novamente" autocomplete="new-password" minlength="8" required>
+          <label class="terms-check"><input name="terms" type="checkbox" required><span>Li e concordo com os <a href="#" data-terms-link>termos de uso</a> e a política de privacidade.</span></label>
+          <button class="button button-dark auth-submit" type="submit">Criar minha conta <span>↗</span></button>
+          <div class="form-feedback" data-feedback aria-live="polite"></div>
+        </form>
+        <p class="auth-switch">Já tem uma conta? <a href="/login/">Entrar</a></p>
+      </div>
+      <div class="auth-foot"><span>© <span data-year></span> Conexa IA</span><a href="/">Voltar ao site</a></div>
+    </section>
+    <aside class="auth-aside">
+      <div class="auth-aside-content">
+        <div class="aside-mark">✧</div>
+        <span class="aside-overline">SEU PRÓXIMO PASSO COMEÇA AQUI</span>
+        <h2>Descubra possibilidades. Transforme ideias em conteúdo.</h2>
+        <p>Uma experiência criada para acompanhar você da escolha do produto até a divulgação.</p>
+        <div class="aside-orbit orbit-1"></div><div class="aside-orbit orbit-2"></div>
+      </div>
+      <div class="auth-aside-caption">CONEXA IA <span>•</span> INTELIGÊNCIA PARA QUEM DIVULGA</div>
+    </aside>
+  </main>
+  <script src="/brand-logo.js"></script><script src="/app.js"></script>
+</body>
+</html>
