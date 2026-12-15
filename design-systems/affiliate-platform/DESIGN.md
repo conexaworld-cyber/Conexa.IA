@@ -1,48 +1,32 @@
 # Conexa IA — Design System
 
-> Initial design direction for OpenDesign prototyping. Tokens are provisional until validated in responsive prototypes.
+> Tokens de interface inspirados na referência Lifemed. A identidade do logotipo é mantida separada e não define a paleta da UI.
 
 ## Brand identity
 
 - Product name: **Conexa IA**.
 - Use the Conexa symbol and wordmark supplied by the product owner.
-- The logo features a connection/link symbol inside a rounded square and a geometric “Conexa” wordmark.
-- Primary visual: lime/neon symbol on a deep petrol-dark background with a light-gray wordmark.
-- Use the supplied monochrome logo variants on light or dark surfaces as appropriate.
-- Do not redraw, distort, recolor or change logo proportions. Request original SVG/PDF vector assets or transparent PNG for production.
+- Preserve the original logo artwork, colors, proportions and spacing. Use the supplied light/dark variant appropriate to the background.
+- Do not redraw, distort, recolor or repurpose logo colors as UI colors.
 - Ignore explanatory copy in the supplied branding board; only the logo artwork and its variants define the requested brand reference.
+- Obtain original SVG/PDF vector assets or transparent PNG for production use when available.
 
-## Brand colors (provisional sampled appearance)
+## Brand asset colors — logo only
 
-| Token | Value | Role |
-|---|---|---|
-| Brand dark | `#101D1B` | Institutional backgrounds and contrast panels |
-| Brand lime | `#D7FF00` | Logo accent, primary action and selective highlights |
-| Brand light | `#D3D5D4` | Wordmark on dark backgrounds |
-| Ink | `#111A18` | Primary text |
-| Background | `#FAFAF9` | Main app canvas |
-| Surface | `#FFFFFF` | Cards and dialogs |
-| Muted surface | `#F2F3F1` | Secondary panels |
-| Border | `#E3E6E3` | Dividers and outlines |
-| Muted text | `#68716D` | Secondary content |
-
-These hex values are approximate visual readings from raster attachments, not official brand specifications. Confirm against original vector/logo assets.
-
-## Brand character
-
-Clear, intelligent, calm, practical, modern and trustworthy. The product should feel like a focused creative workspace, not a noisy marketplace dashboard.
+The lime/neon, deep petrol-dark and light-gray colors visible in the supplied logo artwork belong to the logo asset. **They are not the website or application color palette.** Do not use them for buttons, backgrounds, navigation, cards, links, badges or other interface components.
 
 ## Visual principles
 
 - Minimal editorial hierarchy with generous but purposeful whitespace.
 - Neutral surfaces and precise typography.
 - Product photography and real product imagery take precedence over decoration.
-- Use Conexa lime as the restrained accent; deep petrol-dark can anchor navigation, footer and selected contrast panels.
-- Use high-contrast dark or lime primary actions; lime buttons require dark text and contrast validation.
+- Use soft lavender, blue and pink accents sparingly.
+- Prefer dark, high-contrast primary actions.
 - Dense product information must remain scannable; minimalism must not hide decision-making data.
-- Lifemed is a reference for minimalism and clarity only; do not copy its logo, content, proprietary artwork or exact compositions.
+- Lifemed is the visual reference for the website and application style only; do not copy its logo, content, proprietary artwork or exact compositions.
+- Keep the Conexa logo as a separate brand asset and choose its light/dark variant to preserve legibility.
 
-## Color tokens
+## UI color tokens
 
 | Token | Value | Role |
 |---|---|---|
