@@ -1,33 +1,31 @@
 # Conexa.IA — ECC no GitHub Actions
 
-Este repositório usa o [Everything Claude Code (ECC)](https://github.com/affaan-m/ECC) com o destino **GitHub Copilot CLI**.
+Este repositório integra o [Everything Claude Code (ECC)](https://github.com/affaan-m/ECC) ao **GitHub Copilot CLI**.
 
 ## O que fica instalado
 
-O workflow `.github/workflows/ecc-agent.yml` instala o perfil `developer` do pacote oficial `ecc-universal@2.2.3` e grava os arquivos gerados no próprio Git:
-- `AGENTS.md`
-- agentes personalizados em `.github/agents/`
-- skills em `.github/skills/`
+O workflow `.github/workflows/ecc-agent.yml` obtém o código oficial do ECC no commit fixado `a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad`, instala o perfil `full` para o destino Copilot e grava os arquivos gerados no próprio Git:
+- agentes personalizados em `.github/agents/`;
+- skills em `.github/skills/`;
+- regras convertidas para instruções Copilot em `.github/instructions/ecc/`;
+- helpers necessários sob `.github/ecc/`.
 
-A instalação é repetida nas execuções para corrigir arquivos ausentes ou divergentes. A versão do ECC fica fixada no workflow para que uma mudança upstream não altere o ambiente sem revisão.
+A instalação é repetida nas execuções para reparar arquivos ausentes ou divergentes. O clone do ECC fica no runner temporário; apenas os arquivos gerados são mantidos neste repositório.
 
 ## Execução automática
 
-O workflow roda:
-- em pushes para `main` (exceto alterações apenas nos arquivos gerados);
-- semanalmente, às segundas-feiras;
-- manualmente em **Actions → ECC Copilot Review → Run workflow**.
+O workflow roda em pushes para `main` (exceto alterações apenas nos arquivos gerados), semanalmente às segundas-feiras e manualmente em **Actions → ECC Copilot Review → Run workflow**.
 
 A revisão usa o Copilot CLI e publica o relatório no resumo da execução do GitHub Actions. O job de IA é somente leitura: não recebe permissão para gravar código ou fazer push.
 
 ## Requisitos da conta
 
-O workflow usa o `GITHUB_TOKEN` efêmero com `copilot-requests: write`; não é necessário salvar um PAT ou uma chave de API. A conta proprietária do repositório precisa ter acesso/licença ao GitHub Copilot CLI e a funcionalidade de uso do Copilot CLI em Actions precisa estar habilitada. O consumo é contabilizado conforme a modalidade Copilot da conta.
+O workflow usa o `GITHUB_TOKEN` efêmero com `copilot-requests: write`; não é necessário salvar um PAT ou uma chave de API. A conta proprietária do repositório precisa ter acesso/licença ao GitHub Copilot CLI. O consumo é contabilizado conforme a modalidade Copilot da conta.
 
-## Limitações do destino Copilot
+## Limitações
 
-O adaptador Copilot do ECC disponibiliza agentes e skills no repositório. Os hooks de runtime do ECC são específicos de outros harnesses e não são executados pelo Copilot CLI. O GitHub Actions também não mantém um processo ligado continuamente: cada execução usa um runner temporário e termina ao concluir o job.
+O adaptador Copilot do ECC instala agentes, skills, regras e helpers compatíveis, mas **não instala hooks de runtime nem comandos de slash** que dependem do modelo de eventos de outros harnesses. Cada execução do GitHub Actions usa um runner temporário; a persistência vem dos arquivos versionados neste repositório, não de um processo 24/7.
 
 ## Atualização do ECC
 
-A versão está fixada em `2.2.3` no workflow. Para atualizar, altere a versão em `npm install ecc-universal@...`, revise o diff gerado e faça push para `main`.
+O commit upstream está fixado em `a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad`. Para atualizar, altere `ECC_SOURCE_SHA` no workflow para um commit revisado do repositório oficial e faça push para `main`.
