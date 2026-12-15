@@ -1,97 +1,97 @@
 # Direção visual — Conexa IA
 
-## Identidade da marca
+## Referência visual oficial
 
-O nome do produto é **Conexa IA**. O logo fornecido apresenta símbolo de elo/conexão em quadrado arredondado e wordmark “Conexa”, com variações para fundos claros e escuros. O material anexado contém textos explicativos; considerar somente os logotipos, conforme solicitado.
+O HTML aprovado em `public/index.html` passa a ser a **referência visual principal** da Conexa IA. As demais páginas públicas e futuras telas do workspace devem compartilhar sua linguagem visual. Não voltar automaticamente às propostas antigas baseadas em Lifemed nem misturar dois sistemas visuais.
 
-O logo deve ser usado como ativo de marca independente da paleta da interface. Não redesenhar, deformar, alterar proporções ou recolorir o logo. Usar a variante original compatível com o fundo. Solicitar os arquivos originais (SVG/PDF vetorial ou PNG transparente) antes da implementação de produção.
+A referência define uma estética editorial expressiva, com fundo lavanda, tipografia serifada nos títulos, sans-serif no corpo, acentos laranja, superfícies pretas e claras, atmosfera com luzes difusas, textura sutil, cartões de grande escala e movimento suave.
 
-O link [Behance — Conexa: Building the Next Generation of Connectivity](https://www.behance.net/gallery/235919649/Conexa-Building-the-Next-Generation-of-Connectivity) é referência complementar para o logotipo. Não presumir autorização de uso de ativos hospedados por terceiros.
-
-**Regra fundamental:** as cores amarelo-lima e verde-petróleo observadas no branding pertencem ao logotipo e não devem ser aplicadas ao website, aos componentes ou à interface do produto.
-
-## Objetivo
-
-Criar uma experiência contemporânea, minimalista e sofisticada, que transmita clareza e confiança sem parecer um painel administrativo genérico. A interface deve tornar simples comparar oportunidades e iniciar a produção de conteúdo.
-
-## Referência visual
-
-A Lifemed (site e PDF fornecidos anteriormente) é a referência de linguagem visual para o website e a aplicação. Aproveitar princípios de minimalismo, hierarquia tipográfica, espaço em branco, superfícies claras, blocos discretos e apresentação objetiva. Não copiar logotipo, textos, imagens exclusivas, composição exata, marca ou componentes proprietários da Lifemed.
-
-## Princípios para nossa interface
-
-1. **Clareza primeiro:** toda tela deve responder rapidamente onde o usuário está, o que pode fazer e qual é a próxima ação.
-2. **Minimalismo funcional:** manter respiro, mas não esconder métricas úteis nem obrigar o usuário a abrir vários detalhes para comparar produtos.
-3. **Hierarquia consistente:** títulos objetivos; nomes e imagens dos produtos em primeiro plano; números relevantes com rótulos, unidades e período.
-4. **Neutros como base:** superfícies claras, texto escuro, bordas sutis e cinzas suaves.
-5. **Acentos suaves:** lilás, azul e rosa podem ser usados em pequenos detalhes, gradientes discretos ou elementos decorativos; não colorir cada card ou indicador.
-6. **Ações escuras:** botões primários e CTAs em tons escuros, com contraste e presença visual consistentes.
-7. **Marca separada da UI:** aplicar o logotipo oficial em sua versão adequada ao fundo, sem reutilizar as cores do símbolo como cores de componentes.
-8. **Movimento com propósito:** transições discretas; animação não deve atrasar tarefas frequentes.
-9. **Responsividade real:** Garimpar precisa continuar comparável e legível em celular, não apenas reduzir o layout desktop.
-10. **Acessibilidade:** contraste suficiente, foco visível, áreas de toque adequadas, rótulos explícitos e ausência de dependência exclusiva de cor.
-
-## Aplicação às três abas
-
-### Garimpar
-- Área principal com título curto, resumo da última atualização e ação de atualizar quando permitida.
-- Filtros e ordenação visíveis, podendo recolher-se em painel no celular.
-- Cards com imagem original, nome, preço, demanda, concorrência, comissão e link.
-- Comissão e score em destaque moderado; cada métrica com rótulo e contexto temporal.
-- Fonte, confiança e atualização acessíveis sem poluir o card.
-- Estados vazios, carregamento, falha de atualização e dados incompletos desenhados desde o início.
-
-### Gerar Imagem
-- Área de referência do produto claramente separada das opções criativas.
-- Prompt fácil de editar, estilos apresentados visualmente e botão de geração evidente.
-- Prévia com espaço suficiente para avaliar fidelidade do produto.
-- Ações de gerar novamente, copiar prompt e baixar junto à prévia.
-
-### Gerar Vídeo
-- Fluxo dividido em etapas curtas: produto, estilo, narração/roteiro e geração.
-- Configuração padrão 9:16, 720p, 8 segundos e MP4 mostrada sem exigir configuração avançada.
-- Prévia vertical em destaque, com ações claras para gerar novamente e baixar.
-
-## Tokens visuais da interface
-
-Estes são os tokens da UI e permanecem separados das cores originais do logotipo.
+## Tokens oficiais da interface
 
 | Token | Valor | Uso |
 |---|---|---|
-| Background | `#FAFAFB` | Fundo geral |
-| Surface | `#F2F2F4` | Cards e painéis discretos |
-| Surface elevated | `#FFFFFF` | Superfícies em primeiro plano |
-| Text | `#17171A` | Texto principal |
-| Muted | `#686873` | Texto secundário |
-| Border | `#E6E6EA` | Divisórias e contornos |
-| Accent lavender | `#BCA8F5` | Acentos suaves |
-| Accent blue | `#91A7F5` | Acentos e gradientes |
-| Accent pink | `#E9B9DE` | Acentos decorativos |
-| Primary action | `#17171A` | Botões principais e CTA |
+| Background | `#DAC9DF` | Fundo principal lavanda |
+| Accent | `#FF4500` | Acentos, estados de destaque e detalhes |
+| Dark surface | `#111111` | Cartões e superfícies escuras |
+| Primary text | `#17171A` | Texto principal |
+| Secondary text | `#495C7A` | Texto secundário sobre fundo claro |
+| Light text | `#FFFFFF` | Texto sobre superfícies escuras |
+| Border light | `rgba(23,23,26,.16)` | Divisórias e contornos sutis |
 
-## Tipografia e componentes
+## Tipografia
 
-- Preferir uma sans-serif contemporânea, de alta legibilidade, com poucos pesos.
-- Usar títulos com escala expressiva, mas sem competir com os produtos.
-- Evitar sombras pesadas, bordas grossas, excesso de pills e excesso de gradientes.
-- Botões primários escuros; ações secundárias discretas.
-- Cards com espaçamento interno consistente e alinhamento rigoroso de números.
-- Ícones simples e consistentes.
-- Logotipo em arquivo original e variante apropriada ao fundo, sem recolorização.
+- **Inter** para corpo, navegação, labels, botões e dados.
+- **Playfair Display** para títulos expressivos e chamadas editoriais.
+- Títulos com peso moderado, entrelinha compacta e uso pontual de itálico.
+- Dados numéricos devem permanecer legíveis e alinhados; não sacrificar clareza por estilo.
 
-## Navegação
+## Linguagem visual e movimento
 
-Em mobile, manter as três áreas principais na barra inferior fixa: **Garimpar**, **Gerar Imagem** e **Gerar Vídeo**. Em desktop, adaptar a navegação à largura da tela, preservando os mesmos nomes, ordem e hierarquia.
+- Fundo lavanda `#DAC9DF` como base da experiência pública.
+- Acentos laranja `#FF4500`, inclusive em halos e detalhes interativos.
+- Cartões alternando superfícies laranja e preto, conforme a hierarquia de cada seção.
+- Gradientes radiais e formas luminosas desfocadas como elementos atmosféricos.
+- Textura de ruído discreta, sem prejudicar legibilidade.
+- Entradas progressivas com `IntersectionObserver`, flutuação lenta de elementos decorativos e parallax sutil.
+- Navegação fixa que reduz sua altura e recebe transparência/desfoque ao rolar.
+- Respeitar `prefers-reduced-motion`; movimentos decorativos não podem bloquear conteúdo ou interação.
+- Manter o mesmo caráter no mobile, reorganizando os blocos sem substituir a direção visual.
 
-## Processo com OpenDesign
+## Aplicação por área
 
-Antes de implementar componentes visuais importantes:
+### Landing page
+Seguir diretamente o HTML aprovado em `public/index.html`. Preservar composição, paleta, tipografia, gradientes, cartões, animações e ritmo editorial. Alterar textos, links e conteúdo funcional somente quando necessário para a Conexa IA.
 
-1. Abrir um brief com objetivo, público, fluxo e critérios de aceite.
-2. Criar ou atualizar o design system da interface Conexa IA no OpenDesign, mantendo separados os tokens de UI e o ativo de marca.
-3. Prototipar a landing page, login e cadastro; depois as três abas, começando por Garimpar.
-4. Avaliar desktop e mobile, estados vazios e estados de erro.
-5. Revisar clareza dos dados e hierarquia de ações.
-6. Registrar decisões aprovadas neste repositório e só então levar o design para implementação.
+### Login, cadastro e recuperação
+Usar o mesmo fundo lavanda, Inter + Playfair Display, detalhes laranja, superfícies escuras e halos atmosféricos. Formulários devem continuar legíveis e simples, sem reintroduzir a paleta anterior.
 
-O resultado final deve ter identidade própria. A Lifemed orienta o estilo do website e da aplicação; o logotipo Conexa identifica a marca, sem determinar as cores da interface.
+### Workspace — Garimpar, Gerar Imagem e Gerar Vídeo
+Aplicar a mesma linguagem visual ao produto interno, adaptando a intensidade decorativa à tarefa:
+- Manter a paleta e tipografia oficiais.
+- Usar cartões pretos/laranja como superfícies de destaque, não como decoração indiscriminada.
+- Preservar espaço e hierarquia para imagens de produtos, filtros e métricas.
+- Priorizar contraste, leitura rápida e comparação de dados.
+- Navegação principal deve identificar claramente Garimpar, Gerar Imagem e Gerar Vídeo.
+- No mobile, reorganizar controles e cartões em coluna, sem rolagem horizontal para comparar métricas.
+
+### Garimpar
+- Produtos, imagens e métricas são o conteúdo central.
+- Filtros e ordenação precisam ser fáceis de localizar.
+- Vendas, comissão, concorrência e score só podem aparecer quando houver fonte válida; identificar período, origem e atualização.
+- Estados vazio, carregando, erro e dados incompletos devem usar a mesma linguagem visual.
+
+### Gerar Imagem e Gerar Vídeo
+- Preservar a identidade visual sem competir com a prévia do conteúdo.
+- Separar claramente produto de origem, prompt, parâmetros e resultado.
+- Ações primárias em superfície escura; acentos laranja para foco e status.
+- Respeitar a fidelidade da imagem original do produto.
+
+## Identidade do logotipo
+
+O logotipo Conexa é um ativo independente. Preservar arquivo, proporções, cores e variantes originais; não recolorir nem deformar. As cores próprias do logo não definem a paleta da interface. Não usar o logo como fonte de tokens de UI.
+
+## Acessibilidade e responsividade
+
+- Contraste suficiente em lavanda, laranja e superfícies pretas.
+- Foco visível e labels associados a todos os campos.
+- Áreas de toque confortáveis.
+- Não depender apenas de cor para estados.
+- Suporte a movimento reduzido.
+- Validar larguras mobile, tablet e desktop.
+- Em telas de dados, manter métricas comparáveis sem overflow horizontal.
+
+## Integridade do produto
+
+- Nunca inventar dados de vendas, comissão, preço, concorrência ou popularidade.
+- Distinguir dados oficiais, observados, estimados, indisponíveis e desatualizados.
+- A integração oficial Shopee continua sendo a fonte prioritária quando autorizada.
+- Não afirmar que login, cadastro ou geração de mídia funcionam enquanto os respectivos serviços não estiverem implementados.
+
+## Processo de implementação
+
+1. Usar `public/index.html` como referência visual aprovada.
+2. Manter tokens compartilhados em `public/reference-design.css` e neste documento.
+3. Adaptar as telas existentes sem misturar folhas de estilo antigas.
+4. Criar o workspace e suas três áreas sob esta direção visual, começando por Garimpar.
+5. Validar desktop, tablet, mobile, acessibilidade e estados de dados.
+6. Manter alterações em branch de preview até validação do responsável pelo produto.
