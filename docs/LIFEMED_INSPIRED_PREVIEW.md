@@ -1,6 +1,6 @@
-# Preview Conexa IA — linguagem visual Lifemed
+# Preview Luminar — linguagem visual Lifemed
 
-Esta branch adapta a página inicial da Conexa IA para uma composição inspirada na referência pública Lifemed: hero em dois painéis, tipografia editorial, bastante espaço em branco, navegação curta por módulos e faixas abstratas em cores suaves. A implementação utiliza componentes, ilustrações e textos próprios da Conexa IA.
+Esta branch adapta a página inicial da Luminar para uma composição inspirada na referência pública Lifemed: hero em dois painéis, tipografia editorial, bastante espaço em branco, navegação curta por módulos e faixas abstratas em cores suaves. A implementação utiliza componentes, ilustrações e textos próprios da Luminar.
 
 ## Conteúdo adaptado
 - Plataforma para afiliados Shopee
