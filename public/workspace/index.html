@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/workspace/styles.css">
 </head>
 <body>
+  <div class="auth-gate" id="auth-gate" role="status">Validando sua sessão Luminar...</div>
   <div class="app-shell">
     <header class="topbar">
       <nav class="primary-nav" aria-label="Navegação principal">
@@ -38,7 +39,7 @@
         <button class="icon-button" type="button" aria-label="Notificações indisponíveis" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
         </button>
-        <div class="user-avatar" aria-label="Prévia da conta">L</div>
+        <button class="user-avatar" type="button" data-sign-out aria-label="Sair da conta Luminar" title="Sair">L</button>
       </div>
     </header>
 
@@ -48,6 +49,10 @@
       </section>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="/supabase-config.js"></script>
+  <script src="/auth-client.js"></script>
+  <script src="/workspace/auth-guard.js"></script>
   <script src="/workspace/app.js"></script>
 </body>
 </html>
