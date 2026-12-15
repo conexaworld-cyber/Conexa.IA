@@ -1,255 +1,328 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbfbfc">
-  <meta name="description" content="Conexa IA: encontre oportunidades na Shopee e transforme produtos em imagens e vídeos para divulgar.">
-  <title>Conexa IA — Descobrir. Criar. Divulgar.</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#DAC9DF">
+  <meta name="description" content="Conexa IA: encontre oportunidades na Shopee, compare sinais de demanda e comissão e crie imagens e vídeos para divulgar.">
+  <title>Conexa IA | Garimpe produtos. Crie conteúdo.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/lifemed-preview.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/conexa-landing.css">
 </head>
-<body class="marketing-page lm-page">
-  <header class="lm-header">
-    <div class="lm-container lm-nav">
-      <a class="lm-brand" href="/" aria-label="Conexa IA — início">
-        <span class="lm-logo"><img data-brand-logo alt="Conexa"></span><span class="lm-brand-suffix">IA</span>
-      </a>
-      <nav class="lm-main-nav" aria-label="Navegação principal">
-        <a href="#plataforma">Plataforma</a>
-        <a href="#solucoes">Soluções</a>
-        <a href="#transparencia">Transparência</a>
-      </nav>
-      <div class="lm-nav-actions">
-        <a class="lm-login" href="/login/">Entrar</a>
-        <a class="lm-button lm-button-dark" href="/cadastro/">Começar agora <span aria-hidden="true">↗</span></a>
+<body>
+  <div class="min-h-screen bg-[#DAC9DF] text-slate-900 selection:bg-[#FF4500] selection:text-white font-['Inter',_sans-serif]">
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <nav id="main-nav" class="main-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-8">
+      <div class="container mx-auto px-6 flex items-center justify-between">
+        <a href="/" id="nav-logo-link" class="brand-link flex items-center gap-2" aria-label="Conexa IA — página inicial">
+          <span class="brand-logo"><img data-brand-logo alt="Conexa"></span>
+          <span class="brand-suffix">IA</span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#garimpar" class="nav-link text-sm transition-colors duration-300">Garimpar</a>
+          <a href="#criacao" class="nav-link text-sm transition-colors duration-300">Criação</a>
+          <a href="#fluxo" class="nav-link text-sm transition-colors duration-300">Como funciona</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-6">
+          <a href="/login/" class="nav-link text-sm transition-colors duration-300">Entrar</a>
+          <a href="/cadastro/" class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium bg-slate-900 text-white hover:scale-105 hover:bg-slate-800 transition-all duration-300">
+            Começar <span class="ml-2" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <button class="mobile-menu-button md:hidden" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle>
+          <span></span><span></span>
+        </button>
       </div>
-      <button class="lm-menu-button" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle>
-        <span></span><span></span>
-      </button>
-    </div>
-    <nav class="lm-mobile-nav" data-mobile-menu hidden aria-label="Navegação móvel">
-      <a href="#plataforma">Plataforma</a>
-      <a href="#solucoes">Soluções</a>
-      <a href="#transparencia">Transparência</a>
-      <a href="/login/">Entrar</a>
-      <a href="/cadastro/">Começar agora</a>
+      <div class="mobile-menu md:hidden" data-mobile-menu hidden>
+        <a href="#garimpar">Garimpar</a>
+        <a href="#criacao">Criação</a>
+        <a href="#fluxo">Como funciona</a>
+        <a href="/login/">Entrar</a>
+        <a href="/cadastro/">Criar minha conta</a>
+      </div>
     </nav>
-  </header>
 
-  <main>
-    <section class="lm-hero">
-      <div class="lm-container lm-hero-grid">
-        <div class="lm-art" aria-label="Arte abstrata em faixas de cores suaves">
-          <div class="lm-art-grain"></div>
-          <div class="lm-art-glow lm-glow-one"></div>
-          <div class="lm-art-glow lm-glow-two"></div>
-          <svg class="lm-ribbons" viewBox="0 0 900 760" role="img" aria-label="Faixas abstratas em movimento">
-            <defs>
-              <linearGradient id="lmRibbonA" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#8EA8FF"/>
-                <stop offset="48%" stop-color="#B5A0F2"/>
-                <stop offset="100%" stop-color="#F2B7DF"/>
-              </linearGradient>
-              <linearGradient id="lmRibbonB" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#D9D4FF"/>
-                <stop offset="46%" stop-color="#9BC4FA"/>
-                <stop offset="100%" stop-color="#F6C4DF"/>
-              </linearGradient>
-              <linearGradient id="lmRibbonC" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#BDA9F3"/>
-                <stop offset="55%" stop-color="#91B9F5"/>
-                <stop offset="100%" stop-color="#EFC4E7"/>
-              </linearGradient>
-              <filter id="lmSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="17"/>
-              </filter>
-            </defs>
-            <path d="M-80 500 C120 420 210 80 430 115 C620 145 540 420 740 430 C860 438 930 315 1000 235" fill="none" stroke="#8D9DF6" stroke-width="90" opacity=".16" filter="url(#lmSoftShadow)"/>
-            <path d="M-100 475 C115 388 198 92 420 118 C620 142 544 408 741 423 C866 433 925 310 1000 226" fill="none" stroke="url(#lmRibbonA)" stroke-width="30" stroke-linecap="round" opacity=".96"/>
-            <path d="M-105 523 C100 458 248 168 440 190 C620 210 574 480 777 491 C890 498 936 387 1010 310" fill="none" stroke="url(#lmRibbonB)" stroke-width="18" stroke-linecap="round" opacity=".84"/>
-            <path d="M-80 425 C120 342 225 10 470 55 C670 91 600 356 780 365 C885 370 940 280 1000 200" fill="none" stroke="url(#lmRibbonC)" stroke-width="11" stroke-linecap="round" opacity=".7"/>
-            <path d="M-100 555 C85 505 245 270 428 278 C608 286 630 530 810 546 C900 552 955 478 1020 407" fill="none" stroke="#D9CBFB" stroke-width="8" stroke-linecap="round" opacity=".82"/>
+    <main>
+      <!-- HERO: conceito visual de atmosfera, luz e tipografia editorial -->
+      <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20 bg-[#DAC9DF] hero-section">
+        <div class="absolute inset-0 z-0 pointer-events-none select-none" aria-hidden="true">
+          <div class="absolute inset-0 opacity-60 mix-blend-screen hero-atmosphere"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#DAC9DF] z-10"></div>
+        </div>
+
+        <div class="absolute -left-[5%] top-[-10%] w-[60vw] md:w-[45vw] max-w-[800px] z-10 pointer-events-none opacity-60 animate-float-left" aria-hidden="true">
+          <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto blur-3xl">
+            <path d="M800 400C800 620.914 620.914 800 400 800C179.086 800 0 620.914 0 400C0 179.086 179.086 0 400 0C620.914 0 800 179.086 800 400Z" fill="url(#paint0_radial_left)"></path>
+            <defs><radialGradient id="paint0_radial_left" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 400) rotate(90) scale(400)"><stop stop-color="#FFB3BA" stop-opacity="0.6"></stop><stop offset="1" stop-color="#DAC9DF" stop-opacity="0"></stop></radialGradient></defs>
           </svg>
-          <div class="lm-art-index"><span>CONEXA IA</span><span>01 — 03</span></div>
-          <div class="lm-art-caption">INTELIGÊNCIA PARA QUEM DIVULGA</div>
         </div>
 
-        <div class="lm-hero-copy">
-          <div class="lm-eyebrow"><span></span> Plataforma para afiliados Shopee</div>
-          <h1>Descubra o produto.<br><em>Crie o próximo conteúdo.</em></h1>
-          <p class="lm-hero-intro">Da pesquisa de oportunidades à criação de imagens e vídeos, a Conexa IA conecta as etapas do trabalho de quem divulga produtos na Shopee.</p>
-          <div class="lm-hero-actions">
-            <a class="lm-button lm-button-dark" href="/cadastro/">Conhecer a Conexa <span aria-hidden="true">↗</span></a>
-            <a class="lm-text-action" href="#plataforma">Explorar plataforma <span aria-hidden="true">↓</span></a>
-          </div>
-          <div class="lm-module-switch" aria-label="Áreas da plataforma">
-            <a class="lm-module-pill is-active" href="#garimpar"><span>01</span> Garimpar</a>
-            <a class="lm-module-pill" href="#imagem"><span>02</span> Gerar Imagem</a>
-            <a class="lm-module-pill" href="#video"><span>03</span> Gerar Vídeo</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="lm-platform-intro" id="plataforma">
-      <div class="lm-container">
-        <div class="lm-section-kicker">A PLATAFORMA</div>
-        <div class="lm-intro-grid">
-          <h2>Uma jornada conectada.<br><em>Da oportunidade à divulgação.</em></h2>
-          <p>Em vez de alternar entre várias ferramentas, você encontra em um só lugar o que precisa para avaliar um produto e preparar seu conteúdo de divulgação.</p>
-        </div>
-        <div class="lm-platform-rail">
-          <div class="lm-rail-item"><span>01</span><strong>Descobrir</strong><small>Encontre produtos para analisar.</small></div>
-          <div class="lm-rail-line"></div>
-          <div class="lm-rail-item"><span>02</span><strong>Escolher</strong><small>Compare os sinais disponíveis.</small></div>
-          <div class="lm-rail-line"></div>
-          <div class="lm-rail-item"><span>03</span><strong>Criar</strong><small>Prepare conteúdo para divulgar.</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="lm-solution lm-garimpar-section" id="garimpar">
-      <div class="lm-container lm-solution-grid">
-        <div class="lm-product-copy">
-          <div class="lm-section-kicker"><span class="lm-number">01</span> GARIMPAR</div>
-          <h2>Escolha melhor<br>o que divulgar.</h2>
-          <p>Organize produtos da Shopee e avalie os sinais que ajudam a reconhecer uma oportunidade: demanda, comissão, preço e concorrência, sempre com indicação da origem dos dados.</p>
-          <a class="lm-outline-link" href="/cadastro/">Conhecer o Garimpar <span>↗</span></a>
-          <div class="lm-feature-list">
-            <div><span>01</span><p><b>Pesquisa organizada</b><small>Explore produtos e categorias em uma experiência única.</small></p></div>
-            <div><span>02</span><p><b>Critérios comparáveis</b><small>Visualize comissão, preço e sinais de demanda quando disponíveis.</small></p></div>
-            <div><span>03</span><p><b>Dados transparentes</b><small>Saiba a fonte, o período e a atualização de cada indicador.</small></p></div>
-          </div>
+        <div class="absolute -right-[5%] bottom-[-10%] w-[55vw] md:w-[40vw] max-w-[700px] z-10 pointer-events-none opacity-50 animate-float-right" aria-hidden="true">
+          <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto blur-3xl">
+            <path d="M800 400C800 620.914 620.914 800 400 800C179.086 800 0 620.914 0 400C0 179.086 179.086 0 400 0C620.914 0 800 179.086 800 400Z" fill="url(#paint0_radial_right)"></path>
+            <defs><radialGradient id="paint0_radial_right" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 400) rotate(90) scale(400)"><stop stop-color="#FF4500" stop-opacity="0.22"></stop><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.4"></stop><stop offset="1" stop-color="#DAC9DF" stop-opacity="0"></stop></radialGradient></defs>
+          </svg>
         </div>
 
-        <div class="lm-product-stage">
-          <div class="lm-browser-card">
-            <div class="lm-browser-bar"><span></span><span></span><span></span><small>conexa.ai / garimpar</small></div>
-            <div class="lm-app-top">
-              <div class="lm-app-brand"><i>c</i><span>conexa <small>workspace</small></span></div>
-              <span class="lm-app-status"><i></i> Prévia da plataforma</span>
-            </div>
-            <div class="lm-app-heading"><div><small>GARIMPAR · SHOPEE</small><h3>Encontre sua próxima oportunidade.</h3></div><span class="lm-app-avatar">C</span></div>
-            <div class="lm-app-search"><span>⌕</span> Buscar por produto ou categoria <kbd>⌘ K</kbd></div>
-            <div class="lm-app-filters"><span class="selected">Destaques</span><span>Categoria</span><span>Faixa de preço</span><span>Comissão</span></div>
-            <div class="lm-data-state">
-              <div class="lm-state-symbol">⌕</div>
-              <b>Conectando à fonte oficial da Shopee</b>
-              <p>Os indicadores reais serão exibidos após a liberação e validação da Open API.</p>
-              <span>SEM DADOS FICTÍCIOS · INTEGRAÇÃO EM PREPARAÇÃO</span>
-            </div>
-            <div class="lm-app-bottom"><span>Fonte de dados</span><b>API oficial · aguardando autorização</b></div>
-          </div>
-          <div class="lm-floating-note"><span class="lm-note-icon">✳</span><span><b>Oportunidades com contexto</b><small>Demanda · comissão · concorrência</small></span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="lm-solution lm-creation-section" id="solucoes">
-      <div class="lm-container">
-        <div class="lm-section-kicker">SOLUÇÕES DE CONTEÚDO</div>
-        <div class="lm-solution-heading">
-          <h2>Do produto escolhido<br><em>à ideia pronta para compartilhar.</em></h2>
-          <p>Depois de encontrar um produto, a Conexa IA ajuda a transformar a escolha em material criativo para os canais de divulgação.</p>
-        </div>
-
-        <article class="lm-feature-row" id="imagem">
-          <div class="lm-feature-visual lm-image-visual">
-            <div class="lm-image-window">
-              <div class="lm-image-window-top"><span>CONEXA STUDIO</span><span>IMAGEM · 02</span></div>
-              <div class="lm-image-scene">
-                <div class="lm-scene-halo"></div>
-                <div class="lm-scene-object"><span>✧</span></div>
-                <div class="lm-scene-platform"></div>
-                <div class="lm-scene-caption">PRODUCT / STUDIO</div>
+        <div class="container mx-auto px-6 relative z-20 text-center flex flex-col items-center justify-center h-full">
+          <div id="hero-content-wrapper" class="max-w-5xl mx-auto">
+            <div class="reveal">
+              <div class="hero-kicker mb-7 inline-flex items-center gap-3 rounded-full border border-slate-900/15 bg-white/30 backdrop-blur-sm px-5 py-2 text-[10px] md:text-xs uppercase tracking-[.22em] text-slate-700">
+                <span class="h-2 w-2 rounded-full bg-[#FF4500] shadow-[0_0_0_5px_rgba(255,69,0,.12)]"></span>
+                Inteligência para afiliados Shopee
               </div>
-              <div class="lm-image-window-bottom"><span>Estilo</span><b>Fotografia de produto</b><span class="lm-window-action">Prévia conceitual ↗</span></div>
+              <h1 class="text-5xl md:text-7xl lg:text-8xl font-medium leading-[1.06] tracking-tight mb-7 font-serif relative">
+                Garimpe produtos.<br>
+                <span class="italic font-light text-slate-800">Crie conteúdo que conecta.</span>
+              </h1>
             </div>
-          </div>
-          <div class="lm-feature-description">
-            <div class="lm-feature-index">02 / GERAR IMAGEM</div>
-            <h3>Imagens que apresentam<br>o produto com intenção.</h3>
-            <p>Crie peças promocionais a partir de uma imagem de referência, explorando cenários, estilos e composições para valorizar o produto sem descaracterizá-lo.</p>
-            <ul><li>Escolha o estilo visual.</li><li>Descreva a composição desejada.</li><li>Revise e refine o resultado.</li></ul>
-            <span class="lm-coming">MÓDULO EM DESENVOLVIMENTO</span>
-          </div>
-        </article>
 
-        <article class="lm-feature-row lm-feature-row-reverse" id="video">
-          <div class="lm-feature-visual lm-video-visual">
-            <div class="lm-video-composition">
-              <div class="lm-video-orbit orbit-one"></div><div class="lm-video-orbit orbit-two"></div>
-              <div class="lm-phone">
-                <div class="lm-phone-camera"></div>
-                <div class="lm-phone-screen"><div class="lm-phone-shape"></div><span class="lm-phone-play">▶</span><small>YOUR PRODUCT<br>IN MOTION</small></div>
+            <div class="reveal" style="transition-delay: 180ms;">
+              <p class="text-base md:text-lg text-slate-700 max-w-2xl mx-auto mb-10 font-light tracking-wide leading-relaxed">
+                Encontre oportunidades na Shopee, compare os sinais disponíveis e transforme produtos em imagens e vídeos para divulgar — tudo em um só lugar.
+              </p>
+            </div>
+
+            <div class="reveal flex flex-col items-center gap-6" style="transition-delay: 360ms;">
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <a href="#garimpar" class="hero-primary inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-medium bg-slate-900 text-white hover:scale-105 hover:bg-slate-800 transition-all duration-300">
+                  Explorar a plataforma <span aria-hidden="true">↗</span>
+                </a>
+                <a href="/cadastro/" class="hero-secondary inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-medium border border-slate-900/20 bg-white/25 text-slate-900 hover:bg-white/55 transition-all duration-300">
+                  Criar minha conta
+                </a>
               </div>
-              <div class="lm-video-tag">9:16 <span>FORMATO VERTICAL</span></div>
+
+              <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] md:text-xs text-slate-600 uppercase tracking-[.18em] mt-7 font-mono">
+                <span id="current-time" aria-live="off">--:--</span>
+                <span class="w-px h-3 bg-slate-400/70"></span>
+                <span>Descobrir · Criar · Divulgar</span>
+              </div>
             </div>
           </div>
-          <div class="lm-feature-description">
-            <div class="lm-feature-index">03 / GERAR VÍDEO</div>
-            <h3>Vídeos curtos para<br>contar melhor a história.</h3>
-            <p>Prepare roteiros e vídeos verticais para demonstrar produtos, criar contexto e apresentar benefícios com mais movimento.</p>
-            <ul><li>Escolha um estilo de apresentação.</li><li>Edite o roteiro e a narração.</li><li>Visualize antes de compartilhar.</li></ul>
-            <span class="lm-coming">MÓDULO EM DESENVOLVIMENTO</span>
+        </div>
+
+        <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-[9px] uppercase tracking-[.22em] text-slate-600/80">
+          <span>Role para explorar</span><span class="scroll-cue" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- VALUE: adaptação do manifesto editorial -->
+      <section id="fluxo" class="py-28 md:py-36 relative">
+        <div class="container mx-auto px-6">
+          <div class="max-w-4xl mx-auto text-center reveal">
+            <span class="section-kicker">Uma jornada conectada</span>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl leading-tight text-slate-900 mt-6 mb-10 font-serif">
+              Da descoberta do produto à criação de conteúdo.
+            </h2>
+            <p class="text-lg md:text-2xl text-slate-700/80 leading-relaxed font-light max-w-3xl mx-auto">
+              Menos tempo alternando entre ferramentas. Mais clareza para escolher o que divulgar e mais liberdade para apresentar cada produto do seu jeito.
+            </p>
           </div>
-        </article>
-      </div>
-    </section>
 
-    <section class="lm-process">
-      <div class="lm-container">
-        <div class="lm-section-kicker">COMO FUNCIONA</div>
-        <div class="lm-process-heading"><h2>Menos etapas desconectadas.<br><em>Mais continuidade.</em></h2><p>Um fluxo simples para acompanhar o trabalho do afiliado: encontrar, avaliar e criar.</p></div>
-        <div class="lm-process-grid">
-          <article><span>01</span><div class="lm-process-icon">⌕</div><h3>Analise</h3><p>Explore produtos e reúna os indicadores disponíveis para entender cada oportunidade.</p></article>
-          <article><span>02</span><div class="lm-process-icon">◇</div><h3>Selecione</h3><p>Compare os critérios e escolha o produto que faz sentido para sua estratégia.</p></article>
-          <article><span>03</span><div class="lm-process-icon">✧</div><h3>Crie</h3><p>Transforme a seleção em imagens e vídeos para apresentar o produto.</p></article>
+          <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center capability-list">
+            <div class="reveal capability-item font-semibold text-sm md:text-base tracking-[.2em]">DEMANDA</div>
+            <div class="reveal capability-item font-semibold text-sm md:text-base tracking-[.2em]" style="transition-delay: 100ms;">COMISSÃO</div>
+            <div class="reveal capability-item font-semibold text-sm md:text-base tracking-[.2em]" style="transition-delay: 200ms;">CONCORRÊNCIA</div>
+            <div class="reveal capability-item font-semibold text-sm md:text-base tracking-[.2em]" style="transition-delay: 300ms;">CONTEÚDO</div>
+          </div>
+          <p class="text-center text-[10px] uppercase tracking-[.18em] text-slate-600/75 mt-10">Indicadores exibidos conforme disponibilidade e validação das fontes oficiais.</p>
+        </div>
+      </section>
+
+      <!-- MODULES: dois painéis grandes como no layout de referência; três módulos de produto -->
+      <section id="garimpar" class="py-28 md:py-40 relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+          <div class="reveal mb-20 md:mb-28">
+            <span class="section-kicker block text-center">O ecossistema Conexa</span>
+            <h2 class="text-5xl md:text-7xl text-center font-serif mt-5">
+              Escolha com clareza.<br>
+              <span class="italic">Crie com intenção.</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            <article class="parallax-card-down">
+              <div class="reveal module-card module-card-orange rounded-3xl p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-2xl transition-all duration-500 group">
+                <div class="flex justify-between items-start">
+                  <div class="module-icon module-icon-dark w-12 h-12 rounded-full flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
+                    <iconify-icon icon="lucide:search" class="text-2xl"></iconify-icon>
+                  </div>
+                  <span class="module-number border border-black/20 px-3 py-1 rounded-full text-sm">01</span>
+                </div>
+
+                <div>
+                  <span class="module-overline">ENCONTRE OPORTUNIDADES</span>
+                  <h3 class="text-4xl md:text-5xl text-black mb-5 leading-none tracking-tight font-serif">Garimpar<br>produtos.</h3>
+                  <p class="text-black/75 text-base md:text-lg leading-relaxed max-w-sm">
+                    Explore produtos da Shopee e avalie sinais de demanda, comissão e concorrência para decidir melhor o que divulgar.
+                  </p>
+                  <div class="module-tags mt-8 flex flex-wrap gap-2">
+                    <span>Produtos</span><span>Filtros</span><span>Oportunidades</span>
+                  </div>
+                </div>
+
+                <div class="w-full h-px bg-black/15 mt-9"></div>
+                <div class="flex items-center justify-between text-xs text-black/65"><span>PRIMEIRO PASSO</span><span>GARIMPAR ↗</span></div>
+              </div>
+            </article>
+
+            <article class="parallax-card-up md:mt-24">
+              <div class="reveal module-card module-card-dark rounded-3xl p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-2xl transition-all duration-500 group" style="transition-delay: 150ms;">
+                <div class="flex justify-between items-start">
+                  <div class="module-icon module-icon-light w-12 h-12 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                    <iconify-icon icon="lucide:sparkles" class="text-white text-2xl"></iconify-icon>
+                  </div>
+                  <span class="module-number border border-white/20 px-3 py-1 rounded-full text-sm text-slate-300">02 / 03</span>
+                </div>
+
+                <div>
+                  <span class="module-overline text-white/50">TRANSFORME PRODUTOS EM CONTEÚDO</span>
+                  <h3 class="text-4xl md:text-5xl text-white mb-5 leading-none tracking-tight font-serif">Criação<br>com IA.</h3>
+                  <p class="text-gray-300 text-base md:text-lg leading-relaxed max-w-sm">
+                    Dê vida a novas formas de apresentar o produto com peças visuais e vídeos curtos para seus canais de divulgação.
+                  </p>
+
+                  <div class="creation-options mt-8 grid grid-cols-2 gap-3">
+                    <div class="creation-option">
+                      <iconify-icon icon="lucide:image" class="text-xl"></iconify-icon>
+                      <span><b>Gerar Imagem</b><small>Peças promocionais</small></span>
+                      <span class="option-arrow">↗</span>
+                    </div>
+                    <div class="creation-option">
+                      <iconify-icon icon="lucide:video" class="text-xl"></iconify-icon>
+                      <span><b>Gerar Vídeo</b><small>Conteúdo em movimento</small></span>
+                      <span class="option-arrow">↗</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="w-full h-px bg-white/10 mt-9"></div>
+                <div class="flex items-center justify-between text-xs text-white/50"><span>SEGUNDO E TERCEIRO PASSO</span><span>CRIAR ↗</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] opacity-10 pointer-events-none dot-pattern" aria-hidden="true"></div>
+      </section>
+
+      <!-- CONTENT PRINCIPLES -->
+      <section id="criacao" class="py-28 md:py-36 bg-[#e8dce9]/65 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+          <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-16 lg:gap-24 items-center">
+            <div class="reveal">
+              <span class="section-kicker">Da oportunidade à divulgação</span>
+              <h2 class="text-4xl md:text-6xl leading-[1.08] font-serif mt-6 mb-7">O melhor conteúdo começa com uma <em class="text-slate-600">boa escolha.</em></h2>
+              <p class="text-base md:text-lg leading-relaxed text-slate-700/85 font-light">
+                Selecione um produto no Garimpar e leve essa referência para a criação. A ideia é manter o produto no centro, sem perder suas características essenciais.
+              </p>
+              <a href="/cadastro/" class="inline-flex items-center gap-4 mt-9 text-sm font-semibold border-b border-slate-900/30 pb-2 hover:gap-6 transition-all">Conhecer a plataforma <span>↗</span></a>
+            </div>
+
+            <div class="reveal creative-panel rounded-[2rem] p-6 md:p-10 relative overflow-hidden" style="transition-delay: 160ms;">
+              <div class="creative-panel-glow" aria-hidden="true"></div>
+              <div class="relative z-10">
+                <div class="flex justify-between items-center text-[9px] uppercase tracking-[.2em] text-slate-600/80 mb-7">
+                  <span>CONEXA STUDIO</span><span>IMAGEM + VÍDEO</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="creative-tile creative-tile-image">
+                    <div class="creative-object"><span>✳</span></div>
+                    <div class="creative-tile-label"><b>Gerar Imagem</b><small>Composição visual</small></div>
+                  </div>
+                  <div class="creative-tile creative-tile-video">
+                    <div class="creative-phone"><div class="creative-phone-screen"><span>▶</span></div></div>
+                    <div class="creative-tile-label"><b>Gerar Vídeo</b><small>Formato vertical</small></div>
+                  </div>
+                </div>
+                <div class="flex justify-between items-center mt-6 pt-5 border-t border-slate-900/10 text-[9px] uppercase tracking-[.16em] text-slate-600">
+                  <span>Fluxo criativo</span><span>Produto → Conteúdo → Divulgação</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST AND DATA INTEGRITY -->
+      <section class="py-28 md:py-36 relative">
+        <div class="container mx-auto px-6">
+          <div class="max-w-4xl mx-auto text-center reveal">
+            <span class="section-kicker">Transparência em cada indicador</span>
+            <h2 class="text-4xl md:text-6xl font-serif leading-tight mt-6 mb-8">Dados confiáveis.<br><span class="italic">Decisões mais conscientes.</span></h2>
+            <p class="text-base md:text-lg text-slate-700/80 font-light leading-relaxed max-w-3xl mx-auto">
+              A Conexa IA não apresenta estimativas como fatos. A origem, o período e a atualização de cada indicador precisam estar claros — e dados indisponíveis serão identificados como tal.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto mt-20">
+            <div class="reveal trust-card">
+              <span>01</span><iconify-icon icon="lucide:database" class="text-2xl"></iconify-icon>
+              <h3>Origem identificada</h3><p>Dados oficiais, observados e estimativas serão diferenciados.</p>
+            </div>
+            <div class="reveal trust-card" style="transition-delay: 120ms;">
+              <span>02</span><iconify-icon icon="lucide:calendar-clock" class="text-2xl"></iconify-icon>
+              <h3>Período explícito</h3><p>Vendas e tendências serão mostradas com o intervalo correto.</p>
+            </div>
+            <div class="reveal trust-card" style="transition-delay: 240ms;">
+              <span>03</span><iconify-icon icon="lucide:shield-check" class="text-2xl"></iconify-icon>
+              <h3>Sem números inventados</h3><p>Quando um indicador não estiver disponível, isso ficará visível.</p>
+            </div>
+          </div>
+          <p class="text-center text-[10px] uppercase tracking-[.16em] text-slate-600/70 mt-9">Os dados reais de produtos dependem da autorização e validação da Open API de afiliados Shopee.</p>
+        </div>
+      </section>
+
+      <section id="contato" class="py-28 md:py-36 bg-[#111111] text-white relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none cta-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="container mx-auto px-6 relative z-10 text-center reveal">
+          <span class="section-kicker section-kicker-light">Conexa IA · Shopee</span>
+          <h2 class="text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.02] tracking-tight mt-7 mb-7">Boas escolhas.<br><span class="italic text-[#DAC9DF]">Boas ideias.</span></h2>
+          <p class="text-base md:text-lg text-white/65 max-w-xl mx-auto leading-relaxed font-light mb-10">Descubra oportunidades e transforme produtos em conteúdo para divulgar — em uma única jornada.</p>
+          <a href="/cadastro/" class="inline-flex items-center justify-center gap-4 px-8 py-4 rounded-full bg-white text-slate-900 text-sm font-semibold hover:scale-105 transition-transform">Começar agora <span aria-hidden="true">↗</span></a>
+          <p class="mt-6 text-xs text-white/50">Já tem uma conta? <a href="/login/" class="text-white underline underline-offset-4">Entrar</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-16 md:py-20 border-t border-slate-900/10 bg-[#DAC9DF] relative overflow-hidden">
+      <div class="container mx-auto px-6 relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+          <div class="w-full md:w-auto">
+            <h2 class="footer-wordmark text-[15vw] md:text-[10vw] leading-[.78] tracking-tighter text-slate-900/10 font-bold select-none pointer-events-none">CONEXA IA.</h2>
+            <div class="flex items-center gap-2 mt-8">
+              <span class="brand-logo"><img data-brand-logo alt="Conexa"></span><span class="brand-suffix">IA</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-7 text-left md:text-right">
+            <div class="flex flex-col gap-3 text-slate-700 text-sm">
+              <a href="#garimpar" class="hover:text-slate-950 transition-colors">Garimpar</a>
+              <a href="#criacao" class="hover:text-slate-950 transition-colors">Criação</a>
+              <a href="#fluxo" class="hover:text-slate-950 transition-colors">Como funciona</a>
+              <a href="/login/" class="hover:text-slate-950 transition-colors">Entrar</a>
+            </div>
+            <p class="text-xs text-slate-600">© <span data-year></span> Conexa IA. Todos os direitos reservados.</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-between gap-3 mt-12 pt-5 border-t border-slate-900/10 text-[10px] uppercase tracking-[.14em] text-slate-600/70">
+          <span>Descobrir · Criar · Divulgar</span>
+          <span>Integração de dados sujeita à autorização da Shopee.</span>
         </div>
       </div>
-    </section>
-
-    <section class="lm-trust" id="transparencia">
-      <div class="lm-container lm-trust-grid">
-        <div>
-          <div class="lm-section-kicker">CONFIANÇA E TRANSPARÊNCIA</div>
-          <h2>Boas decisões começam<br>com <em>dados honestos.</em></h2>
-          <p>A Conexa IA foi pensada para deixar claro o que é dado oficial, o que é estimativa e o que ainda não está disponível. Nenhuma métrica deve parecer confirmada sem uma fonte verificável.</p>
-        </div>
-        <div class="lm-trust-points">
-          <div><span>01</span><p><b>Origem identificada</b><small>O usuário poderá reconhecer de onde vem cada informação.</small></p></div>
-          <div><span>02</span><p><b>Período explícito</b><small>Vendas, tendências e atualizações serão apresentados com seu contexto.</small></p></div>
-          <div><span>03</span><p><b>Limitações visíveis</b><small>Quando um dado não estiver disponível, isso será informado — sem estimativas disfarçadas.</small></p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="lm-final-cta">
-      <div class="lm-container lm-cta-inner">
-        <div class="lm-cta-art"><span></span><span></span><span></span></div>
-        <div class="lm-section-kicker">CONEXA IA · SHOPEE</div>
-        <h2>Uma nova forma de<br><em>descobrir e criar.</em></h2>
-        <p>Conecte pesquisa de produtos e criação de conteúdo em uma única jornada.</p>
-        <a class="lm-button lm-button-light" href="/cadastro/">Começar agora <span aria-hidden="true">↗</span></a>
-        <small>Já tem acesso? <a href="/login/">Entrar na plataforma</a></small>
-      </div>
-    </section>
-  </main>
-
-  <footer class="lm-footer">
-    <div class="lm-container lm-footer-top">
-      <a class="lm-brand" href="/" aria-label="Conexa IA — início"><span class="lm-logo"><img data-brand-logo alt="Conexa"></span><span class="lm-brand-suffix">IA</span></a>
-      <p>Descobrir. Criar. Divulgar.<br>Inteligência para quem trabalha com afiliados.</p>
-      <div class="lm-footer-links"><a href="#plataforma">Plataforma</a><a href="#solucoes">Soluções</a><a href="#transparencia">Transparência</a><a href="/login/">Entrar</a></div>
-    </div>
-    <div class="lm-container lm-footer-bottom"><span>© <span data-year></span> Conexa IA. Todos os direitos reservados.</span><span>Integração com a Shopee sujeita à autorização da API oficial.</span></div>
-  </footer>
+    </footer>
+  </div>
 
   <script src="/brand-logo.js"></script>
   <script src="/app.js"></script>
+  <script src="/conexa-landing.js"></script>
 </body>
 </html>
