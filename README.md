@@ -16,7 +16,7 @@ A instalação é repetida nas execuções para reparar arquivos ausentes ou div
 
 O workflow roda em pushes para `main` (exceto alterações apenas nos arquivos gerados), semanalmente às segundas-feiras e manualmente em **Actions → ECC Copilot Review → Run workflow**.
 
-A revisão usa o Copilot CLI e publica o relatório no resumo da execução do GitHub Actions. Por segurança e porque a política Copilot desta conta recusou a primeira chamada, esse job só roda depois de habilitado explicitamente. Em **Settings → Secrets and variables → Actions → Variables**, crie `ECC_COPILOT_ENABLED` com valor `true`, depois habilite o Copilot CLI em [github.com/settings/copilot](https://github.com/settings/copilot). A conta precisa ter um plano elegível e a política de uso em Actions autorizada. O job de IA é somente leitura: não recebe permissão para gravar código ou fazer push. Sem essa variável, a instalação ECC continua automática e o job de revisão fica ignorado.
+A revisão com Copilot CLI roda automaticamente após a instalação do ECC. Ela usa o `GITHUB_TOKEN` com `copilot-requests: write` e publica o relatório no resumo da execução. A conta precisa ter um plano elegível e a política de uso em Actions autorizada. O job de IA é somente leitura: não recebe permissão para gravar código ou fazer push. Se o Copilot ainda bloquear a chamada, consulte o erro da etapa de revisão em Actions → ECC Copilot Review.
 
 ## Requisitos da conta
 
