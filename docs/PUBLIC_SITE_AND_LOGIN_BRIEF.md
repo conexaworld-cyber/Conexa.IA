@@ -1,6 +1,6 @@
 # Brief de design — Website de apresentação e login
 
-> Status: proposta inicial para validação no OpenDesign. Nome definido como **Conexa IA**; protótipos e autenticação ainda não implementados.
+> Status: proposta inicial para validação no OpenDesign. Nome definido como **Luminar**; protótipos e autenticação ainda não implementados.
 
 ## Objetivo
 
@@ -9,12 +9,12 @@ Criar a primeira experiência pública da plataforma de garimpo e criação de c
 ## Referências visuais
 
 - Lifemed (site e PDF): inspiração de minimalismo, hierarquia tipográfica forte, espaço em branco, superfícies claras, cartões discretos e apresentação objetiva. Não reproduzir marca, textos, imagens ou composições exclusivas.
-- Branding Conexa anexado e [projeto no Behance](https://www.behance.net/gallery/235919649/Conexa-Building-the-Next-Generation-of-Connectivity): referência exclusivamente para o logotipo Conexa e suas variações, conforme solicitado pelo responsável pelo produto.
+- Branding Luminar anexado e [projeto no Behance](https://www.behance.net/gallery/235919649/Luminar-Building-the-Next-Generation-of-Connectivity): referência exclusivamente para o logotipo Luminar e suas variações, conforme solicitado pelo responsável pelo produto.
 
 ## Identidade da marca
 
-- Nome de exibição: **Conexa IA**.
-- Usar o logotipo Conexa fornecido pelo responsável pelo produto: símbolo de conexão em quadrado arredondado e wordmark “Conexa”.
+- Nome de exibição: **Luminar**.
+- Usar o logotipo Luminar fornecido pelo responsável pelo produto: símbolo de conexão em quadrado arredondado e wordmark “Luminar”.
 - Considerar somente os logotipos e suas variações; ignorar os textos explicativos da prancha de branding.
 - **As cores do branding pertencem ao logotipo. Não usar a paleta amarelo-lima/verde-petróleo como paleta visual do website ou da aplicação.**
 - Não redesenhar, distorcer, alterar proporções ou recolorir o logo. Usar a versão do logotipo adequada ao fundo, preservando seus arquivos e cores originais.
@@ -36,7 +36,7 @@ Manter a direção visual minimalista que já estava planejada a partir da refer
 ## 1. Landing page
 
 ### Navegação superior
-- Logo Conexa IA à esquerda, usando a variante compatível com o fundo.
+- Logo Luminar à esquerda, usando a variante compatível com o fundo.
 - Links âncora: Como funciona, Recursos e Para afiliados.
 - Ações à direita: Entrar (secundária) e Criar minha conta (primária).
 - Em mobile, navegação compacta com menu acessível e CTA de cadastro visível.
@@ -75,7 +75,7 @@ Três passos em cartões simples:
 ### Estrutura
 - Layout em duas áreas no desktop: formulário em superfície clara e painel visual complementar, seguindo a linguagem limpa da landing page.
 - Em mobile, formulário em coluna única, sem elementos decorativos que prejudiquem o foco.
-- Usar o logotipo Conexa em variante adequada ao fundo, sem aplicar suas cores à interface.
+- Usar o logotipo Luminar em variante adequada ao fundo, sem aplicar suas cores à interface.
 
 ### Campos e ações
 - E-mail.
