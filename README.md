@@ -30,6 +30,19 @@ O [OpenDesign](https://github.com/conexaworld-cyber/open-design) é utilizado co
 
 Nenhuma métrica de produto, afiliados, vendas, comissão ou popularidade deve ser inventada. Cada dado precisa ter fonte, período e horário de atualização; estimativas devem ser identificadas como estimativas. A Shopee documenta uma Open API de afiliados para ofertas, links e relatórios; o acesso da conta, os campos específicos da API brasileira e a semântica de vendas precisam ser validados. A contagem de afiliados concorrentes ainda não tem fonte confirmada.
 
+## Aplicação web — primeira entrega
+
+A primeira versão da experiência pública está em `public/`:
+- `public/index.html` — landing page responsiva.
+- `public/cadastro/` — interface de cadastro aberto.
+- `public/login/` — interface de login.
+- `public/recuperar-senha/` — interface de recuperação.
+- `public/styles.css` e `public/app.js` — estilos e interações do protótipo.
+
+A autenticação ainda não está conectada: os formulários validam os campos no navegador e informam que nenhuma conta/sessão foi criada. Não usar em produção como sistema de autenticação até integrar um provedor, persistência, proteção de rotas, termos e política de privacidade.
+
+Para visualizar localmente, use `npx http-server public -p 3000` e abra `http://localhost:3000`.
+
 ## Estado atual
 
-Documentação fundadora e regras iniciais versionadas. A implementação da aplicação ainda não começou. A primeira etapa de produto é validar as fontes de dados e prototipar a experiência Garimpar.
+Landing page, cadastro, login e recuperação de senha implementados como protótipo front-end estático. Autenticação real e integração Shopee ainda não implementadas.
