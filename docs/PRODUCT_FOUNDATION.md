@@ -1,6 +1,6 @@
 # Documento fundador — Plataforma de Garimpo e Conteúdo para Afiliados Shopee
 
-> Status: visão inicial aprovada como direção do produto. Requisitos de dados, integrações e provedores de geração ainda precisam de validação técnica.
+> Status: primeira versão elaborada a partir do briefing enviado; aguarda revisão do responsável pelo produto. Requisitos de dados, integrações e provedores de geração ainda precisam de validação técnica.
 
 ## 1. Visão do produto
 
