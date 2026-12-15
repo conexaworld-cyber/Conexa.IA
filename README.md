@@ -15,6 +15,7 @@ A prioridade inicial é Garimpar. A criação de imagens vem em seguida; a gera�
 
 - [Documento fundador](docs/PRODUCT_FOUNDATION.md) — visão, requisitos, regras de confiabilidade e fases.
 - [Direção visual](docs/DESIGN_DIRECTION.md) — princípios visuais inspirados na referência Lifemed, sem clonagem.
+- [Viabilidade de dados Shopee](docs/SHOPEE_DATA_FEASIBILITY.md) — fontes, API, lacunas de dados, conformidade e escopo recomendado para o MVP Garimpar.
 - [Design system inicial](design-systems/affiliate-platform/DESIGN.md) — tokens provisórios e regras para prototipagem no OpenDesign.
 - [Regras para agentes](AGENTS.md) — fluxo e princípios obrigatórios para ECC, Copilot e OpenDesign.
 
@@ -26,7 +27,7 @@ O [OpenDesign](https://github.com/conexaworld-cyber/open-design) é utilizado co
 
 ## Princípio de confiabilidade
 
-Nenhuma métrica de produto, afiliados, vendas, comissão ou popularidade deve ser inventada. Cada dado precisa ter fonte, período e horário de atualização; estimativas devem ser identificadas como estimativas. A disponibilidade dos dados agregados da Shopee ainda é uma etapa de validação técnica.
+Nenhuma métrica de produto, afiliados, vendas, comissão ou popularidade deve ser inventada. Cada dado precisa ter fonte, período e horário de atualização; estimativas devem ser identificadas como estimativas. A Shopee documenta uma Open API de afiliados para ofertas, links e relatórios; o acesso da conta, os campos específicos da API brasileira e a semântica de vendas precisam ser validados. A contagem de afiliados concorrentes ainda não tem fonte confirmada.
 
 ## Estado atual
 
