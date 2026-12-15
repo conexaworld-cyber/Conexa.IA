@@ -1,97 +1,86 @@
 # Direção visual — Luminar
 
-## Referência visual oficial
+## Referências visuais por área
 
-O HTML aprovado em `public/index.html` passa a ser a **referência visual principal** da Luminar. As demais páginas públicas e futuras telas do workspace devem compartilhar sua linguagem visual. Não voltar automaticamente às propostas antigas baseadas em Lifemed nem misturar dois sistemas visuais.
+A Luminar mantém referências visuais distintas e intencionais para as áreas públicas e para o workspace.
 
-A referência define uma estética editorial expressiva, com fundo lavanda, tipografia serifada nos títulos, sans-serif no corpo, acentos laranja, superfícies pretas e claras, atmosfera com luzes difusas, textura sutil, cartões de grande escala e movimento suave.
+- **Landing page, login, cadastro e recuperação de senha:** usar o HTML aprovado em `public/index.html` e os tokens públicos lavanda/laranja/escuro descritos abaixo.
+- **Workspace:** usar, sem refinamentos ou reinterpretações visuais, a referência escolhida pelo responsável pelo produto: [Dashboard for E-Commerce — Pattern, VALMAX](https://dribbble.com/shots/27635257-Dashboard-for-E-Commerce-Pattern), shot de Vlad Bahatskyi. A implementação deve reproduzir a composição, a hierarquia, a paleta, o espaçamento, a densidade e o caráter visual dessa referência. Adaptar somente os textos, dados e ações necessários à Luminar.
 
-## Tokens oficiais da interface
+Não misturar as duas paletas dentro do workspace. A identidade verbal e o nome Luminar permanecem; a interface interna segue a referência VALMAX.
+
+## Tokens das áreas públicas
 
 | Token | Valor | Uso |
 |---|---|---|
-| Background | `#DAC9DF` | Fundo principal lavanda |
-| Accent | `#FF4500` | Acentos, estados de destaque e detalhes |
-| Dark surface | `#111111` | Cartões e superfícies escuras |
+| Background | `#DAC9DF` | Fundo principal da landing e autenticação |
+| Accent | `#FF4500` | Acentos e detalhes nas áreas públicas |
+| Dark surface | `#111111` | Superfícies escuras nas áreas públicas |
 | Primary text | `#17171A` | Texto principal |
 | Secondary text | `#495C7A` | Texto secundário sobre fundo claro |
 | Light text | `#FFFFFF` | Texto sobre superfícies escuras |
-| Border light | `rgba(23,23,26,.16)` | Divisórias e contornos sutis |
+| Border light | `rgba(23,23,26,.16)` | Divisórias e contornos |
+
+## Tokens do workspace — VALMAX Pattern
+
+| Token | Valor | Uso |
+|---|---|---|
+| Canvas / sand | `#D2C8BD` | Fundo externo e base da composição |
+| Paper / ivory | `#EEEDE6` | Superfície principal |
+| Surface | `#F8F7F2` | Painéis e áreas de conteúdo |
+| Ink | `#1E1815` | Texto principal e botões escuros |
+| Muted | `#A3978B` | Rótulos e texto secundário |
+| Muted strong | `#A4998E` | Divisórias e texto de apoio |
+| Accent | `#D03A20` | Ações e indicadores de destaque |
+| Gold | `#D99A48` | Estados auxiliares e sinalizações |
+| Blush | `#DAAD9E` | Detalhes sutis |
+
+A referência VALMAX apresenta composição de navegação horizontal no topo, marca central, busca e controles à direita; um painel de informações e atributos à esquerda; área visual do produto no centro; e painel de desempenho, preço/comissão e publicação à direita. Preservar essa gramática de layout. Não adicionar halos, ruído, gradientes atmosféricos, cartões editoriais, animações decorativas ou cores da landing page ao workspace.
 
 ## Tipografia
 
-- **Inter** para corpo, navegação, labels, botões e dados.
-- **Playfair Display** para títulos expressivos e chamadas editoriais.
-- Títulos com peso moderado, entrelinha compacta e uso pontual de itálico.
-- Dados numéricos devem permanecer legíveis e alinhados; não sacrificar clareza por estilo.
-
-## Linguagem visual e movimento
-
-- Fundo lavanda `#DAC9DF` como base da experiência pública.
-- Acentos laranja `#FF4500`, inclusive em halos e detalhes interativos.
-- Cartões alternando superfícies laranja e preto, conforme a hierarquia de cada seção.
-- Gradientes radiais e formas luminosas desfocadas como elementos atmosféricos.
-- Textura de ruído discreta, sem prejudicar legibilidade.
-- Entradas progressivas com `IntersectionObserver`, flutuação lenta de elementos decorativos e parallax sutil.
-- Navegação fixa que reduz sua altura e recebe transparência/desfoque ao rolar.
-- Respeitar `prefers-reduced-motion`; movimentos decorativos não podem bloquear conteúdo ou interação.
-- Manter o mesmo caráter no mobile, reorganizando os blocos sem substituir a direção visual.
+- **Áreas públicas:** Inter para corpo, navegação, labels e dados; Playfair Display para títulos expressivos.
+- **Workspace:** Inter, com hierarquia compacta, pesos moderados e foco na legibilidade operacional, conforme a referência visual.
 
 ## Aplicação por área
 
-### Landing page
-Seguir diretamente o HTML aprovado em `public/index.html`. Preservar composição, paleta, tipografia, gradientes, cartões, animações e ritmo editorial. Alterar textos, links e conteúdo funcional somente quando necessário para a Luminar.
-
-### Login, cadastro e recuperação
-Usar o mesmo fundo lavanda, Inter + Playfair Display, detalhes laranja, superfícies escuras e halos atmosféricos. Formulários devem continuar legíveis e simples, sem reintroduzir a paleta anterior.
+### Landing page e autenticação
+Preservar o HTML aprovado e a linguagem visual pública: fundo lavanda, acento laranja, superfícies escuras, gradientes atmosféricos, textura sutil e animações suaves. Respeitar `prefers-reduced-motion`.
 
 ### Workspace — Garimpar, Gerar Imagem e Gerar Vídeo
-Aplicar a mesma linguagem visual ao produto interno, adaptando a intensidade decorativa à tarefa:
-- Manter a paleta e tipografia oficiais.
-- Usar cartões pretos/laranja como superfícies de destaque, não como decoração indiscriminada.
-- Preservar espaço e hierarquia para imagens de produtos, filtros e métricas.
-- Priorizar contraste, leitura rápida e comparação de dados.
-- Navegação principal deve identificar claramente Garimpar, Gerar Imagem e Gerar Vídeo.
-- No mobile, reorganizar controles e cartões em coluna, sem rolagem horizontal para comparar métricas.
-
-### Garimpar
-- Produtos, imagens e métricas são o conteúdo central.
-- Filtros e ordenação precisam ser fáceis de localizar.
-- Vendas, comissão, concorrência e score só podem aparecer quando houver fonte válida; identificar período, origem e atualização.
-- Estados vazio, carregando, erro e dados incompletos devem usar a mesma linguagem visual.
-
-### Gerar Imagem e Gerar Vídeo
-- Preservar a identidade visual sem competir com a prévia do conteúdo.
-- Separar claramente produto de origem, prompt, parâmetros e resultado.
-- Ações primárias em superfície escura; acentos laranja para foco e status.
-- Respeitar a fidelidade da imagem original do produto.
+- Referência visual obrigatória: VALMAX Pattern, sem refinamento visual adicional.
+- Navegação horizontal superior com acesso a Visão geral, Garimpar, Gerar Imagem e Gerar Vídeo.
+- Manter a estrutura de três áreas: painel lateral de informações/filtros, visualização principal e painel de métricas/configurações.
+- Em Garimpar, apresentar filtros à esquerda, resultados na área principal e critérios/estado dos dados à direita.
+- Em Gerar Imagem e Gerar Vídeo, manter a mesma composição, substituindo somente os campos e a prévia conforme a tarefa.
+- Em telas menores, reorganizar os mesmos blocos em coluna, sem criar uma linguagem visual alternativa.
+- Estados vazio, carregando, erro, integração pendente e dados incompletos devem permanecer dentro da mesma estética.
+- Não mostrar números fictícios. Enquanto a API Shopee estiver pendente, identificar dados como indisponíveis e manter métricas sem valor.
 
 ## Identidade do logotipo
 
-O logotipo Luminar é um ativo independente. Preservar arquivo, proporções, cores e variantes originais; não recolorir nem deformar. As cores próprias do logo não definem a paleta da interface. Não usar o logo como fonte de tokens de UI.
+O logotipo Luminar é um ativo independente. Preservar arquivo, proporções, cores e variantes originais; não recolorir nem deformar. A marca pode aparecer na navegação do workspace sem alterar a paleta VALMAX.
 
 ## Acessibilidade e responsividade
 
-- Contraste suficiente em lavanda, laranja e superfícies pretas.
+- Contraste suficiente dentro da paleta VALMAX.
 - Foco visível e labels associados a todos os campos.
 - Áreas de toque confortáveis.
 - Não depender apenas de cor para estados.
 - Suporte a movimento reduzido.
 - Validar larguras mobile, tablet e desktop.
-- Em telas de dados, manter métricas comparáveis sem overflow horizontal.
 
 ## Integridade do produto
 
 - Nunca inventar dados de vendas, comissão, preço, concorrência ou popularidade.
 - Distinguir dados oficiais, observados, estimados, indisponíveis e desatualizados.
 - A integração oficial Shopee continua sendo a fonte prioritária quando autorizada.
-- Não afirmar que login, cadastro ou geração de mídia funcionam enquanto os respectivos serviços não estiverem implementados.
+- Não afirmar que login, cadastro, sessão, geração de mídia ou atualização diária funcionam enquanto os respectivos serviços não estiverem implementados.
 
 ## Processo de implementação
 
-1. Usar `public/index.html` como referência visual aprovada.
-2. Manter tokens compartilhados em `public/reference-design.css` e neste documento.
-3. Adaptar as telas existentes sem misturar folhas de estilo antigas.
-4. Criar o workspace e suas três áreas sob esta direção visual, começando por Garimpar.
-5. Validar desktop, tablet, mobile, acessibilidade e estados de dados.
-6. Manter alterações em branch de preview até validação do responsável pelo produto.
+1. Landing e autenticação seguem a referência pública aprovada.
+2. Workspace segue exatamente a referência VALMAX definida pelo responsável pelo produto.
+3. Adaptar os textos, dados e ações sem alterar a linguagem visual escolhida.
+4. Validar desktop, tablet, mobile, acessibilidade e estados de dados.
+5. Manter alterações em branch de preview até validação do responsável pelo produto.
