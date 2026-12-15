@@ -1,6 +1,32 @@
-# Affiliate Platform — Design System
+# Conexa IA — Design System
 
 > Initial design direction for OpenDesign prototyping. Tokens are provisional until validated in responsive prototypes.
+
+## Brand identity
+
+- Product name: **Conexa IA**.
+- Use the Conexa symbol and wordmark supplied by the product owner.
+- The logo features a connection/link symbol inside a rounded square and a geometric “Conexa” wordmark.
+- Primary visual: lime/neon symbol on a deep petrol-dark background with a light-gray wordmark.
+- Use the supplied monochrome logo variants on light or dark surfaces as appropriate.
+- Do not redraw, distort, recolor or change logo proportions. Request original SVG/PDF vector assets or transparent PNG for production.
+- Ignore explanatory copy in the supplied branding board; only the logo artwork and its variants define the requested brand reference.
+
+## Brand colors (provisional sampled appearance)
+
+| Token | Value | Role |
+|---|---|---|
+| Brand dark | `#101D1B` | Institutional backgrounds and contrast panels |
+| Brand lime | `#D7FF00` | Logo accent, primary action and selective highlights |
+| Brand light | `#D3D5D4` | Wordmark on dark backgrounds |
+| Ink | `#111A18` | Primary text |
+| Background | `#FAFAF9` | Main app canvas |
+| Surface | `#FFFFFF` | Cards and dialogs |
+| Muted surface | `#F2F3F1` | Secondary panels |
+| Border | `#E3E6E3` | Dividers and outlines |
+| Muted text | `#68716D` | Secondary content |
+
+These hex values are approximate visual readings from raster attachments, not official brand specifications. Confirm against original vector/logo assets.
 
 ## Brand character
 
@@ -11,10 +37,10 @@ Clear, intelligent, calm, practical, modern and trustworthy. The product should 
 - Minimal editorial hierarchy with generous but purposeful whitespace.
 - Neutral surfaces and precise typography.
 - Product photography and real product imagery take precedence over decoration.
-- Use lavender, blue and soft pink only as restrained accents.
-- Prefer dark, high-contrast primary actions.
+- Use Conexa lime as the restrained accent; deep petrol-dark can anchor navigation, footer and selected contrast panels.
+- Use high-contrast dark or lime primary actions; lime buttons require dark text and contrast validation.
 - Dense product information must remain scannable; minimalism must not hide decision-making data.
-- Avoid copying Lifemed's logo, content, proprietary artwork or exact compositions.
+- Lifemed is a reference for minimalism and clarity only; do not copy its logo, content, proprietary artwork or exact compositions.
 
 ## Color tokens
 
