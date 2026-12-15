@@ -28,7 +28,7 @@ jobs:
   install-ecc:
     name: Instalar e persistir ECC
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -44,11 +44,23 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Instalar ECC
-        run: npm install --global --ignore-scripts --no-audit --no-fund ecc-universal@2.2.3
+      - name: Obter código-fonte oficial do ECC (commit fixado)
+        env:
+          ECC_SOURCE_SHA: a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/ecc"
+          git -C "$RUNNER_TEMP/ecc" remote add origin https://github.com/affaan-m/ECC.git
+          git -C "$RUNNER_TEMP/ecc" fetch --depth=1 origin "$ECC_SOURCE_SHA"
+          git -C "$RUNNER_TEMP/ecc" checkout --detach "$ECC_SOURCE_SHA"
+          test "$(git -C "$RUNNER_TEMP/ecc" rev-parse HEAD)" = "$ECC_SOURCE_SHA"
 
-      - name: Aplicar perfil developer para Copilot
-        run: ecc install --profile developer --target copilot --no-hooks
+      - name: Instalar dependências do ECC
+        working-directory: ${{ runner.temp }}/ecc
+        run: npm install --ignore-scripts --no-audit --no-fund
+
+      - name: Aplicar perfil full para GitHub Copilot CLI
+        run: node "$RUNNER_TEMP/ecc/scripts/ecc.js" install --profile full --target copilot --no-hooks
 
       - name: Persistir configuração ECC no Git
         shell: bash
