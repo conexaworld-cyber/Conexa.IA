@@ -1,328 +1,122 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#DAC9DF">
-  <meta name="description" content="Conexa IA: encontre oportunidades na Shopee, compare sinais de demanda e comissão e crie imagens e vídeos para divulgar.">
-  <title>Conexa IA | Garimpe produtos. Crie conteúdo.</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/conexa-landing.css">
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conexa IA | Inteligência para Afiliados Shopee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #DAC9DF; --accent: #FF4500; --card: #111111; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @keyframes float-hand-left { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-20px) rotate(2deg); } }
+        @keyframes float-hand-right { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(20px) rotate(-2deg); } }
+        .animate-float-left { animation: float-hand-left 12s ease-in-out infinite; }
+        .animate-float-right { animation: float-hand-right 14s ease-in-out infinite; }
+        .noise-overlay { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0.03; mix-blend-mode: overlay; background-image: url("https://grainy-gradients.vercel.app/noise.svg"); }
+        .parallax-card-up { transform: translateY(var(--scroll-offset-up, 0px)); }
+        .parallax-card-down { transform: translateY(var(--scroll-offset-down, 0px)); }
+        .spotlight-text { position: relative; display: inline-block; color: transparent; }
+        .text-layer-base { background: linear-gradient(to right, #ffffff 10%, #475569 90%); -webkit-background-clip: text; background-clip: text; color: transparent; position: relative; z-index: 3; }
+        .spotlight-text::before, .spotlight-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; -webkit-background-clip: text; background-clip: text; }
+        .spotlight-text::before { filter: blur(4px); opacity: 0.6; background: radial-gradient(circle at 15% 50%, rgba(255,255,255,0.8) 0%, rgba(71, 85, 105, 0.4) 60%); -webkit-mask-image: radial-gradient(circle at 15% 50%, transparent 10%, black 50%); }
+        .spotlight-text::after { filter: blur(12px); opacity: 0.4; background: radial-gradient(circle at 15% 50%, rgba(255,255,255,0.6) 0%, rgba(71, 85, 105, 0.2) 70%); -webkit-mask-image: radial-gradient(circle at 15% 50%, transparent 25%, black 80%); }
+        .spotlight-beam { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 15% 50%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 20%, transparent 50%); -webkit-background-clip: text; background-clip: text; color: transparent; pointer-events: none; filter: drop-shadow(0 0 8px rgba(255,255,255,0.3)); z-index: 4; }
+        .illuminated-part { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.4); position: relative; z-index: 5; -webkit-background-clip: initial; background-clip: initial; }
+        img { max-width: 100%; height: auto; display: block; }
+    </style>
 </head>
 <body>
-  <div class="min-h-screen bg-[#DAC9DF] text-slate-900 selection:bg-[#FF4500] selection:text-white font-['Inter',_sans-serif]">
-    <div class="noise-overlay" aria-hidden="true"></div>
-
-    <nav id="main-nav" class="main-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-8">
-      <div class="container mx-auto px-6 flex items-center justify-between">
-        <a href="/" id="nav-logo-link" class="brand-link flex items-center gap-2" aria-label="Conexa IA — página inicial">
-          <span class="brand-logo"><img data-brand-logo alt="Conexa"></span>
-          <span class="brand-suffix">IA</span>
-        </a>
-
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="#garimpar" class="nav-link text-sm transition-colors duration-300">Garimpar</a>
-          <a href="#criacao" class="nav-link text-sm transition-colors duration-300">Criação</a>
-          <a href="#fluxo" class="nav-link text-sm transition-colors duration-300">Como funciona</a>
-        </div>
-
-        <div class="hidden md:flex items-center gap-6">
-          <a href="/login/" class="nav-link text-sm transition-colors duration-300">Entrar</a>
-          <a href="/cadastro/" class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium bg-slate-900 text-white hover:scale-105 hover:bg-slate-800 transition-all duration-300">
-            Começar <span class="ml-2" aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <button class="mobile-menu-button md:hidden" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle>
-          <span></span><span></span>
-        </button>
-      </div>
-      <div class="mobile-menu md:hidden" data-mobile-menu hidden>
-        <a href="#garimpar">Garimpar</a>
-        <a href="#criacao">Criação</a>
-        <a href="#fluxo">Como funciona</a>
-        <a href="/login/">Entrar</a>
-        <a href="/cadastro/">Criar minha conta</a>
-      </div>
-    </nav>
-
-    <main>
-      <!-- HERO: conceito visual de atmosfera, luz e tipografia editorial -->
-      <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20 bg-[#DAC9DF] hero-section">
-        <div class="absolute inset-0 z-0 pointer-events-none select-none" aria-hidden="true">
-          <div class="absolute inset-0 opacity-60 mix-blend-screen hero-atmosphere"></div>
-          <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#DAC9DF] z-10"></div>
-        </div>
-
-        <div class="absolute -left-[5%] top-[-10%] w-[60vw] md:w-[45vw] max-w-[800px] z-10 pointer-events-none opacity-60 animate-float-left" aria-hidden="true">
-          <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto blur-3xl">
-            <path d="M800 400C800 620.914 620.914 800 400 800C179.086 800 0 620.914 0 400C0 179.086 179.086 0 400 0C620.914 0 800 179.086 800 400Z" fill="url(#paint0_radial_left)"></path>
-            <defs><radialGradient id="paint0_radial_left" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 400) rotate(90) scale(400)"><stop stop-color="#FFB3BA" stop-opacity="0.6"></stop><stop offset="1" stop-color="#DAC9DF" stop-opacity="0"></stop></radialGradient></defs>
-          </svg>
-        </div>
-
-        <div class="absolute -right-[5%] bottom-[-10%] w-[55vw] md:w-[40vw] max-w-[700px] z-10 pointer-events-none opacity-50 animate-float-right" aria-hidden="true">
-          <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto blur-3xl">
-            <path d="M800 400C800 620.914 620.914 800 400 800C179.086 800 0 620.914 0 400C0 179.086 179.086 0 400 0C620.914 0 800 179.086 800 400Z" fill="url(#paint0_radial_right)"></path>
-            <defs><radialGradient id="paint0_radial_right" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 400) rotate(90) scale(400)"><stop stop-color="#FF4500" stop-opacity="0.22"></stop><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.4"></stop><stop offset="1" stop-color="#DAC9DF" stop-opacity="0"></stop></radialGradient></defs>
-          </svg>
-        </div>
-
-        <div class="container mx-auto px-6 relative z-20 text-center flex flex-col items-center justify-center h-full">
-          <div id="hero-content-wrapper" class="max-w-5xl mx-auto">
-            <div class="reveal">
-              <div class="hero-kicker mb-7 inline-flex items-center gap-3 rounded-full border border-slate-900/15 bg-white/30 backdrop-blur-sm px-5 py-2 text-[10px] md:text-xs uppercase tracking-[.22em] text-slate-700">
-                <span class="h-2 w-2 rounded-full bg-[#FF4500] shadow-[0_0_0_5px_rgba(255,69,0,.12)]"></span>
-                Inteligência para afiliados Shopee
-              </div>
-              <h1 class="text-5xl md:text-7xl lg:text-8xl font-medium leading-[1.06] tracking-tight mb-7 font-serif relative">
-                Garimpe produtos.<br>
-                <span class="italic font-light text-slate-800">Crie conteúdo que conecta.</span>
-              </h1>
-            </div>
-
-            <div class="reveal" style="transition-delay: 180ms;">
-              <p class="text-base md:text-lg text-slate-700 max-w-2xl mx-auto mb-10 font-light tracking-wide leading-relaxed">
-                Encontre oportunidades na Shopee, compare os sinais disponíveis e transforme produtos em imagens e vídeos para divulgar — tudo em um só lugar.
-              </p>
-            </div>
-
-            <div class="reveal flex flex-col items-center gap-6" style="transition-delay: 360ms;">
-              <div class="flex flex-col sm:flex-row items-center gap-4">
-                <a href="#garimpar" class="hero-primary inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-medium bg-slate-900 text-white hover:scale-105 hover:bg-slate-800 transition-all duration-300">
-                  Explorar a plataforma <span aria-hidden="true">↗</span>
-                </a>
-                <a href="/cadastro/" class="hero-secondary inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full text-sm font-medium border border-slate-900/20 bg-white/25 text-slate-900 hover:bg-white/55 transition-all duration-300">
-                  Criar minha conta
-                </a>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[10px] md:text-xs text-slate-600 uppercase tracking-[.18em] mt-7 font-mono">
-                <span id="current-time" aria-live="off">--:--</span>
-                <span class="w-px h-3 bg-slate-400/70"></span>
-                <span>Descobrir · Criar · Divulgar</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-[9px] uppercase tracking-[.22em] text-slate-600/80">
-          <span>Role para explorar</span><span class="scroll-cue" aria-hidden="true"></span>
-        </div>
-      </section>
-
-      <!-- VALUE: adaptação do manifesto editorial -->
-      <section id="fluxo" class="py-28 md:py-36 relative">
-        <div class="container mx-auto px-6">
-          <div class="max-w-4xl mx-auto text-center reveal">
-            <span class="section-kicker">Uma jornada conectada</span>
-            <h2 class="text-3xl md:text-5xl lg:text-6xl leading-tight text-slate-900 mt-6 mb-10 font-serif">
-              Da descoberta do produto à criação de conteúdo.
-            </h2>
-            <p class="text-lg md:text-2xl text-slate-700/80 leading-relaxed font-light max-w-3xl mx-auto">
-              Menos tempo alternando entre ferramentas. Mais clareza para escolher o que divulgar e mais liberdade para apresentar cada produto do seu jeito.
-            </p>
-          </div>
-
-          <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center capability-list">
-            <div class="reveal capability-item font-semibold text-sm md:text-base tracking-[.2em]">DEMANDA</div>
-            <div class="reveal capability-item font-semibold text-sm md:text-base tracking-[.2em]" style="transition-delay: 100ms;">COMISSÃO</div>
-            <div class="reveal capability-item font-semibold text-sm md:text-base tracking-[.2em]" style="transition-delay: 200ms;">CONCORRÊNCIA</div>
-            <div class="reveal capability-item font-semibold text-sm md:text-base tracking-[.2em]" style="transition-delay: 300ms;">CONTEÚDO</div>
-          </div>
-          <p class="text-center text-[10px] uppercase tracking-[.18em] text-slate-600/75 mt-10">Indicadores exibidos conforme disponibilidade e validação das fontes oficiais.</p>
-        </div>
-      </section>
-
-      <!-- MODULES: dois painéis grandes como no layout de referência; três módulos de produto -->
-      <section id="garimpar" class="py-28 md:py-40 relative overflow-hidden">
-        <div class="container mx-auto px-6 relative z-10">
-          <div class="reveal mb-20 md:mb-28">
-            <span class="section-kicker block text-center">O ecossistema Conexa</span>
-            <h2 class="text-5xl md:text-7xl text-center font-serif mt-5">
-              Escolha com clareza.<br>
-              <span class="italic">Crie com intenção.</span>
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            <article class="parallax-card-down">
-              <div class="reveal module-card module-card-orange rounded-3xl p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-2xl transition-all duration-500 group">
-                <div class="flex justify-between items-start">
-                  <div class="module-icon module-icon-dark w-12 h-12 rounded-full flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
-                    <iconify-icon icon="lucide:search" class="text-2xl"></iconify-icon>
-                  </div>
-                  <span class="module-number border border-black/20 px-3 py-1 rounded-full text-sm">01</span>
+    <div class="min-h-screen bg-[#DAC9DF] text-slate-900 selection:bg-[#FF4500] selection:text-white font-['Inter',_sans-serif]">
+        <div class="noise-overlay"></div>
+        <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-8">
+            <div class="container mx-auto px-6 flex items-center justify-between">
+                <a href="#" id="nav-logo-link" class="text-2xl font-bold tracking-tighter font-serif" style="font-family: Inter; font-weight: 700; color: rgb(255, 255, 255);">Conexa IA.</a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#expertise" id="nav-expertise-link" class="text-sm text-slate-600 hover:text-slate-900 transition-colors duration-300" style="color: rgb(255, 255, 255);">Workspace</a>
+                    <a href="#works" id="nav-works-link" class="text-sm text-slate-600 hover:text-slate-900 transition-colors duration-300" style="color: rgb(255, 255, 255);">Planos</a>
+                    <a href="#perspectives" id="nav-perspectives-link" class="text-sm text-slate-600 hover:text-slate-900 transition-colors duration-300" style="color: rgb(255, 255, 255);">Soluções</a>
                 </div>
-
-                <div>
-                  <span class="module-overline">ENCONTRE OPORTUNIDADES</span>
-                  <h3 class="text-4xl md:text-5xl text-black mb-5 leading-none tracking-tight font-serif">Garimpar<br>produtos.</h3>
-                  <p class="text-black/75 text-base md:text-lg leading-relaxed max-w-sm">
-                    Explore produtos da Shopee e avalie sinais de demanda, comissão e concorrência para decidir melhor o que divulgar.
-                  </p>
-                  <div class="module-tags mt-8 flex flex-wrap gap-2">
-                    <span>Produtos</span><span>Filtros</span><span>Oportunidades</span>
-                  </div>
-                </div>
-
-                <div class="w-full h-px bg-black/15 mt-9"></div>
-                <div class="flex items-center justify-between text-xs text-black/65"><span>PRIMEIRO PASSO</span><span>GARIMPAR ↗</span></div>
-              </div>
-            </article>
-
-            <article class="parallax-card-up md:mt-24">
-              <div class="reveal module-card module-card-dark rounded-3xl p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-2xl transition-all duration-500 group" style="transition-delay: 150ms;">
-                <div class="flex justify-between items-start">
-                  <div class="module-icon module-icon-light w-12 h-12 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                    <iconify-icon icon="lucide:sparkles" class="text-white text-2xl"></iconify-icon>
-                  </div>
-                  <span class="module-number border border-white/20 px-3 py-1 rounded-full text-sm text-slate-300">02 / 03</span>
-                </div>
-
-                <div>
-                  <span class="module-overline text-white/50">TRANSFORME PRODUTOS EM CONTEÚDO</span>
-                  <h3 class="text-4xl md:text-5xl text-white mb-5 leading-none tracking-tight font-serif">Criação<br>com IA.</h3>
-                  <p class="text-gray-300 text-base md:text-lg leading-relaxed max-w-sm">
-                    Dê vida a novas formas de apresentar o produto com peças visuais e vídeos curtos para seus canais de divulgação.
-                  </p>
-
-                  <div class="creation-options mt-8 grid grid-cols-2 gap-3">
-                    <div class="creation-option">
-                      <iconify-icon icon="lucide:image" class="text-xl"></iconify-icon>
-                      <span><b>Gerar Imagem</b><small>Peças promocionais</small></span>
-                      <span class="option-arrow">↗</span>
+                <a href="/cadastro/" id="nav-cta-link" class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-medium bg-slate-900 text-white hover:scale-105 hover:bg-slate-800 transition-all duration-300">Começar</a>
+            </div>
+        </nav>
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20 bg-[#DAC9DF]">
+            <div class="absolute inset-0 z-0 pointer-events-none select-none">
+                <div class="absolute top-0 left-0 w-full h-full opacity-60 mix-blend-screen"><img src="https://framerusercontent.com/images/9zvwRJAavKKacVyhFCwHyXW1U.png?width=1536&amp;height=1024" alt="Atmosphere" class="w-full h-full object-cover object-center opacity-80"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#DAC9DF] z-10"></div>
+            </div>
+            <div class="absolute -left-[5%] top-[-10%] w-[60vw] md:w-[45vw] max-w-[800px] z-10 pointer-events-none opacity-60 animate-float-left">
+                <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto blur-3xl"><path d="M800 400C800 620.914 620.914 800 400 800C179.086 800 0 620.914 0 400C0 179.086 179.086 0 400 0C620.914 0 800 179.086 800 400Z" fill="url(#paint0_radial_left)"></path><defs><radialGradient id="paint0_radial_left" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 400) rotate(90) scale(400)"><stop stop-color="#FFB3BA" stop-opacity="0.6"></stop><stop offset="1" stop-color="#DAC9DF" stop-opacity="0"></stop></radialGradient></defs></svg>
+            </div>
+            <div class="absolute -right-[5%] bottom-[-10%] w-[55vw] md:w-[40vw] max-w-[700px] z-10 pointer-events-none opacity-50 animate-float-right">
+                <svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto blur-3xl"><path d="M800 400C800 620.914 620.914 800 400 800C179.086 800 0 620.914 0 400C0 179.086 179.086 0 400 0C620.914 0 800 620.914 800 400Z" fill="url(#paint0_radial_right)"></path><defs><radialGradient id="paint0_radial_right" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 400) rotate(90) scale(400)"><stop stop-color="#FF4500" stop-opacity="0.3"></stop><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.4"></stop><stop offset="1" stop-color="#DAC9DF" stop-opacity="0"></stop></radialGradient></defs></svg>
+            </div>
+            <div class="container mx-auto px-6 relative z-20 text-center flex flex-col items-center justify-center h-full">
+                <div id="hero-content-wrapper" class="max-w-4xl mx-auto">
+                    <div class="reveal"><h1 class="text-5xl md:text-7xl font-medium leading-[1.1] tracking-tight mb-6 font-serif relative">Shopee.<br><span class="italic font-light text-slate-800">Rastreador de Vendas.</span></h1></div>
+                    <div class="reveal" style="transition-delay: 200ms;"><p class="text-base md:text-lg text-slate-700 max-w-lg mx-auto mb-16 font-light tracking-wide leading-relaxed" style="color: rgb(73, 92, 122);">Encontre produtos com alto potencial de venda, avalie a concorrência e descubra oportunidades para divulgar na Shopee. Crie imagens e vídeos para promover seus produtos em um só lugar.</p></div>
+                    <div class="reveal flex flex-col items-center gap-6" style="transition-delay: 400ms;">
+                        <div class="relative group cursor-pointer"><div class="absolute inset-0 bg-[#FF4500]/20 blur-xl rounded-full opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div><a href="/cadastro/" class="relative border border-slate-900/20 bg-white/40 backdrop-blur-sm px-6 py-2 rounded-full flex items-center gap-3 text-xs md:text-sm text-slate-800 uppercase tracking-widest hover:bg-white/10 transition-colors duration-300">Comece agora</a></div>
+                        <div class="flex items-center gap-4 text-[10px] md:text-xs text-slate-500 uppercase tracking-widest mt-8 font-mono"><span id="current-time">11:11 PM</span><span class="w-px h-3 bg-slate-300"></span><span>Brasil</span></div>
                     </div>
-                    <div class="creation-option">
-                      <iconify-icon icon="lucide:video" class="text-xl"></iconify-icon>
-                      <span><b>Gerar Vídeo</b><small>Conteúdo em movimento</small></span>
-                      <span class="option-arrow">↗</span>
+                </div>
+            </div>
+        </section>
+        <section id="expertise" class="py-32 relative">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center reveal">
+                    <h2 class="text-3xl md:text-5xl lg:text-6xl leading-tight text-slate-900 mb-12 font-serif">Encontre os produtos certos para divulgar e transforme oportunidades em vendas.</h2>
+                    <p class="text-xl md:text-2xl text-slate-600 leading-relaxed font-light">A Conexa IA reúne descoberta de produtos e criação de conteúdo para simplificar sua rotina como afiliado Shopee.</p>
+                </div>
+                <div class="mt-32 grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="reveal font-bold text-xl tracking-widest">GARIMPAR</div>
+                    <div class="reveal font-bold text-xl tracking-widest" style="transition-delay: 100ms;">IMAGENS</div>
+                    <div class="reveal font-bold text-xl tracking-widest" style="transition-delay: 200ms;">VÍDEOS</div>
+                    <div class="reveal font-bold text-xl tracking-widest" style="transition-delay: 300ms;">SHOPEE</div>
+                </div>
+            </div>
+        </section>
+        <section id="works" class="py-40 relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="reveal mb-32"><h2 class="text-5xl md:text-7xl text-center font-serif">Encontre seu próximo<br><span class="italic">produto campeão</span></h2></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <div class="parallax-card-down"><div class="reveal bg-[#FF4500] rounded-3xl p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-2xl hover:shadow-[0_20px_50px_rgba(255,69,0,0.3)] transition-all duration-500 group cursor-pointer">
+                        <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-full bg-black/10 flex items-center justify-center group-hover:rotate-45 transition-transform duration-500"><iconify-icon icon="lucide:search" class="text-black text-2xl"></iconify-icon></div><span class="text-black font-medium text-sm border border-black/20 px-3 py-1 rounded-full">01</span></div>
+                        <div><h3 class="text-4xl md:text-5xl text-black mb-4 leading-none tracking-tight font-serif">Garimpar<br>Produtos</h3><p class="text-black/70 text-lg leading-snug">Descubra produtos com boas vendas, comissões atrativas e menor concorrência entre afiliados.</p></div><div class="w-full h-px bg-black/10 mt-8"></div>
+                    </div></div>
+                    <div class="parallax-card-up md:mt-24"><div class="reveal bg-[#111] border border-white/10 rounded-3xl p-8 md:p-12 aspect-[4/5] flex flex-col justify-between shadow-2xl group cursor-pointer hover:border-[#FF4500]/50 transition-all duration-500" style="transition-delay: 150ms;">
+                        <div class="flex justify-between items-start"><div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-500"><iconify-icon icon="lucide:sparkles" class="text-white text-2xl"></iconify-icon></div><span class="text-slate-400 font-medium text-sm border border-white/20 px-3 py-1 rounded-full">02 / 03</span></div>
+                        <div><h3 class="text-4xl md:text-5xl text-white mb-4 leading-none tracking-tight font-serif">Criação<br>de Conteúdo</h3><p class="text-gray-400 text-lg leading-snug">Transforme produtos em materiais de divulgação com imagens promocionais e vídeos criativos.</p></div><div class="w-full h-px bg-white/10 mt-8"></div>
+                    </div></div>
+                </div>
+            </div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] opacity-10 pointer-events-none" style="background-image: radial-gradient(circle, #333 1px, transparent 1px); background-size: 40px 40px;"></div>
+        </section>
+        <footer class="py-20 border-t border-slate-900/10 bg-[#DAC9DF] relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+                    <div class="w-full md:w-auto"><h2 class="text-[10vw] md:text-[8vw] leading-[0.8] tracking-tighter text-slate-900/5 font-bold select-none pointer-events-none">CONEXA IA.</h2></div>
+                    <div class="flex flex-col gap-8 text-left md:text-right">
+                        <div class="flex flex-col gap-4 text-slate-600"><a href="/login/" class="hover:text-slate-900 transition-colors">Entrar</a><a href="/cadastro/" class="hover:text-slate-900 transition-colors">Criar conta</a><a href="#works" class="hover:text-slate-900 transition-colors">Soluções</a></div>
+                        <p class="text-sm text-gray-600">© 2026 Conexa IA. Todos os direitos reservados.</p>
                     </div>
-                  </div>
                 </div>
-
-                <div class="w-full h-px bg-white/10 mt-9"></div>
-                <div class="flex items-center justify-between text-xs text-white/50"><span>SEGUNDO E TERCEIRO PASSO</span><span>CRIAR ↗</span></div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] opacity-10 pointer-events-none dot-pattern" aria-hidden="true"></div>
-      </section>
-
-      <!-- CONTENT PRINCIPLES -->
-      <section id="criacao" class="py-28 md:py-36 bg-[#e8dce9]/65 relative overflow-hidden">
-        <div class="container mx-auto px-6">
-          <div class="grid lg:grid-cols-[.9fr_1.1fr] gap-16 lg:gap-24 items-center">
-            <div class="reveal">
-              <span class="section-kicker">Da oportunidade à divulgação</span>
-              <h2 class="text-4xl md:text-6xl leading-[1.08] font-serif mt-6 mb-7">O melhor conteúdo começa com uma <em class="text-slate-600">boa escolha.</em></h2>
-              <p class="text-base md:text-lg leading-relaxed text-slate-700/85 font-light">
-                Selecione um produto no Garimpar e leve essa referência para a criação. A ideia é manter o produto no centro, sem perder suas características essenciais.
-              </p>
-              <a href="/cadastro/" class="inline-flex items-center gap-4 mt-9 text-sm font-semibold border-b border-slate-900/30 pb-2 hover:gap-6 transition-all">Conhecer a plataforma <span>↗</span></a>
             </div>
-
-            <div class="reveal creative-panel rounded-[2rem] p-6 md:p-10 relative overflow-hidden" style="transition-delay: 160ms;">
-              <div class="creative-panel-glow" aria-hidden="true"></div>
-              <div class="relative z-10">
-                <div class="flex justify-between items-center text-[9px] uppercase tracking-[.2em] text-slate-600/80 mb-7">
-                  <span>CONEXA STUDIO</span><span>IMAGEM + VÍDEO</span>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                  <div class="creative-tile creative-tile-image">
-                    <div class="creative-object"><span>✳</span></div>
-                    <div class="creative-tile-label"><b>Gerar Imagem</b><small>Composição visual</small></div>
-                  </div>
-                  <div class="creative-tile creative-tile-video">
-                    <div class="creative-phone"><div class="creative-phone-screen"><span>▶</span></div></div>
-                    <div class="creative-tile-label"><b>Gerar Vídeo</b><small>Formato vertical</small></div>
-                  </div>
-                </div>
-                <div class="flex justify-between items-center mt-6 pt-5 border-t border-slate-900/10 text-[9px] uppercase tracking-[.16em] text-slate-600">
-                  <span>Fluxo criativo</span><span>Produto → Conteúdo → Divulgação</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TRUST AND DATA INTEGRITY -->
-      <section class="py-28 md:py-36 relative">
-        <div class="container mx-auto px-6">
-          <div class="max-w-4xl mx-auto text-center reveal">
-            <span class="section-kicker">Transparência em cada indicador</span>
-            <h2 class="text-4xl md:text-6xl font-serif leading-tight mt-6 mb-8">Dados confiáveis.<br><span class="italic">Decisões mais conscientes.</span></h2>
-            <p class="text-base md:text-lg text-slate-700/80 font-light leading-relaxed max-w-3xl mx-auto">
-              A Conexa IA não apresenta estimativas como fatos. A origem, o período e a atualização de cada indicador precisam estar claros — e dados indisponíveis serão identificados como tal.
-            </p>
-          </div>
-
-          <div class="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto mt-20">
-            <div class="reveal trust-card">
-              <span>01</span><iconify-icon icon="lucide:database" class="text-2xl"></iconify-icon>
-              <h3>Origem identificada</h3><p>Dados oficiais, observados e estimativas serão diferenciados.</p>
-            </div>
-            <div class="reveal trust-card" style="transition-delay: 120ms;">
-              <span>02</span><iconify-icon icon="lucide:calendar-clock" class="text-2xl"></iconify-icon>
-              <h3>Período explícito</h3><p>Vendas e tendências serão mostradas com o intervalo correto.</p>
-            </div>
-            <div class="reveal trust-card" style="transition-delay: 240ms;">
-              <span>03</span><iconify-icon icon="lucide:shield-check" class="text-2xl"></iconify-icon>
-              <h3>Sem números inventados</h3><p>Quando um indicador não estiver disponível, isso ficará visível.</p>
-            </div>
-          </div>
-          <p class="text-center text-[10px] uppercase tracking-[.16em] text-slate-600/70 mt-9">Os dados reais de produtos dependem da autorização e validação da Open API de afiliados Shopee.</p>
-        </div>
-      </section>
-
-      <section id="contato" class="py-28 md:py-36 bg-[#111111] text-white relative overflow-hidden">
-        <div class="absolute inset-0 pointer-events-none cta-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="container mx-auto px-6 relative z-10 text-center reveal">
-          <span class="section-kicker section-kicker-light">Conexa IA · Shopee</span>
-          <h2 class="text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.02] tracking-tight mt-7 mb-7">Boas escolhas.<br><span class="italic text-[#DAC9DF]">Boas ideias.</span></h2>
-          <p class="text-base md:text-lg text-white/65 max-w-xl mx-auto leading-relaxed font-light mb-10">Descubra oportunidades e transforme produtos em conteúdo para divulgar — em uma única jornada.</p>
-          <a href="/cadastro/" class="inline-flex items-center justify-center gap-4 px-8 py-4 rounded-full bg-white text-slate-900 text-sm font-semibold hover:scale-105 transition-transform">Começar agora <span aria-hidden="true">↗</span></a>
-          <p class="mt-6 text-xs text-white/50">Já tem uma conta? <a href="/login/" class="text-white underline underline-offset-4">Entrar</a></p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="py-16 md:py-20 border-t border-slate-900/10 bg-[#DAC9DF] relative overflow-hidden">
-      <div class="container mx-auto px-6 relative z-10">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
-          <div class="w-full md:w-auto">
-            <h2 class="footer-wordmark text-[15vw] md:text-[10vw] leading-[.78] tracking-tighter text-slate-900/10 font-bold select-none pointer-events-none">CONEXA IA.</h2>
-            <div class="flex items-center gap-2 mt-8">
-              <span class="brand-logo"><img data-brand-logo alt="Conexa"></span><span class="brand-suffix">IA</span>
-            </div>
-          </div>
-          <div class="flex flex-col gap-7 text-left md:text-right">
-            <div class="flex flex-col gap-3 text-slate-700 text-sm">
-              <a href="#garimpar" class="hover:text-slate-950 transition-colors">Garimpar</a>
-              <a href="#criacao" class="hover:text-slate-950 transition-colors">Criação</a>
-              <a href="#fluxo" class="hover:text-slate-950 transition-colors">Como funciona</a>
-              <a href="/login/" class="hover:text-slate-950 transition-colors">Entrar</a>
-            </div>
-            <p class="text-xs text-slate-600">© <span data-year></span> Conexa IA. Todos os direitos reservados.</p>
-          </div>
-        </div>
-        <div class="flex flex-col sm:flex-row justify-between gap-3 mt-12 pt-5 border-t border-slate-900/10 text-[10px] uppercase tracking-[.14em] text-slate-600/70">
-          <span>Descobrir · Criar · Divulgar</span>
-          <span>Integração de dados sujeita à autorização da Shopee.</span>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <script src="/brand-logo.js"></script>
-  <script src="/app.js"></script>
-  <script src="/conexa-landing.js"></script>
-</body>
-</html>
+        </footer>
+    </div>
+    <script>
+        const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => { if (window.scrollY > 50) { nav.classList.add('py-4', 'bg-[#DAC9DF]/80', 'backdrop-blur-md', 'border-b', 'border-slate-900/5'); nav.classList.remove('py-8'); } else { nav.classList.remove('py-4', 'bg-[#DAC9DF]/80', 'backdrop-blur-md', 'border-b', 'border-slate-900/5'); nav.classList.add('py-8'); } });
+        window.addEventListener('scroll', () => { const scrolled = window.scrollY; document.querySelectorAll('.parallax-card-up').forEach(el => el.style.setProperty('--scroll-offset-up', `${scrolled * -0.05}px`)); document.querySelectorAll('.parallax-card-down').forEach(el => el.style.setProperty('--scroll-offset-down', `${scrolled * 0.05}px`)); });
+        function updateTime() { const clockEl = document.getElementById('current-time'); if (clockEl) { const now = new Date(); let hours = now.getHours(); const minutes = now.getMinutes().toString().padStart(2, '0'); const ampm = hours >= 12 ? 'PM' : 'AM'; hours = hours % 12; hours = hours ? hours : 12; clockEl.textContent = `${hours}:${minutes} ${ampm}`; } }
+        setInterval(updateTime, 60000); updateTime();
+        const heroWrapper = document.getElementById('hero-content-wrapper');
+        window.addEventListener('scroll', () => { const scrolled = window.scrollY; if (scrolled < 1000 && heroWrapper) { heroWrapper.style.transform = `translateY(${scrolled * 0.4}px)`; heroWrapper.style.opacity = Math.max(0, 1 - scrolled / 600); } });
+    </script>
+</body></html>
