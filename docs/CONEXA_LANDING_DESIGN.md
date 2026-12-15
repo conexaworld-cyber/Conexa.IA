@@ -1,4 +1,4 @@
-# Conexa IA — landing page design implementation
+# Luminar — landing page design implementation
 
 The homepage adapts the supplied editorial landing-page reference to the Shopee affiliate product.
 
@@ -8,7 +8,7 @@ The homepage adapts the supplied editorial landing-page reference to the Shopee 
 - Two large feature cards that represent all three modules: Garimpar, Gerar Imagem and Gerar Vídeo.
 - Content-creation visual and product flow explanation.
 - Data transparency section.
-- Dark closing call to action and Conexa IA footer.
+- Dark closing call to action and Luminar footer.
 
 ## Motion
 - Viewport reveal via IntersectionObserver.
