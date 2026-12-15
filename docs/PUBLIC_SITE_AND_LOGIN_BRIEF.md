@@ -1,42 +1,51 @@
 # Brief de design — Website de apresentação e login
 
- > Status: proposta inicial para validação no OpenDesign. Marca definida como **Conexa IA**; protótipos e autenticação ainda não implementados.
+> Status: proposta inicial para validação no OpenDesign. Nome definido como **Conexa IA**; protótipos e autenticação ainda não implementados.
 
 ## Objetivo
 
-Criar a primeira experiência pública da plataforma de garimpo e criação de conteúdo para afiliados Shopee. A landing page deve explicar rapidamente o valor do produto e conduzir o visitante ao cadastro/login. A tela de autenticação deve manter a mesma linguagem visual, com foco em simplicidade e confiança.
+Criar a primeira experiência pública da plataforma de garimpo e criação de conteúdo para afiliados Shopee. A landing page deve explicar rapidamente o valor do produto e conduzir o visitante ao cadastro ou login. Qualquer pessoa poderá criar uma conta, sem necessidade de convite.
 
 ## Referências visuais
 
-- Lifemed (site e PDF): inspiração de minimalismo, hierarquia tipográfica, espaço em branco e objetividade; não reproduzir marca, textos, imagens ou composições.
-- Branding Conexa anexado e [projeto no Behance](https://www.behance.net/gallery/235919649/Conexa-Building-the-Next-Generation-of-Connectivity): usar a identidade de logo apresentada pelo usuário como direção da marca Conexa IA; ignorar os textos explicativos do material.
+- Lifemed (site e PDF): inspiração de minimalismo, hierarquia tipográfica forte, espaço em branco, superfícies claras, cartões discretos e apresentação objetiva. Não reproduzir marca, textos, imagens ou composições exclusivas.
+- Branding Conexa anexado e [projeto no Behance](https://www.behance.net/gallery/235919649/Conexa-Building-the-Next-Generation-of-Connectivity): referência exclusivamente para o logotipo Conexa e suas variações, conforme solicitado pelo responsável pelo produto.
 
 ## Identidade da marca
 
 - Nome de exibição: **Conexa IA**.
 - Usar o logotipo Conexa fornecido pelo responsável pelo produto: símbolo de conexão em quadrado arredondado e wordmark “Conexa”.
-- O material anexado apresenta variações positiva e negativa. Considerar apenas os logotipos, ignorando os textos explicativos da prancha.
-- Direção cromática observada: fundo verde-petróleo/carvão escuro, símbolo amarelo-lima/neon e wordmark cinza-claro; usar variantes monocromáticas conforme o fundo.
-- Não redesenhar, distorcer, alterar proporções ou recolorir o logo. Solicitar os arquivos originais vetoriais (SVG/PDF) ou PNG transparente para produção.
-- O Behance é referência complementar, não autorização para reutilizar ativos de terceiros.
+- Considerar somente os logotipos e suas variações; ignorar os textos explicativos da prancha de branding.
+- **As cores do branding pertencem ao logotipo. Não usar a paleta amarelo-lima/verde-petróleo como paleta visual do website ou da aplicação.**
+- Não redesenhar, distorcer, alterar proporções ou recolorir o logo. Usar a versão do logotipo adequada ao fundo, preservando seus arquivos e cores originais.
+- Solicitar os arquivos originais vetoriais (SVG/PDF) ou PNG transparente para a implementação final, se ainda não estiverem disponíveis.
 
-## Direção visual do website
+## Direção visual do website e da aplicação
 
-Combinar a marca escura e o acento amarelo-lima com uma interface sofisticada e limpa. Lima é cor de ação e destaque, não de grandes áreas de fundo. Usar superfícies claras, texto carvão, áreas de contraste verde-petróleo e CTAs com lima e texto escuro. Os acentos lilás/rosa/azul da referência Lifemed deixam de ser a paleta primária.
+Manter a direção visual minimalista que já estava planejada a partir da referência Lifemed. A identidade do logotipo e o design da interface são camadas distintas.
+
+- Fundo geral branco suave ou cinza muito claro.
+- Superfícies brancas e painéis em cinza muito claro.
+- Texto principal quase preto e texto secundário em cinza neutro.
+- Bordas finas e discretas.
+- Acentos suaves em lilás, azul e rosa, usados com moderação.
+- CTAs e ações primárias em tons escuros, com bom contraste.
+- Bastante espaço em branco, hierarquia tipográfica clara e cartões objetivos.
+- O logotipo deve ser inserido como ativo de marca, sem transformar suas cores em tokens de interface.
 
 ## 1. Landing page
 
 ### Navegação superior
-- Logo Conexa IA à esquerda.
+- Logo Conexa IA à esquerda, usando a variante compatível com o fundo.
 - Links âncora: Como funciona, Recursos e Para afiliados.
-- Ações à direita: Entrar (secundária) e Começar agora (primária).
-- Em mobile, navegação compacta com menu acessível e CTA de entrada visível.
+- Ações à direita: Entrar (secundária) e Criar minha conta (primária).
+- Em mobile, navegação compacta com menu acessível e CTA de cadastro visível.
 
 ### Hero
 - Eyebrow: "Mais inteligência para divulgar melhor".
 - Headline sugerida: "Encontre produtos com potencial. Crie conteúdo que chama atenção."
 - Texto de apoio: "Descubra oportunidades na Shopee e transforme produtos em conteúdo para divulgar — em um só lugar."
-- CTA primário: "Começar agora".
+- CTA primário: "Criar minha conta".
 - CTA secundário: "Conhecer a plataforma".
 - Composição visual original: mockup abstrato do produto digital mostrando uma lista de oportunidades e uma prévia de conteúdo. Usar dados explicitamente demonstrativos, sem simular métricas reais da Shopee como se fossem dados ao vivo.
 
@@ -58,15 +67,15 @@ Três passos em cartões simples:
 - Não prometer geração ou fidelidade perfeita antes da validação dos provedores.
 
 ### Chamada final e rodapé
-- CTA final objetivo para criar conta/entrar na lista de acesso, conforme a estratégia de lançamento definida.
+- CTA final para criar uma conta gratuitamente, quando a política comercial e os termos estiverem definidos.
 - Rodapé enxuto com links institucionais, contato e termos/privacidade quando existirem.
 
 ## 2. Tela de login
 
 ### Estrutura
-- Layout em duas áreas no desktop: formulário em superfície clara e painel visual abstrato complementar.
+- Layout em duas áreas no desktop: formulário em superfície clara e painel visual complementar, seguindo a linguagem limpa da landing page.
 - Em mobile, formulário em coluna única, sem elementos decorativos que prejudiquem o foco.
-- Mesmo logo Conexa IA e mesmos tokens da landing page; no desktop, painel visual pode usar fundo escuro e detalhes lima.
+- Usar o logotipo Conexa em variante adequada ao fundo, sem aplicar suas cores à interface.
 
 ### Campos e ações
 - E-mail.
@@ -87,11 +96,13 @@ Três passos em cartões simples:
 
 ## 3. Cadastro e recuperação
 
-Embora o primeiro recorte visual seja landing + login, mapear também:
+O cadastro é aberto: qualquer visitante pode criar uma conta.
+
 - Cadastro com nome, e-mail e senha.
-- Confirmação de e-mail, se exigida pelo provedor.
+- Confirmação de e-mail, se exigida pelo provedor de autenticação.
 - Recuperação de senha.
-- Termos e política de privacidade antes da ativação de contas.
+- Aceite dos termos e política de privacidade antes da ativação da conta.
+- Link de retorno para login para quem já possui uma conta.
 
 A implementação da autenticação deverá ser uma etapa separada, com provedor, persistência, proteção de rotas, sessão, recuperação e políticas de segurança definidos. O protótipo não deve sugerir que essas funções já existem.
 
@@ -105,18 +116,20 @@ A implementação da autenticação deverá ser uma etapa separada, com provedor
 ## 5. Critérios de aceite do protótipo
 
 - A proposta de valor é compreendida rapidamente sem exigir rolagem longa.
-- O CTA principal é identificável e consistente.
-- Landing e login compartilham a mesma identidade visual.
+- O CTA principal de cadastro é identificável e consistente.
+- Landing, login e cadastro compartilham a mesma linguagem visual.
+- A conta pode ser criada por qualquer visitante, sem convite.
+- O logotipo mantém proporções, cores originais e legibilidade nas variantes clara e escura.
+- As cores do logotipo não são reutilizadas como paleta da interface.
 - O layout funciona em celular e desktop sem overflow horizontal.
 - Conteúdo demonstrativo está identificado como ilustrativo.
 - Nenhuma métrica, integração ou autenticação é apresentada como funcional sem implementação.
-- A identidade Conexa IA deve ser aplicada sem alterar o logo; estratégia de cadastro deve ser definida antes de ativar CTAs.
 
 ## 6. Próxima sequência
 
-1. Obter arquivos oficiais do logo em vetor/PNG transparente e validar códigos de cor; definir estratégia de acesso (cadastro aberto ou convite/lista de espera).
-2. Criar no OpenDesign o fluxo e protótipos desktop/mobile da landing e login.
+1. Obter os arquivos oficiais do logo em vetor/PNG transparente, se ainda não estiverem disponíveis.
+2. Criar no OpenDesign o fluxo e protótipos desktop/mobile da landing, cadastro e login.
 3. Revisar hierarquia, conteúdo, acessibilidade e responsividade.
 4. Registrar decisões aprovadas no design system.
-5. Só então escolher a stack e implementar as telas no repositório da aplicação.
-6. Implementar autenticação real em uma etapa própria, sem misturar credenciais com o protótipo visual.
+5. Só então implementar as telas no repositório da aplicação.
+6. Implementar autenticação real em uma etapa própria, com cadastro aberto e controles de segurança adequados.
