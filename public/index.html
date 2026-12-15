@@ -114,8 +114,14 @@
         const nav = document.getElementById('main-nav');
         window.addEventListener('scroll', () => { if (window.scrollY > 50) { nav.classList.add('py-4', 'bg-[#DAC9DF]/80', 'backdrop-blur-md', 'border-b', 'border-slate-900/5'); nav.classList.remove('py-8'); } else { nav.classList.remove('py-4', 'bg-[#DAC9DF]/80', 'backdrop-blur-md', 'border-b', 'border-slate-900/5'); nav.classList.add('py-8'); } });
         window.addEventListener('scroll', () => { const scrolled = window.scrollY; document.querySelectorAll('.parallax-card-up').forEach(el => el.style.setProperty('--scroll-offset-up', `${scrolled * -0.05}px`)); document.querySelectorAll('.parallax-card-down').forEach(el => el.style.setProperty('--scroll-offset-down', `${scrolled * 0.05}px`)); });
-        function updateTime() { const clockEl = document.getElementById('current-time'); if (clockEl) { const now = new Date(); let hours = now.getHours(); const minutes = now.getMinutes().toString().padStart(2, '0'); const ampm = hours >= 12 ? 'PM' : 'AM'; hours = hours % 12; hours = hours ? hours : 12; clockEl.textContent = `${hours}:${minutes} ${ampm}`; } }
-        setInterval(updateTime, 60000); updateTime();
+        const brasiliaTimeFormatter = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', minute: '2-digit', hour12: true });
+        function updateTime() {
+            const clockEl = document.getElementById('current-time');
+            if (!clockEl) return;
+            clockEl.textContent = brasiliaTimeFormatter.format(new Date());
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
         const heroWrapper = document.getElementById('hero-content-wrapper');
         window.addEventListener('scroll', () => { const scrolled = window.scrollY; if (scrolled < 1000 && heroWrapper) { heroWrapper.style.transform = `translateY(${scrolled * 0.4}px)`; heroWrapper.style.opacity = Math.max(0, 1 - scrolled / 600); } });
     </script>
