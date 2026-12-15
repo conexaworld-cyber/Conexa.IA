@@ -32,6 +32,8 @@ Nenhuma métrica de produto, afiliados, vendas, comissão ou popularidade deve s
 
 ## Aplicação web — primeira entrega
 
+**Site publicado:** [https://conexa-ia-web.vercel.app](https://conexa-ia-web.vercel.app) — primeira implantação no subdomínio padrão Vercel; ainda sem domínio próprio.
+
 A primeira versão da experiência pública está em `public/`:
 - `public/index.html` — landing page responsiva.
 - `public/cadastro/` — interface de cadastro aberto.
