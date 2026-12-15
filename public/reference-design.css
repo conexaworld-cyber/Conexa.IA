@@ -1,0 +1,66 @@
+/* Conexa IA — visual system derived from the approved reference landing page.
+   Keep these tokens aligned with public/index.html. Logo artwork remains untouched. */
+:root{
+  --reference-bg:#DAC9DF;--reference-accent:#FF4500;--reference-card:#111111;
+  --reference-ink:#17171A;--reference-muted:#495C7A;--reference-border:rgba(23,23,26,.16);
+  --reference-serif:"Playfair Display",Georgia,serif;--reference-sans:"Inter",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--reference-sans);color:var(--reference-ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.auth-page{min-height:100vh;background:var(--reference-bg);position:relative;overflow-x:hidden}
+.auth-page:before,.auth-page:after{content:"";position:fixed;z-index:0;pointer-events:none;width:min(58vw,760px);aspect-ratio:1;border-radius:50%;filter:blur(95px);opacity:.48}
+.auth-page:before{top:-28%;left:-14%;background:radial-gradient(circle,rgba(255,179,186,.72),rgba(218,201,223,0) 68%)}
+.auth-page:after{right:-18%;bottom:-32%;background:radial-gradient(circle,rgba(255,69,0,.18),rgba(255,255,255,.24) 40%,rgba(218,201,223,0) 72%)}
+.auth-layout{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:minmax(440px,.92fr) minmax(420px,1.08fr);gap:0}
+.auth-panel{min-height:100vh;padding:34px clamp(28px,6vw,92px) 26px;display:flex;flex-direction:column;background:rgba(255,255,255,.28);backdrop-filter:blur(12px)}
+.auth-brand{display:inline-flex;align-items:center;gap:10px;width:max-content}
+.brand-logo-frame{display:flex;align-items:center;width:118px;height:52px;overflow:hidden;border-radius:8px;background:#101d1b}
+.brand-logo-frame img{width:100%;height:100%;object-fit:contain}
+.brand-ia{font-size:15px;font-weight:700;letter-spacing:-.06em}
+.auth-content{width:min(100%,460px);margin:auto}
+.auth-content-compact{margin-block:36px}
+.back-link{display:inline-block;margin-bottom:34px;font-size:12px;color:rgba(23,23,26,.68);transition:color .2s}
+.back-link:hover{color:var(--reference-accent)}
+.auth-kicker,.aside-overline{display:block;font-size:10px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;color:rgba(23,23,26,.58)}
+.auth-content h1{font-family:var(--reference-serif);font-size:clamp(38px,4.1vw,58px);font-weight:400;line-height:1.08;letter-spacing:-.045em;margin:17px 0 16px}
+.auth-content h1 em{font-weight:400;color:#5c536b}
+.auth-intro{max-width:410px;margin:0 0 30px;font-size:14px;line-height:1.8;color:var(--reference-muted);font-weight:300}
+.auth-form{display:flex;flex-direction:column;gap:10px}
+.auth-form label{font-size:12px;font-weight:500;color:#33313a}
+.auth-form input{width:100%;height:52px;padding:0 15px;border:1px solid rgba(23,23,26,.18);border-radius:3px;background:rgba(255,255,255,.56);color:var(--reference-ink);font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.auth-form input::placeholder{color:#85818d}
+.auth-form input:focus{border-color:var(--reference-accent);box-shadow:0 0 0 3px rgba(255,69,0,.10)}
+.password-label{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.password-label a,.auth-switch a{color:#8f351e;text-decoration:underline;text-underline-offset:3px}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:82px}
+.toggle-password{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:#6c6672;font-size:11px;cursor:pointer}
+.button{min-height:54px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;gap:14px;border:1px solid transparent;border-radius:999px;font-size:13px;font-weight:500;transition:transform .2s,background .2s;cursor:pointer}
+.button:hover{transform:scale(1.025)}
+.button-dark{background:#17171a;color:#fff}
+.button-dark:hover{background:#303039}
+.auth-submit{width:100%;margin-top:16px}
+.auth-submit span{font-size:17px}
+.form-feedback{min-height:18px;font-size:12px;color:#8f351e;line-height:1.5}
+.auth-switch{margin-top:21px;font-size:12px;color:#5c5963}
+.legal-placeholder{font-size:10px;line-height:1.6;color:#77717e;margin:5px 0}
+.auth-foot{display:flex;justify-content:space-between;gap:16px;margin-top:28px;color:rgba(23,23,26,.56);font-size:10px}
+.auth-foot a:hover{color:var(--reference-accent)}
+.auth-aside{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:clamp(36px,7vw,100px);background:rgba(17,17,17,.96);color:#fff}
+.auth-aside:before{content:"";position:absolute;width:75%;aspect-ratio:1;left:8%;top:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,69,0,.26),rgba(218,201,223,.08) 38%,transparent 70%);filter:blur(35px);pointer-events:none}
+.auth-aside-content{position:relative;z-index:1;max-width:590px;margin:auto}
+.aside-mark{font-size:42px;color:var(--reference-accent);margin-bottom:42px}
+.auth-aside .aside-overline{color:rgba(255,255,255,.55)}
+.auth-aside h2{max-width:590px;margin:24px 0 18px;font-family:var(--reference-serif);font-size:clamp(40px,5vw,72px);font-weight:400;line-height:1.04;letter-spacing:-.04em}
+.auth-aside p{max-width:430px;color:rgba(255,255,255,.62);font-size:14px;font-weight:300;line-height:1.9}
+.auth-aside-caption{position:absolute;left:clamp(36px,7vw,100px);bottom:30px;color:rgba(255,255,255,.45);font-size:9px;letter-spacing:.16em}
+.auth-aside-caption span{padding:0 8px;color:var(--reference-accent)}
+.aside-orbit{position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+.orbit-1{width:390px;height:390px;right:-220px;top:-110px}
+.orbit-2{width:520px;height:520px;right:-285px;top:-175px;border-color:rgba(255,69,0,.22)}
+@media(max-width:900px){.auth-layout{grid-template-columns:1fr}.auth-panel{min-height:100vh;padding-inline:clamp(24px,8vw,64px)}.auth-aside{display:none}.auth-content{padding-block:54px}}
+@media(max-width:520px){.auth-panel{padding:24px 22px 20px}.auth-content{padding-block:35px}.auth-content h1{font-size:42px}.auth-foot{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
