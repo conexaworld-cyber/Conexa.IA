@@ -115,14 +115,13 @@ A confiança nos dados é parte central da proposta de valor. A interface e os s
 
 ### 7.1 Lacuna de dados a resolver na descoberta técnica
 
-A Central do Afiliado da Shopee documenta métricas relacionadas ao desempenho dos links do próprio afiliado, como cliques, pedidos, itens vendidos e comissão estimada. Isso não comprova, por si só, que exista acesso público a uma contagem agregada de todos os afiliados que promovem cada produto ou às vendas mensais totais de cada produto.
+A descoberta documental encontrou a Open API oficial do Programa de Afiliados Shopee. A Shopee descreve capacidades de consulta de ofertas de produtos, geração de short links e relatórios de conversões/validações. Uma referência técnica de terceiros descreve o endpoint GraphQL brasileiro e campos candidatos como nome, imagem, preço, vendas e comissão; como não é documentação oficial, esses campos e, principalmente, o período do campo `sales` precisam ser confirmados com credenciais autorizadas no Explorer.
 
-Portanto, antes de implementar o ranking definitivo, validar para cada campo: fonte autorizada, cobertura, atualização, limites de uso e termos aplicáveis. Não assumir que raspagem de páginas ou endpoints não documentados seja uma integração aprovada.
+A contagem de afiliados que promovem cada produto segue sem fonte confirmada. A documentação oficial da Shopee também mostra que os “Produtos mais vendidos” consideram vendas dos últimos 30 dias e “Tendências” considera procura nos últimos 7 dias no Portal do Afiliado. Isso permite usar sinais oficiais de procura, mas não autoriza rotular uma métrica de vendas sem período conhecido como vendas mensais.
 
-Referências oficiais consultadas:
-- [Central do Afiliado — métricas da conta](https://help.shopee.com.br/portal/10/article/127648-Conhe%C3%A7a-a-Plataforma-de-Criadores-e-Afiliados-da-Shopee)
-- [Termos e condições do Programa de Afiliados](https://help.shopee.com.br/portal/10/article/124094?seo=1)
-- [Como gerar links de afiliado](https://help.shopee.com.br/portal/10/article/128461-Como-gerar-links-de-produtos-ou-lojas)
+Não utilizar scraping: os Termos do Programa de Afiliados, seção 4.3(d), proíbem métodos automatizados de extração de dados para os fins descritos na cláusula. A matriz e o plano de validação estão em [Viabilidade de dados Shopee](SHOPEE_DATA_FEASIBILITY.md).
+
+Referências oficiais e complementares, com força das evidências e ressalvas, estão reunidas em [Viabilidade de dados Shopee](SHOPEE_DATA_FEASIBILITY.md).
 
 ### 7.2 Modelo inicial de oportunidade
 
