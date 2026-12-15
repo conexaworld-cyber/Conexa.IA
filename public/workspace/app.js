@@ -182,7 +182,7 @@
       <div class="panel-header"><p class="panel-kicker">Prévia do vídeo</p><span class="panel-index">02 / 03</span></div>
       <div class="visual-panel-inner">
         <div class="video-frame">
-          <div class="video-frame-inner"><span class="video-play" aria-hidden="true">▶</span><strong>Seu vídeo aparecerá aqui</strong><small>Formato vertical 9:16</small></div>
+          <img class="visual-preview" alt="Imagem do produto enviada como referência para vídeo"><div class="video-frame-inner"><span class="video-play" aria-hidden="true">▶</span><strong>Seu vídeo aparecerá aqui</strong><small>Formato vertical 9:16</small></div>
         </div>
         <p class="mini-note">A geração e a reprodução estarão disponíveis após a conexão do provedor.</p>
       </div>
@@ -213,8 +213,10 @@
 
   function setView(view) {
     const screen = screens[view] || screens.overview;
+    grid.querySelectorAll("img[data-object-url]").forEach((image) => URL.revokeObjectURL(image.dataset.objectUrl));
     grid.innerHTML = screen.content;
-    title.textContent = screen.title;
+    if (title) title.textContent = screen.title;
+    document.title = screen.title + " — Luminar";
     document.body.dataset.view = view;
     navItems.forEach((item) => {
       const active = item.dataset.view === view;
