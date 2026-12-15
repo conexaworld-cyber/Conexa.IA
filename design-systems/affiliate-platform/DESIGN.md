@@ -1,9 +1,9 @@
-# Conexa IA — Design System
+# Luminar — Design System
 
 > Referência visual aprovada: `public/index.html`. A landing page define a linguagem visual oficial para o website e para o workspace.
 
 ## Identidade da marca
-- Produto: **Conexa IA**.
+- Produto: **Luminar**.
 - Preservar o logotipo original, suas proporções, cores e variantes.
 - O logo é um ativo independente e não define as cores da interface.
 - Não redesenhar, distorcer ou recolorir o logo.
