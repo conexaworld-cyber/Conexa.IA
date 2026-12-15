@@ -15,12 +15,13 @@ A chave publishable está no arquivo público public/supabase-config.js; isso é
 
 No projeto, abrir **Authentication → URL Configuration**:
 
-- Manter a **Site URL** de produção existente: https://conexa-ia-web-conexa-ia.vercel.app
+- Definir a **Site URL** como o domínio canônico de produção: https://conexa-ia-web-conexa-ia.vercel.app
 - Em **Redirect URLs**, adicionar:
   - https://conexa-ia-web-git-design-conexa-reference-system-conexa-ia.vercel.app/**
+  - https://conexa-ia-web-conexa-ia.vercel.app/**
   - http://localhost:3000/** (somente para desenvolvimento local)
 
-A aplicação usa o domínio estável da branch de preview para os links de confirmação de cadastro e recuperação de senha. Isso evita depender de URLs únicas de cada deploy.
+Na branch de preview, os links usam o domínio estável da branch para não depender de URLs únicas de cada deploy. No domínio canônico de produção, o cliente usa automaticamente a origem atual. Antes de mudar o domínio de produção, atualizar também productionOrigin em public/supabase-config.js e os Redirect URLs do Supabase.
 
 Em **Authentication → Providers → Email**, manter o provedor de e-mail habilitado e a confirmação de e-mail ativa. Para uso público em produção, configurar um SMTP próprio e testar a entrega dos e-mails.
 
