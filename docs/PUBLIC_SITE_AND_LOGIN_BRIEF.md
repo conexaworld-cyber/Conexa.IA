@@ -67,7 +67,7 @@ Três passos em cartões simples:
 - Não prometer geração ou fidelidade perfeita antes da validação dos provedores.
 
 ### Chamada final e rodapé
-- CTA final para criar uma conta gratuitamente, quando a política comercial e os termos estiverem definidos.
+- CTA final para criar uma conta, sem sugerir gratuidade ou plano comercial ainda não definido.
 - Rodapé enxuto com links institucionais, contato e termos/privacidade quando existirem.
 
 ## 2. Tela de login
