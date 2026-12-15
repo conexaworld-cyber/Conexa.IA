@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#D2C8BD">
+  <meta name="description" content="Workspace Luminar para encontrar produtos e criar conteúdo para afiliados Shopee.">
+  <title>Workspace — Luminar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/workspace/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <button class="nav-item is-active" type="button" data-view="overview" aria-current="page">Visão geral</button>
+        <button class="nav-item" type="button" data-view="garimpar">Garimpar</button>
+        <button class="nav-item" type="button" data-view="imagem">Gerar imagem</button>
+        <button class="nav-item" type="button" data-view="video">Gerar vídeo</button>
+      </nav>
+
+      <a class="brand" href="/" aria-label="Luminar — página inicial">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>Luminar</span>
+      </a>
+
+      <div class="topbar-actions">
+        <form class="global-search" data-search-form role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input type="search" name="q" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+          <kbd>/</kbd>
+        </form>
+        <button class="period-control" type="button" disabled aria-label="Período indisponível enquanto a API não estiver conectada">
+          <span>30 dias</span><span aria-hidden="true">⌄</span>
+        </button>
+        <button class="icon-button" type="button" aria-label="Notificações indisponíveis" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+        </button>
+        <div class="user-avatar" aria-label="Prévia da conta">L</div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">PAINEL DE AFILIADOS</p>
+          <h1 data-page-title>Visão geral</h1>
+        </div>
+        <span class="connection-status"><span class="status-dot"></span> API Shopee pendente</span>
+      </div>
+
+      <div class="integration-notice" role="status">
+        <span class="notice-symbol" aria-hidden="true">i</span>
+        <p>Workspace em prévia. Os dados de produtos, vendas, concorrência e comissão serão exibidos após a liberação e conexão da API oficial da Shopee.</p>
+      </div>
+
+      <section class="workspace-grid" data-workspace-grid aria-live="polite">
+        <!-- Conteúdo inserido por workspace/app.js -->
+      </section>
+
+      <footer class="workspace-footer">
+        <span>LUMINAR <b>•</b> WORKSPACE</span>
+        <span>Prévia funcional · Integrações ainda não conectadas</span>
+      </footer>
+    </main>
+  </div>
+  <script src="/workspace/app.js"></script>
+</body>
+</html>
