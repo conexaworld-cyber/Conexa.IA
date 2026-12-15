@@ -1,4 +1,26 @@
-# Direção visual — Plataforma de Afiliados
+# Direção visual — Conexa IA
+
+## Identidade da marca
+
+O nome do produto é **Conexa IA**. O logo fornecido apresenta símbolo de elo/conexão em quadrado arredondado e wordmark “Conexa”, com versão principal de símbolo amarelo-lima/neon sobre fundo verde-petróleo/carvão e wordmark cinza-claro, além de variações monocromáticas. O material anexado contém textos explicativos; considerar somente os logotipos, conforme solicitado.
+
+Não redesenhar, deformar, alterar proporções ou recolorir o logo. Solicitar os arquivos originais (SVG/PDF vetorial ou PNG transparente) antes da implementação de produção. O link [Behance — Conexa: Building the Next Generation of Connectivity](https://www.behance.net/gallery/235919649/Conexa-Building-the-Next-Generation-of-Connectivity) é referência complementar; não presumir autorização de uso de ativos hospedados por terceiros.
+
+## Paleta da marca — leitura provisória dos anexos
+
+Os valores são aproximações visuais de imagens rasterizadas, não especificações oficiais; confirmar com os arquivos originais.
+
+| Token | Valor provisório | Uso |
+|---|---|---|
+| Brand dark | `#101D1B` | Fundo institucional e áreas de contraste |
+| Brand lime | `#D7FF00` | Símbolo, CTA e destaques pontuais |
+| Brand light | `#D3D5D4` | Wordmark em fundo escuro |
+| Ink | `#111A18` | Texto principal |
+| Background | `#FAFAF9` | Fundo da aplicação |
+| Surface | `#FFFFFF` | Cards e painéis |
+| Surface muted | `#F2F3F1` | Superfícies secundárias |
+| Border | `#E3E6E3` | Divisórias |
+| Muted text | `#68716D` | Texto secundário |
 
 ## Objetivo
 
@@ -6,7 +28,7 @@ Criar uma experiência contemporânea, minimalista e sofisticada, que transmita 
 
 ## Referência analisada
 
-A referência fornecida foi [Lifemed](https://lifemed.ai/) e o PDF de cinco páginas anexado à conversa. A leitura visual do PDF identificou:
+A Lifemed (site e PDF fornecidos anteriormente) permanece referência de linguagem visual — minimalismo, hierarquia tipográfica, espaço em branco e apresentação objetiva. O branding Conexa anexado define a identidade da marca. A leitura visual do PDF Lifemed identificou:
 
 - **Página 1:** navegação discreta, headline central, bastante espaço em branco, elemento abstrato translúcido em tons suaves e bloco de métricas em cinza-claro.
 - **Página 3:** seções com título e texto curto, imagem panorâmica de destaque e grupos de cartões com imagens.
@@ -21,10 +43,11 @@ Esses elementos são referências de linguagem visual. Não copiar logotipo, tex
 2. **Minimalismo funcional:** manter respiro, mas não esconder métricas úteis nem obrigar o usuário a abrir vários detalhes para comparar produtos.
 3. **Hierarquia consistente:** títulos objetivos; nomes e imagens dos produtos em primeiro plano; números relevantes com rótulos, unidades e período.
 4. **Neutros como base:** superfícies claras, texto escuro, bordas sutis e cinzas suaves.
-5. **Cor como acento:** lilás, azul e rosa em gradientes ou detalhes muito pontuais; não colorir cada card ou indicador.
-6. **Movimento com propósito:** transições discretas; animação não deve atrasar tarefas frequentes.
-7. **Responsividade real:** Garimpar precisa continuar comparável e legível em celular, não apenas reduzir o layout desktop.
-8. **Acessibilidade:** contraste suficiente, foco visível, áreas de toque adequadas, rótulos explícitos e ausência de dependência exclusiva de cor.
+5. **Lima como acento:** usar o amarelo-lima da marca em ações primárias e detalhes pontuais; não colorir cada card ou indicador.
+6. **Contraste escuro:** reservar verde-petróleo/carvão para navegação, rodapé e painéis de contraste.
+7. **Movimento com propósito:** transições discretas; animação não deve atrasar tarefas frequentes.
+8. **Responsividade real:** Garimpar precisa continuar comparável e legível em celular, não apenas reduzir o layout desktop.
+9. **Acessibilidade:** contraste suficiente, foco visível, áreas de toque adequadas, rótulos explícitos e ausência de dependência exclusiva de cor.
 
 ## Aplicação às três abas
 
@@ -52,27 +75,28 @@ Esses elementos são referências de linguagem visual. Não copiar logotipo, tex
 
 ## Tokens visuais provisórios
 
-Os valores abaixo são uma hipótese inicial para prototipação, não uma identidade final. Validar contraste, acessibilidade e consistência no OpenDesign.
+Os valores abaixo são aproximações visuais dos anexos rasterizados, não especificações oficiais. Confirmar os códigos com os arquivos originais da marca e validar contraste no OpenDesign.
 
 | Token | Valor provisório | Uso |
 |---|---|---|
-| Background | `#FAFAFB` | Fundo geral |
-| Surface | `#F2F2F4` | Cards e painéis discretos |
+| Brand dark | `#101D1B` | Fundo institucional/contraste |
+| Brand lime | `#D7FF00` | CTA e detalhes |
+| Brand light | `#D3D5D4` | Wordmark em fundo escuro |
+| Background | `#FAFAF9` | Fundo geral |
+| Surface | `#FFFFFF` | Cards e painéis |
+| Surface muted | `#F2F3F1` | Painéis discretos |
 | Surface elevated | `#FFFFFF` | Superfícies em primeiro plano |
-| Text | `#17171A` | Texto principal |
-| Muted | `#686873` | Texto secundário |
-| Border | `#E6E6EA` | Divisórias e contornos |
-| Accent lavender | `#BCA8F5` | Acentos suaves |
-| Accent blue | `#91A7F5` | Acentos e gradientes |
-| Accent pink | `#E9B9DE` | Acentos decorativos |
-| Primary action | `#17171A` | Botões principais e CTA |
+| Text | `#111A18` | Texto principal |
+| Muted | `#68716D` | Texto secundário |
+| Border | `#E3E6E3` | Divisórias e contornos |
+| Primary action | `#D7FF00` | Botões e CTA com texto escuro |
 
 ## Tipografia e componentes
 
 - Preferir uma sans-serif contemporânea, de alta legibilidade, com poucos pesos.
 - Usar títulos com escala expressiva, mas sem competir com os produtos.
 - Evitar sombras pesadas, bordas grossas, excesso de pills e excesso de gradientes.
-- Botões primários escuros; ações secundárias discretas.
+- Botões primários em amarelo-lima com texto escuro (após validação de contraste); ações secundárias discretas.
 - Cards com espaçamento interno consistente e alinhamento rigoroso de números.
 - Ícones simples e consistentes.
 
