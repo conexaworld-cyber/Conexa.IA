@@ -78,6 +78,7 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
   copilot-review:
+    if: vars.ECC_COPILOT_ENABLED == 'true'
     name: Revisão automatizada com ECC + Copilot
     needs: install-ecc
     runs-on: ubuntu-latest
