@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fafafb">
+  <meta name="description" content="Entre na sua conta Conexa IA."><title>Entrar — Conexa IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-panel">
+      <a class="brand auth-brand" href="/" aria-label="Voltar para Conexa IA"><span class="brand-logo-frame"><img data-brand-logo alt="Conexa"></span><span class="brand-ia">IA</span></a>
+      <div class="auth-content">
+        <a class="back-link" href="/">← Voltar para o início</a>
+        <span class="auth-kicker">BEM-VINDO DE VOLTA</span>
+        <h1>Que bom ter você <em>por aqui.</em></h1>
+        <p class="auth-intro">Entre na sua conta para continuar descobrindo oportunidades e criando conteúdo.</p>
+        <form class="auth-form" data-auth-form="login" novalidate>
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+          <div class="password-label"><label for="password">Senha</label><a href="/recuperar-senha/">Esqueceu a senha?</a></div>
+          <div class="password-wrap"><input id="password" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required><button class="toggle-password" type="button" data-toggle-password aria-label="Mostrar senha">Mostrar</button></div>
+          <button class="button button-dark auth-submit" type="submit">Entrar <span>↗</span></button>
+          <div class="form-feedback" data-feedback aria-live="polite"></div>
+        </form>
+        <p class="auth-switch">Ainda não tem uma conta? <a href="/cadastro/">Criar conta</a></p>
+      </div>
+      <div class="auth-foot"><span>© <span data-year></span> Conexa IA</span><a href="/">Voltar ao site</a></div>
+    </section>
+    <aside class="auth-aside">
+      <div class="auth-aside-content">
+        <div class="aside-mark">✳</div>
+        <span class="aside-overline">DESCUBRA · CRIE · DIVULGUE</span>
+        <h2>Uma ideia pode ser o começo de uma grande oportunidade.</h2>
+        <p>Organize suas descobertas e dê vida a novas formas de apresentar produtos.</p>
+        <div class="aside-orbit orbit-1"></div><div class="aside-orbit orbit-2"></div>
+      </div>
+      <div class="auth-aside-caption">CONEXA IA <span>•</span> INTELIGÊNCIA PARA QUEM DIVULGA</div>
+    </aside>
+  </main>
+  <script src="/brand-logo.js"></script><script src="/app.js"></script>
+</body>
+</html>
