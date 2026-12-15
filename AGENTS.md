@@ -24,6 +24,7 @@ Construir uma plataforma confiável de garimpo de produtos da Shopee e criação
 - Mantenha o design system da plataforma em `design-systems/affiliate-platform/DESIGN.md` e sincronize nele as decisões visuais aprovadas.
 - Avalie sempre desktop e mobile, incluindo carregamento, vazio, erro, dados incompletos e acessibilidade.
 - Use a Lifemed apenas como referência de minimalismo, hierarquia, espaço em branco e sofisticação. Não copie marca, conteúdo, identidade ou composição exclusiva.
+- O nome do produto é Conexa IA. O logotipo Conexa deve ser usado como ativo de marca preservando o arquivo original; suas cores próprias NÃO devem ser reutilizadas na interface. Para website e aplicação, mantenha os tokens neutros e os acentos suaves lilás/azul/rosa definidos em `design-systems/affiliate-platform/DESIGN.md`, com CTAs escuros. Não substituir essa direção pela paleta do logotipo.
 - Não faça mudanças no código-fonte do repositório OpenDesign para implementar funcionalidades do nosso produto. Este repositório é o código da plataforma; OpenDesign é a ferramenta de design.
 
 ## Integridade de dados e integrações
