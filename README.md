@@ -1,31 +1,33 @@
-# Conexa.IA — ECC no GitHub Actions
+# Plataforma de Garimpo e Conteúdo para Afiliados Shopee
 
-Este repositório integra o [Everything Claude Code (ECC)](https://github.com/affaan-m/ECC) ao **GitHub Copilot CLI**.
+Uma plataforma para ajudar afiliados a descobrir produtos com potencial de divulgação e criar conteúdo promocional com inteligência artificial.
 
-## O que fica instalado
+## Visão do produto
 
-O workflow `.github/workflows/ecc-agent.yml` obtém o código oficial do ECC no commit fixado `a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad`, instala o perfil `full` para o destino Copilot e grava os arquivos gerados no próprio Git:
-- agentes personalizados em `.github/agents/`;
-- skills em `.github/skills/`;
-- regras convertidas para instruções Copilot em `.github/instructions/ecc/`;
-- helpers necessários sob `.github/ecc/`.
+Reunir em um único lugar:
+- **Garimpar:** descobrir e comparar produtos considerando demanda, concorrência e comissão, com fontes e atualização dos dados rastreáveis.
+- **Gerar Imagem:** criar peças publicitárias com o produto selecionado ou uma imagem enviada pelo usuário.
+- **Gerar Vídeo:** produzir vídeos promocionais curtos, com opções de estilo e narração.
 
-A instalação é repetida nas execuções para reparar arquivos ausentes ou divergentes. O clone do ECC fica no runner temporário; apenas os arquivos gerados são mantidos neste repositório.
+A prioridade inicial é Garimpar. A criação de imagens vem em seguida; a geração de vídeos será desenvolvida depois.
 
-## Execução automática
+## Documentação do produto
 
-O workflow roda em pushes para `main` (exceto alterações apenas nos arquivos gerados), semanalmente às segundas-feiras e manualmente em **Actions → ECC Copilot Review → Run workflow**.
+- [Documento fundador](docs/PRODUCT_FOUNDATION.md) — visão, requisitos, regras de confiabilidade e fases.
+- [Direção visual](docs/DESIGN_DIRECTION.md) — princípios visuais inspirados na referência Lifemed, sem clonagem.
+- [Design system inicial](design-systems/affiliate-platform/DESIGN.md) — tokens provisórios e regras para prototipagem no OpenDesign.
+- [Regras para agentes](AGENTS.md) — fluxo e princípios obrigatórios para ECC, Copilot e OpenDesign.
 
-A revisão com Copilot CLI roda automaticamente após a instalação do ECC. Ela usa o `GITHUB_TOKEN` com `copilot-requests: write` e publica o relatório no resumo da execução. A conta precisa ter um plano elegível e a política de uso em Actions autorizada. O job de IA é somente leitura: não recebe permissão para gravar código ou fazer push. Se o Copilot ainda bloquear a chamada, consulte o erro da etapa de revisão em Actions → ECC Copilot Review.
+## Ferramentas de desenvolvimento
 
-## Requisitos da conta
+Este repositório está preparado para usar o [Everything Claude Code (ECC)](https://github.com/affaan-m/ECC) com o GitHub Copilot CLI. Os agentes, skills e instruções gerados ficam versionados em `.github/agents/`, `.github/skills/` e `.github/instructions/ecc/`.
 
-O workflow usa o `GITHUB_TOKEN` efêmero com `copilot-requests: write`; não é necessário salvar um PAT ou uma chave de API. A conta proprietária do repositório precisa ter acesso/licença ao GitHub Copilot CLI. O consumo é contabilizado conforme a modalidade Copilot da conta.
+O [OpenDesign](https://github.com/conexaworld-cyber/open-design) é utilizado como workspace de briefing, design system e prototipação. Seu repositório é mantido separado do código da aplicação.
 
-## Limitações
+## Princípio de confiabilidade
 
-O adaptador Copilot do ECC instala agentes, skills, regras e helpers compatíveis, mas **não instala hooks de runtime nem comandos de slash** que dependem do modelo de eventos de outros harnesses. Cada execução do GitHub Actions usa um runner temporário; a persistência vem dos arquivos versionados neste repositório, não de um processo 24/7.
+Nenhuma métrica de produto, afiliados, vendas, comissão ou popularidade deve ser inventada. Cada dado precisa ter fonte, período e horário de atualização; estimativas devem ser identificadas como estimativas. A disponibilidade dos dados agregados da Shopee ainda é uma etapa de validação técnica.
 
-## Atualização do ECC
+## Estado atual
 
-O commit upstream está fixado em `a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad`. Para atualizar, altere `ECC_SOURCE_SHA` no workflow para um commit revisado do repositório oficial e faça push para `main`.
+Documentação fundadora e regras iniciais versionadas. A implementação da aplicação ainda não começou. A primeira etapa de produto é validar as fontes de dados e prototipar a experiência Garimpar.
