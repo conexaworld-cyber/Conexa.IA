@@ -19,7 +19,10 @@ body { margin: 0; color: var(--ink); background: var(--sand); font-family: var(-
 button, input, select, textarea { font: inherit; }
 button { color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.app-shell { min-height: 100vh; max-width: 1680px; margin: 0 auto; background: var(--paper); }
+.app-shell { min-height: 100vh; max-width: 1680px; margin: 0 auto; background: var(--paper); visibility: hidden; }
+body.auth-ready .app-shell { visibility: visible; }
+.auth-gate { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 24px; background: var(--paper); color: var(--ink); font-size: 13px; text-align: center; }
+.auth-gate[hidden] { display: none; }
 .topbar { min-height: 78px; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 24px; padding: 0 34px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .primary-nav { display: flex; align-items: center; gap: clamp(12px, 1.7vw, 28px); min-width: 0; }
 .nav-item { position: relative; min-height: 78px; padding: 0 1px; border: 0; background: transparent; color: #877d73; font-size: 11px; font-weight: 500; white-space: nowrap; cursor: pointer; }
@@ -38,7 +41,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .period-control:disabled, .icon-button:disabled { cursor: not-allowed; opacity: .62; }
 .icon-button { display: grid; width: 34px; height: 36px; place-items: center; border: 1px solid var(--line); background: #fffefa; }
 .icon-button svg { width: 15px; height: 15px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.user-avatar { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #DAAD9E; color: var(--ink); font-size: 11px; font-weight: 700; }
+.user-avatar { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #DAAD9E; color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; }
+.user-avatar:hover { filter: brightness(.96); }
+.user-avatar:disabled { cursor: wait; opacity: .6; }
 .main-content { padding: 20px 34px 20px; }
 .page-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 0 0 18px; }
 .eyebrow { margin: 0 0 7px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
