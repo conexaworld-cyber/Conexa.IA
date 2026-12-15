@@ -1,12 +1,11 @@
 # ECC integration record
 
 - Upstream: https://github.com/affaan-m/ECC
-- Official package: `ecc-universal`
-- Pinned version: `2.2.3`
-- Selected profile: `developer`
+- Source commit: `a708b41a936c9aeb073f5cf0baaa4b5ff003f7ad`
+- Selected profile: `full`
 - Harness target: `copilot`
-- Installer: `ecc install --profile developer --target copilot --no-hooks`
+- Installer: `node scripts/ecc.js install --profile full --target copilot --no-hooks`
 
-The generated project agents, skills and instructions are committed to this repository by the `install-ecc` job. The AI review job uses Copilot CLI with read-only repository permissions. It does not auto-edit application files.
+The GitHub Actions workflow obtains the pinned official source, installs the complete compatible Copilot profile, and commits generated agents, skills, rules and declared helpers into this repository. The AI review job uses Copilot CLI with read-only repository permissions.
 
-The Copilot adapter does not run ECC's Claude/Cursor runtime hooks. Each GitHub Actions job runs on a temporary hosted runner; persistence comes from versioned files in this repository, not from a continuously running process.
+The Copilot adapter does not install runtime hooks or slash commands that depend on other harness event models. Each Actions run uses a temporary hosted runner; persistence comes from version-controlled generated files.
