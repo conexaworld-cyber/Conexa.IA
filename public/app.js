@@ -68,7 +68,6 @@
         const name = String(data.get("name") || "").trim();
         const password = String(data.get("password") || "");
         const confirmPassword = String(data.get("confirmPassword") || "");
-        const acceptedTerms = form.querySelector('[name="terms"]')?.checked;
         if (name.length < 2) {
           showFeedback(form, "Informe seu nome completo.", "error");
           form.querySelector('[name="name"]')?.focus();
@@ -82,10 +81,6 @@
         if (password !== confirmPassword) {
           showFeedback(form, "As senhas não são iguais. Confira os dois campos.", "error");
           form.querySelector('[name="confirmPassword"]')?.focus();
-          return;
-        }
-        if (!acceptedTerms) {
-          showFeedback(form, "Confirme que leu e concorda com os termos para continuar.", "error");
           return;
         }
       }
