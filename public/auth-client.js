@@ -32,7 +32,10 @@
     }
   });
 
-  const redirectOrigin = (config.redirectOrigin || window.location.origin).replace(/\/+$/, "");
+  const currentOrigin = window.location.origin.replace(/\/+$/, "");
+  const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  const isProductionHost = Boolean(config.productionOrigin) && currentOrigin === config.productionOrigin.replace(/\/+$/, "");
+  const redirectOrigin = (isLocalHost || isProductionHost ? currentOrigin : (config.redirectOrigin || currentOrigin)).replace(/\/+$/, "");
   const absoluteRedirect = (path) => redirectOrigin + path;
   window.LuminarAuth = { client };
 
