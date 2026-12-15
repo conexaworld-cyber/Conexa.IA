@@ -1,0 +1,123 @@
+name: ECC Copilot Review
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "AGENTS.md"
+      - ".github/agents/**"
+      - ".github/skills/**"
+      - "README.md"
+  schedule:
+    - cron: "30 12 * * 1"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Tarefa de análise somente leitura (opcional)"
+        required: false
+        default: "Faça uma revisão geral de qualidade, arquitetura e segurança do repositório."
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ecc-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  install-ecc:
+    name: Instalar e persistir ECC
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Instalar ECC
+        run: npm install --global --ignore-scripts --no-audit --no-fund ecc-universal@2.2.3
+
+      - name: Aplicar perfil developer para Copilot
+        run: ecc install --profile developer --target copilot --no-hooks
+
+      - name: Persistir configuração ECC no Git
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then
+            echo "ECC já está instalado e atualizado."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(ecc): install developer profile for Copilot"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  copilot-review:
+    name: Revisão automatizada com ECC + Copilot
+    needs: install-ecc
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      copilot-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+
+      - name: Instalar GitHub Copilot CLI
+        run: npm install --global --no-audit --no-fund @github/copilot
+
+      - name: Executar revisão ECC em modo somente leitura
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SHA: ${{ github.sha }}
+          REQUESTED_TASK: ${{ inputs.task }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "push" ]]; then
+            PROMPT="Leia AGENTS.md e as skills/agentes ECC relevantes. Faça uma revisão somente leitura das alterações do commit $EVENT_SHA, comparando-o com seu pai. Identifique bugs, regressões, riscos de segurança, problemas de arquitetura e testes ausentes. Priorize achados por severidade, cite caminhos e linhas quando possível. Não altere arquivos, não instale dependências do projeto e não faça commits. Use git diff/show/log apenas para inspecionar o commit."
+          else
+            PROMPT="$REQUESTED_TASK Leia AGENTS.md e as skills/agentes ECC relevantes. Analise o estado atual do repositório, priorizando bugs, riscos de segurança, arquitetura, qualidade e cobertura de testes. Priorize achados por severidade e cite caminhos/linhas quando possível. Não altere arquivos, não instale dependências e não faça commits."
+          fi
+
+          copilot -p "$PROMPT" -s \
+            --allow-tool='shell(git diff:*)' \
+            --allow-tool='shell(git show:*)' \
+            --allow-tool='shell(git log:*)' \
+            --allow-tool='shell(git status:*)' \
+            --allow-tool='shell(git ls-files:*)' \
+            | tee ecc-review.md
+
+          {
+            echo "# Relatório ECC + Copilot"
+            echo
+            echo "- Evento: $EVENT_NAME"
+            echo "- Commit solicitado: $EVENT_SHA"
+            echo
+            cat ecc-review.md
+          } >> "$GITHUB_STEP_SUMMARY"
