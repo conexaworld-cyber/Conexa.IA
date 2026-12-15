@@ -11,4 +11,4 @@ The GitHub Actions workflow obtains the pinned official source, installs the com
 The Copilot adapter does not install runtime hooks or slash commands that depend on other harness event models. Each Actions run uses a temporary hosted runner; persistence comes from version-controlled generated files.
 
 
-The Copilot review job is opt-in. Set the repository Actions variable `ECC_COPILOT_ENABLED=true` only after enabling Copilot CLI and verifying that the account policy permits Copilot requests from GitHub Actions. Until then, the ECC assets remain installed and available to compatible Copilot surfaces, while automated AI review is skipped.
+The Copilot review job runs automatically after ECC installation. It requires an eligible Copilot plan and an account policy that permits Copilot CLI requests from GitHub Actions. The review job has read-only repository permissions.
