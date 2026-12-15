@@ -1,8 +1,8 @@
-# Direção visual — Conexa IA
+# Direção visual — Luminar
 
 ## Referência visual oficial
 
-O HTML aprovado em `public/index.html` passa a ser a **referência visual principal** da Conexa IA. As demais páginas públicas e futuras telas do workspace devem compartilhar sua linguagem visual. Não voltar automaticamente às propostas antigas baseadas em Lifemed nem misturar dois sistemas visuais.
+O HTML aprovado em `public/index.html` passa a ser a **referência visual principal** da Luminar. As demais páginas públicas e futuras telas do workspace devem compartilhar sua linguagem visual. Não voltar automaticamente às propostas antigas baseadas em Lifemed nem misturar dois sistemas visuais.
 
 A referência define uma estética editorial expressiva, com fundo lavanda, tipografia serifada nos títulos, sans-serif no corpo, acentos laranja, superfícies pretas e claras, atmosfera com luzes difusas, textura sutil, cartões de grande escala e movimento suave.
 
@@ -40,7 +40,7 @@ A referência define uma estética editorial expressiva, com fundo lavanda, tipo
 ## Aplicação por área
 
 ### Landing page
-Seguir diretamente o HTML aprovado em `public/index.html`. Preservar composição, paleta, tipografia, gradientes, cartões, animações e ritmo editorial. Alterar textos, links e conteúdo funcional somente quando necessário para a Conexa IA.
+Seguir diretamente o HTML aprovado em `public/index.html`. Preservar composição, paleta, tipografia, gradientes, cartões, animações e ritmo editorial. Alterar textos, links e conteúdo funcional somente quando necessário para a Luminar.
 
 ### Login, cadastro e recuperação
 Usar o mesmo fundo lavanda, Inter + Playfair Display, detalhes laranja, superfícies escuras e halos atmosféricos. Formulários devem continuar legíveis e simples, sem reintroduzir a paleta anterior.
@@ -68,7 +68,7 @@ Aplicar a mesma linguagem visual ao produto interno, adaptando a intensidade dec
 
 ## Identidade do logotipo
 
-O logotipo Conexa é um ativo independente. Preservar arquivo, proporções, cores e variantes originais; não recolorir nem deformar. As cores próprias do logo não definem a paleta da interface. Não usar o logo como fonte de tokens de UI.
+O logotipo Luminar é um ativo independente. Preservar arquivo, proporções, cores e variantes originais; não recolorir nem deformar. As cores próprias do logo não definem a paleta da interface. Não usar o logo como fonte de tokens de UI.
 
 ## Acessibilidade e responsividade
 
