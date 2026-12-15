@@ -1,6 +1,6 @@
 # Luminar — Design System
 
-> Referência visual aprovada: `public/index.html`. A landing page define a linguagem visual oficial para o website e para o workspace.
+> As referências visuais são separadas por área: a landing e a autenticação preservam a identidade pública Luminar; o workspace usa a referência VALMAX aprovada pelo responsável pelo produto.
 
 ## Identidade da marca
 - Produto: **Luminar**.
@@ -8,7 +8,7 @@
 - O logo é um ativo independente e não define as cores da interface.
 - Não redesenhar, distorcer ou recolorir o logo.
 
-## Tokens oficiais de interface
+## Áreas públicas — landing e autenticação
 
 | Token | Valor | Uso |
 |---|---|---|
@@ -20,35 +20,49 @@
 | Light text | `#FFFFFF` | Texto sobre superfícies escuras |
 | Border | `rgba(23,23,26,.16)` | Divisórias e contornos |
 
-## Tipografia
-- **Inter**: corpo, navegação, labels, botões e dados.
-- **Playfair Display**: títulos expressivos e chamadas editoriais.
-- Títulos com escala expressiva, entrelinha compacta e itálico pontual.
-- Dados numéricos legíveis, com alinhamento consistente.
+## Workspace — referência VALMAX Pattern
 
-## Linguagem visual
-- Fundo lavanda, acento laranja e cartões de destaque em preto ou laranja.
-- Gradientes radiais e halos luminosos desfocados como atmosfera.
-- Textura de ruído discreta.
-- Navegação fixa que se compacta ao rolar.
-- Entradas com reveal, flutuação lenta e parallax sutil.
-- Respeitar `prefers-reduced-motion`.
-- Manter o mesmo caráter em desktop e mobile.
+Referência visual aprovada: [Dashboard for E-Commerce — Pattern, VALMAX](https://dribbble.com/shots/27635257-Dashboard-for-E-Commerce-Pattern), de Vlad Bahatskyi.
+
+**Regra de fidelidade:** reproduzir a composição e a linguagem visual apresentadas na referência sem refinamentos, reinterpretações, recoloração ou elementos decorativos adicionais. Adaptar apenas conteúdo, rótulos, estados e ações para os fluxos da Luminar.
+
+| Token | Valor | Uso |
+|---|---|---|
+| Canvas / sand | `#D2C8BD` | Fundo externo |
+| Paper / ivory | `#EEEDE6` | Superfície principal |
+| Surface | `#F8F7F2` | Painéis |
+| Ink | `#1E1815` | Texto principal e ações escuras |
+| Muted | `#A3978B` | Rótulos |
+| Muted strong | `#A4998E` | Divisórias e apoio |
+| Accent | `#D03A20` | Destaques |
+| Gold | `#D99A48` | Indicadores auxiliares |
+| Blush | `#DAAD9E` | Detalhes sutis |
+
+### Estrutura visual do workspace
+- Navegação horizontal no topo, marca central e ações de busca/contexto à direita.
+- Painel esquerdo para informações do produto, filtros ou origem do conteúdo.
+- Área central para produto, resultados ou prévia criativa.
+- Painel direito para desempenho, preço/comissão, publicação ou configurações.
+- Manter densidade, espaçamento, hierarquia e superfícies simples da referência.
+- Em telas menores, empilhar os três blocos mantendo a mesma linguagem visual.
+
+## Tipografia
+- Áreas públicas: **Inter** para corpo, navegação e dados; **Playfair Display** para títulos editoriais.
+- Workspace: **Inter** em hierarquia compacta, seguindo a referência VALMAX.
 
 ## Componentes do produto
-- **Garimpar**: produtos, filtros, métricas, origem e atualização dos dados.
-- **Gerar Imagem**: referência do produto, prompt, opções criativas e prévia.
-- **Gerar Vídeo**: produto, estilo, roteiro/narração, parâmetros e prévia vertical.
-- Navegação principal sempre identifica as três áreas nesta ordem.
-
-## Regras para telas internas
-A estética não pode prejudicar tarefas. Em Garimpar, nomes, imagens e métricas precisam ser comparáveis e fáceis de ler. Cartões pretos/laranja são destaques, não decoração indiscriminada. Filtros devem ser acessíveis; mobile não deve exigir rolagem horizontal para comparar métricas.
+- **Visão geral**: estado do workspace, acesso às três áreas e visão resumida do fluxo.
+- **Garimpar**: filtros, resultados, métricas, origem e atualização dos dados.
+- **Gerar Imagem**: referência do produto, upload, prompt, opções criativas e prévia.
+- **Gerar Vídeo**: produto, upload, estilo, roteiro/narração, parâmetros e prévia vertical.
+- Navegação principal identifica Visão geral, Garimpar, Gerar Imagem e Gerar Vídeo.
 
 ## Integridade dos dados e mídia
 - Nunca inventar vendas, comissão, preço, concorrência ou popularidade.
 - Identificar origem, período, horário e natureza dos dados.
 - O produto original é a referência para qualquer imagem/vídeo gerado; não inventar características ou atributos.
 - Diferenciar funcionalidades implementadas de protótipos.
+- Enquanto integrações estiverem pendentes, mostrar estados vazios e indicadores sem valores fictícios.
 
 ## Acessibilidade
 Contraste adequado, foco visível, labels semânticos, áreas de toque confortáveis, estados que não dependam apenas de cor e suporte a movimento reduzido.
