@@ -15,6 +15,7 @@ A prioridade inicial é Garimpar. A criação de imagens vem em seguida; a gera�
 
 - [Documento fundador](docs/PRODUCT_FOUNDATION.md) — visão, requisitos, regras de confiabilidade e fases.
 - [Direção visual](docs/DESIGN_DIRECTION.md) — princípios visuais inspirados na referência Lifemed, sem clonagem.
+- [Brief do website e login](docs/PUBLIC_SITE_AND_LOGIN_BRIEF.md) — proposta inicial da landing page, autenticação, estados e critérios de aceite.
 - [Viabilidade de dados Shopee](docs/SHOPEE_DATA_FEASIBILITY.md) — fontes, API, lacunas de dados, conformidade e escopo recomendado para o MVP Garimpar.
 - [Design system inicial](design-systems/affiliate-platform/DESIGN.md) — tokens provisórios e regras para prototipagem no OpenDesign.
 - [Regras para agentes](AGENTS.md) — fluxo e princípios obrigatórios para ECC, Copilot e OpenDesign.
