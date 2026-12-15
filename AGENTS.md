@@ -23,8 +23,9 @@ Construir uma plataforma confiável de garimpo de produtos da Shopee e criação
 - Antes de codificar uma tela ou fluxo novo, registre objetivo do usuário, contexto, estados principais e critérios de aceite; prototipe no OpenDesign quando a mudança tiver impacto visual ou de interação relevante.
 - Mantenha o design system da plataforma em `design-systems/affiliate-platform/DESIGN.md` e sincronize nele as decisões visuais aprovadas.
 - Avalie sempre desktop e mobile, incluindo carregamento, vazio, erro, dados incompletos e acessibilidade.
-- Use a Lifemed apenas como referência de minimalismo, hierarquia, espaço em branco e sofisticação. Não copie marca, conteúdo, identidade ou composição exclusiva.
-- O nome do produto é Conexa IA. O logotipo Conexa deve ser usado como ativo de marca preservando o arquivo original; suas cores próprias NÃO devem ser reutilizadas na interface. Para website e aplicação, mantenha os tokens neutros e os acentos suaves lilás/azul/rosa definidos em `design-systems/affiliate-platform/DESIGN.md`, com CTAs escuros. Não substituir essa direção pela paleta do logotipo.
+- Use o HTML aprovado em `public/index.html` como referência visual oficial. Landing, autenticação e workspace devem seguir sua linguagem: lavanda `#DAC9DF`, acento laranja `#FF4500`, superfícies escuras `#111111`, tipografia Inter + Playfair Display, gradientes atmosféricos, cartões expressivos e animações suaves. Não reintroduzir a direção visual anterior nem misturar dois sistemas.
+- Mantenha os tokens em `public/reference-design.css` e sincronize decisões em `design-systems/affiliate-platform/DESIGN.md` e `docs/DESIGN_DIRECTION.md`.
+- O nome do produto é Conexa IA. O logotipo Conexa é um ativo separado: preservar arquivo, cores, proporções e variante original; não recolorir nem deformar. As cores do logo não definem a paleta da interface.
 - Não faça mudanças no código-fonte do repositório OpenDesign para implementar funcionalidades do nosso produto. Este repositório é o código da plataforma; OpenDesign é a ferramenta de design.
 
 ## Integridade de dados e integrações
