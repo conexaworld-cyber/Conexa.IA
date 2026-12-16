@@ -198,12 +198,15 @@
 
   if (["login", "register"].includes(document.querySelector("[data-auth-form]")?.dataset.authForm)) {
     const passwordWasUpdated = currentUrl.searchParams.get("password") === "updated";
-    if (passwordWasUpdated) {
-      const loginForm = document.querySelector('[data-auth-form="login"]');
-      if (loginForm) setFeedback(loginForm, "Sua senha foi atualizada. Entre com a nova senha.", "success");
+    const emailWasVerified = currentUrl.searchParams.get("verified") === "1";
+    const loginForm = document.querySelector('[data-auth-form="login"]');
+    if (loginForm && passwordWasUpdated) {
+      setFeedback(loginForm, "Sua senha foi atualizada. Entre com a nova senha.", "success");
+    } else if (loginForm && emailWasVerified) {
+      setFeedback(loginForm, "E-mail confirmado com sucesso! Agora entre com seu e-mail e senha.", "success");
     }
     client.auth.getUser().then(({ data }) => {
-      if (data && data.user && !passwordWasUpdated) {
+      if (data && data.user && !passwordWasUpdated && !emailWasVerified) {
         window.location.replace(absoluteRedirect("/workspace/"));
       }
     });
