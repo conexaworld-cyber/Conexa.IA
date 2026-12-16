@@ -200,3 +200,8 @@ body.auth-ready .app-shell { visibility: visible; }
 .library-item-actions { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
 .library-item-actions .button-secondary { min-height: 32px; font-size: 9px; }
 .library-item-actions .text-action { margin-left: auto; }
+
+
+/* Mídias privadas associadas aos itens da Biblioteca. */
+.library-media { display: block; width: 100%; max-height: 300px; margin: 12px 0 6px; object-fit: contain; background: #f0eee8; }
+.library-media-name, .library-media-note { margin: 5px 0 10px; color: #94897f; font-size: 8px; line-height: 1.6; overflow-wrap: anywhere; }
