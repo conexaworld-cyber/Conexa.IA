@@ -269,6 +269,7 @@
     return String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
   }
   let libraryMode = "local";
+  let libraryRecordsCache = [];
   function setLibraryStatus(message) {
     const status = grid.querySelector("[data-library-status]");
     if (status) status.textContent = message;
@@ -306,13 +307,14 @@
     const count = grid.querySelector("[data-library-count]");
     if (!list) return;
     records = records.slice().sort((a,b) => b.createdAt - a.createdAt);
+    libraryRecordsCache = records;
     if (count) count.textContent = records.length + (records.length === 1 ? " item" : " itens");
     if (!records.length) { list.innerHTML = '<div class="library-empty"><span class="visual-symbol">▤</span><h2>Sua biblioteca está vazia.</h2><p>Prepare um prompt e salve aqui para encontrá-lo depois.</p><button class="button-primary" type="button" data-go="imagem">Preparar primeiro conteúdo ↗</button></div>'; list.querySelector("[data-go]")?.addEventListener("click", () => setView("imagem")); return; }
     list.innerHTML = records.map((r) => '<article class="library-item"><div class="library-item-header"><div><span class="library-type">' + (r.kind === "image" ? "Imagem" : "Vídeo") + '</span><h3>' + escapeHTML(r.style || "Sem estilo") + '</h3></div><time>' + new Date(r.createdAt).toLocaleString("pt-BR") + '</time></div><p class="library-brief">' + escapeHTML(r.brief || "Sem orientação adicional.") + '</p><details><summary>Ver prompt completo</summary><pre>' + escapeHTML(r.prompt) + '</pre></details><div class="library-item-actions"><button class="button-secondary" type="button" data-library-copy="' + escapeHTML(r.id) + '">Copiar texto</button><button class="text-action" type="button" data-library-delete="' + escapeHTML(r.id) + '">Excluir</button></div></article>').join("");
   }
   function bindLibraryActions() {
     grid.querySelectorAll("[data-library-copy]").forEach((b) => b.addEventListener("click", async () => {
-      const r = readLibrary().find((x) => x.id === b.dataset.libraryCopy); if (!r) return;
+      const r = libraryRecordsCache.find((x) => x.id === b.dataset.libraryCopy); if (!r) return;
       try { await navigator.clipboard.writeText(r.prompt); b.textContent = "Copiado"; } catch (_) { b.textContent = "Copie pelo campo expandido"; }
     }));
     grid.querySelectorAll("[data-library-delete]").forEach((b) => b.addEventListener("click", async () => {
