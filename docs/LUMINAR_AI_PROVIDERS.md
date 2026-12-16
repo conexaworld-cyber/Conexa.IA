@@ -43,7 +43,14 @@ A função não usa uma chave administrativa para ler ou gravar dados do usuári
 
 - Imagem: saída PNG quadrada de 1024 × 1024.
 - Vídeo: 8 segundos, resolução automática em 1080p, mantendo a proporção da imagem de referência.
+- O preço público do Kling 4.5 em 1080p está documentado em 24,6 créditos por segundo; 8 segundos correspondem a aproximadamente 197 créditos, sujeitos à tabela vigente e às regras de arredondamento do provedor.
 - Referência de imagem: deve estar salva na Biblioteca antes de gerar vídeo.
 - Saídas de vídeo: limite de 50 MB para armazenamento local da Luminar.
 
 A duração, a qualidade, os modelos e os custos finais dependem da conta e das opções habilitadas por cada provedor. A geração só deve ser habilitada ao usuário depois que as chaves e a Edge Function estiverem configuradas.
+
+Referências oficiais consultadas em 15/12/2026:
+- OpenAI Images API: https://developers.openai.com/api/reference/resources/images/methods/generate
+- OpenAI Image Edits: https://developers.openai.com/api/reference/resources/images/methods/edit
+- Runway Kling 4.5 e consumo: https://docs.dev.runwayml.com/guides/models/
+- Runway Image-to-Video: https://docs.dev.runwayml.com/assets/inputs/
