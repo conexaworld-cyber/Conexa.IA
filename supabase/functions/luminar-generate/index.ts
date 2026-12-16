@@ -211,6 +211,10 @@ async function startVideo(supabase: any, userId: string, item: any) {
     return reply(400, { code: "invalid_creation_type", message: "Selecione um roteiro do tipo vídeo." });
   }
 
+  if (typeof item.prompt !== "string" || !item.prompt.trim()) {
+    return reply(400, { code: "missing_video_prompt", message: "Salve um roteiro de vídeo antes de iniciar a geração." });
+  }
+
   // Kling 4.5 aceita prompts em português de até 22 mil caracteres; usamos margem de segurança.
   if (Array.from(item.prompt).length > 20000) {
     return reply(413, { code: "video_prompt_too_long", message: "O roteiro do vídeo ultrapassa 20 mil caracteres. Encurte o texto e tente novamente." });
