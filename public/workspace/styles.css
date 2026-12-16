@@ -225,3 +225,12 @@ body.auth-ready .app-shell { visibility: visible; }
 @media (max-width: 760px) {
   .library-toolbar { grid-template-columns: minmax(0,1fr) 105px; }
 }
+
+
+/* Status and previews for generated assets in the Luminar library. */
+.library-generation { margin-top: 14px; padding: 12px; border: 1px solid rgba(208,58,32,.16); background: rgba(248,247,242,.8); }
+.library-generation-heading { display: flex; justify-content: space-between; gap: 10px; align-items: center; color: var(--ink); font-size: 9px; }
+.library-generation-heading span { color: #8c755e; font-size: 8px; }
+.library-generation-meta { margin: 6px 0 8px; color: #9a9086; font-size: 8px; }
+.library-generation-error { margin: 8px 0; color: #a34532; font-size: 8px; line-height: 1.5; }
+.library-generation .library-media { margin-top: 8px; max-height: 340px; }
