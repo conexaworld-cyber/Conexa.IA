@@ -229,7 +229,8 @@
             <p class="mini-note" data-prompt-feedback aria-live="polite">Roteiro preparado localmente.</p>
           </div>
         </div>
-        <p class="mini-note">A geração usa Runway Dev (Kling 4.5), com processamento assíncrono. O serviço precisa ser publicado no Supabase e a chave configurada no servidor. Salve primeiro o roteiro e uma imagem de referência.</p>
+        <p class="mini-note">A geração usa Runway Dev (Kling 4.5), com processamento assíncrono. Referência e serviço precisam estar configurados no Supabase. Salve primeiro o roteiro e uma imagem de referência.</p>
+        <p class="generation-cost-warning">Atenção ao consumo: o preço público atual do Kling 4.5 em 1080p é 24,6 créditos por segundo. Um vídeo de 8 segundos pode consumir cerca de 197 créditos da conta Runway. Consulte os preços antes de gerar.</p>
       </div>
     </aside>`;
 
