@@ -151,7 +151,7 @@
         <h3 class="subsection-title">Formato de saída <span>Prévia</span></h3>
         <div class="detail-row"><span>Proporção</span><strong>1:1</strong></div>
         <div class="detail-row"><span>Produto original</span><strong>Preservado</strong></div>
-        <button class="button-primary button-full" type="button" disabled title="A geração será habilitada após a conexão do provedor">Gerar imagem <span aria-hidden="true">↗</span></button>
+        <button class="button-primary button-full" type="button" data-generate-image disabled title="Salve o prompt na Biblioteca para liberar a geração">Gerar imagem <span aria-hidden="true">↗</span></button>
         <div class="prompt-tools" data-prompt-tools="image">
           <button class="button-secondary button-full" type="button" data-build-prompt>Preparar prompt de imagem</button>
           <div data-prompt-output-wrap hidden>
@@ -162,7 +162,7 @@
             <p class="mini-note" data-prompt-feedback aria-live="polite">Prompt preparado localmente.</p>
           </div>
         </div>
-        <p class="mini-note">Provedor de geração ainda não conectado. Nenhuma imagem será gerada nesta prévia.</p>
+        <p class="mini-note">A geração usa OpenAI GPT Image. Salve primeiro o prompt e a imagem de referência na Biblioteca. A chave do provedor precisa estar configurada no servidor.</p>
       </div>
     </aside>`;
 
@@ -218,7 +218,7 @@
         <div class="detail-row"><span>Resolução</span><strong>720p</strong></div>
         <div class="detail-row"><span>Duração</span><strong>8 segundos</strong></div>
         <div class="detail-row"><span>Arquivo</span><strong>MP4</strong></div>
-        <button class="button-primary button-full" type="button" disabled title="A geração será habilitada após a conexão do provedor">Gerar vídeo <span aria-hidden="true">↗</span></button>
+        <button class="button-primary button-full" type="button" data-generate-video disabled title="Salve o roteiro e a imagem de referência na Biblioteca para liberar a geração">Gerar vídeo <span aria-hidden="true">↗</span></button>
         <div class="prompt-tools" data-prompt-tools="video">
           <button class="button-secondary button-full" type="button" data-build-prompt>Preparar roteiro de vídeo</button>
           <div data-prompt-output-wrap hidden>
@@ -229,7 +229,7 @@
             <p class="mini-note" data-prompt-feedback aria-live="polite">Roteiro preparado localmente.</p>
           </div>
         </div>
-        <p class="mini-note">Esses parâmetros são os padrões planejados; dependem da disponibilidade do provedor.</p>
+        <p class="mini-note">A geração usa Runway Dev (Kling 4.5), com processamento assíncrono. Salve primeiro o roteiro e uma imagem de referência. A chave do provedor precisa estar configurada no servidor.</p>
       </div>
     </aside>`;
 
@@ -312,6 +312,35 @@
         .select("id,kind,title,style,brief,prompt,created_at,media_path,media_name,media_mime_type,media_size")
         .order("created_at", { ascending: false }).limit(100);
       if (error) throw error;
+      const itemIds = (data || []).map((item) => item.id);
+      let jobData = [];
+      if (itemIds.length) {
+        const { data: jobs, error: jobsError } = await client.from("creative_generation_jobs")
+          .select("id,library_item_id,kind,provider,model,status,output_path,output_mime_type,output_size,error_message,created_at")
+          .in("library_item_id", itemIds)
+          .order("created_at", { ascending: false })
+          .limit(200);
+        if (jobsError) throw jobsError;
+        jobData = jobs || [];
+      }
+      const jobsWithUrls = await Promise.all(jobData.map(async (job) => {
+        let outputUrl = "";
+        if (job.output_path) {
+          const { data: signedOutput, error: outputError } = await client.storage.from("luminar-creative-assets").createSignedUrl(job.output_path, 3600);
+          if (!outputError) outputUrl = signedOutput?.signedUrl || "";
+        }
+        return {
+          id: job.id, libraryItemId: job.library_item_id, kind: job.kind, provider: job.provider,
+          model: job.model, status: job.status, outputPath: job.output_path || "",
+          outputMimeType: job.output_mime_type || "", outputSize: Number(job.output_size || 0),
+          errorMessage: job.error_message || "", createdAt: new Date(job.created_at).getTime(), outputUrl
+        };
+      }));
+      const jobsByItem = {};
+      jobsWithUrls.forEach((job) => {
+        if (!jobsByItem[job.libraryItemId]) jobsByItem[job.libraryItemId] = [];
+        jobsByItem[job.libraryItemId].push(job);
+      });
       if (localRecords.length) localStorage.removeItem(libraryStorageKey);
       if (document.body.dataset.view !== "biblioteca") return;
       libraryMode = "cloud";
@@ -325,7 +354,8 @@
           id: item.id, kind: item.kind, title: item.title || item.style || (item.kind === "image" ? "Criação de imagem" : "Roteiro de vídeo"),
           style: item.style, brief: item.brief, prompt: item.prompt, createdAt: new Date(item.created_at).getTime(),
           mediaPath: item.media_path || "", mediaName: item.media_name || "", mediaMimeType: item.media_mime_type || "",
-          mediaSize: Number(item.media_size || 0), mediaUrl
+          mediaSize: Number(item.media_size || 0), mediaUrl,
+          generations: jobsByItem[item.id] || []
         };
       }));
       renderLibrary(records);
@@ -384,10 +414,22 @@
       const downloadButton = r.mediaPath
         ? '<button class="button-secondary" type="button" data-library-download="' + escapeHTML(r.id) + '">Baixar arquivo</button>'
         : "";
+      const generationMarkup = (r.generations || []).map((g) => {
+        const statusLabels = { queued: "Na fila", processing: "Em processamento", succeeded: "Concluída", failed: "Falhou", canceled: "Cancelada" };
+        const generatedMedia = g.outputUrl
+          ? (String(g.outputMimeType).startsWith("video/")
+            ? '<video class="library-media" controls preload="metadata" src="' + escapeHTML(g.outputUrl) + '"></video>'
+            : '<img class="library-media" loading="lazy" src="' + escapeHTML(g.outputUrl) + '" alt="Resultado gerado pela Luminar">')
+          : "";
+        const generatedDownload = g.outputPath
+          ? '<button class="button-secondary" type="button" data-library-generation-download="' + escapeHTML(g.id) + '">Baixar resultado</button>'
+          : "";
+        return '<div class="library-generation"><div class="library-generation-heading"><strong>Resultado ' + (g.kind === "image" ? "de imagem" : "de vídeo") + '</strong><span>' + escapeHTML(statusLabels[g.status] || g.status) + '</span></div><p class="library-generation-meta">' + escapeHTML(g.provider) + ' · ' + escapeHTML(g.model) + ' · ' + new Date(g.createdAt).toLocaleString("pt-BR") + '</p>' + generatedMedia + (g.errorMessage ? '<p class="library-generation-error">' + escapeHTML(g.errorMessage) + '</p>' : '') + '<div class="library-item-actions">' + generatedDownload + '</div></div>';
+      }).join("");
       return '<article class="library-item" data-library-item="' + escapeHTML(r.id) + '">' +
         '<div class="library-item-header"><div><span class="library-type">' + (r.kind === "image" ? "Imagem" : "Vídeo") + '</span><time>' + new Date(r.createdAt).toLocaleString("pt-BR") + '</time></div></div>' +
         '<div class="library-title-editor"><input type="text" maxlength="80" value="' + escapeHTML(title) + '" data-library-title aria-label="Nome da criação"><button class="button-secondary" type="button" data-library-rename="' + escapeHTML(r.id) + '">Salvar nome</button></div>' +
-        '<p class="library-brief">' + escapeHTML(r.brief || "Sem orientação adicional.") + '</p>' + mediaMarkup + mediaInfo +
+        '<p class="library-brief">' + escapeHTML(r.brief || "Sem orientação adicional.") + '</p>' + mediaMarkup + mediaInfo + generationMarkup +
         '<details><summary>Ver prompt completo</summary><pre>' + escapeHTML(r.prompt) + '</pre></details>' +
         '<div class="library-item-actions"><button class="button-secondary" type="button" data-library-copy="' + escapeHTML(r.id) + '">Copiar texto</button>' + downloadButton + '<button class="text-action" type="button" data-library-delete="' + escapeHTML(r.id) + '">Excluir</button></div></article>';
     }).join("");
@@ -463,14 +505,46 @@
         window.setTimeout(() => { if (b.isConnected) b.textContent = original; }, 1800);
       }
     }));
+    grid.querySelectorAll("[data-library-generation-download]").forEach((b) => b.addEventListener("click", async () => {
+      const record = libraryRecordsCache.find((x) => (x.generations || []).some((g) => g.id === b.dataset.libraryGenerationDownload));
+      const generation = record?.generations?.find((g) => g.id === b.dataset.libraryGenerationDownload);
+      if (!generation?.outputPath) return;
+      b.disabled = true;
+      const original = b.textContent;
+      b.textContent = "Preparando...";
+      try {
+        const client = window.LuminarAuth && window.LuminarAuth.client;
+        if (!client) throw new Error("Sessão indisponível.");
+        const { data, error } = await client.storage.from("luminar-creative-assets").download(generation.outputPath);
+        if (error || !data) throw error || new Error("Arquivo indisponível.");
+        const url = URL.createObjectURL(data);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = generation.kind === "video" ? "luminar-video.mp4" : "luminar-imagem.png";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        b.textContent = "Download iniciado";
+      } catch (_) {
+        b.textContent = "Falha no download";
+      } finally {
+        b.disabled = false;
+        window.setTimeout(() => { if (b.isConnected) b.textContent = original; }, 1800);
+      }
+    }));
     grid.querySelectorAll("[data-library-delete]").forEach((b) => b.addEventListener("click", async () => {
       b.disabled = true;
       try {
         if (libraryMode === "cloud") {
           const client = window.LuminarAuth && window.LuminarAuth.client;
           const record = libraryRecordsCache.find((x) => x.id === b.dataset.libraryDelete);
-          if (record?.mediaPath) {
-            const { error: removeError } = await client.storage.from("luminar-creative-assets").remove([record.mediaPath]);
+          const pathsToRemove = [
+            ...(record?.mediaPath ? [record.mediaPath] : []),
+            ...((record?.generations || []).map((generation) => generation.outputPath).filter(Boolean))
+          ];
+          if (pathsToRemove.length) {
+            const { error: removeError } = await client.storage.from("luminar-creative-assets").remove(pathsToRemove);
             if (removeError) throw removeError;
           }
           const { error } = await client.from("creative_library").delete().eq("id", b.dataset.libraryDelete);
@@ -688,7 +762,7 @@
             if (uploadError) throw uploadError;
             media = { media_path: uploadedPath, media_name: String(file.name || "referencia").slice(0,160), media_mime_type: file.type, media_size: file.size };
           }
-          const { error: insertError } = await client.from("creative_library").insert({
+          const { data: savedItem, error: insertError } = await client.from("creative_library").insert({
             user_id: userData.user.id,
             kind: record.kind,
             title: record.title,
@@ -696,8 +770,14 @@
             brief: record.brief,
             prompt: record.prompt,
             ...media
-          });
-          if (insertError) throw insertError;
+          }).select("id").single();
+          if (insertError || !savedItem) throw insertError || new Error("Não foi possível confirmar o salvamento.");
+          const generationButton = grid.querySelector(kind === "image" ? "[data-generate-image]" : "[data-generate-video]");
+          if (generationButton) {
+            generationButton.dataset.libraryItemId = savedItem.id;
+            generationButton.disabled = false;
+            generationButton.title = "Geração pela API externa, conforme configuração do servidor";
+          }
           if (feedback) feedback.textContent = file
             ? (isVideo ? "Roteiro e vídeo anexado salvos na sua Biblioteca." : "Prompt e imagem de referência salvos na sua Biblioteca.")
             : "Prompt salvo na sua conta Luminar. Você poderá acessar em outros dispositivos.";
@@ -732,6 +812,65 @@
           output.focus();
           output.select();
           if (feedback) feedback.textContent = "Não foi possível copiar automaticamente. O texto está selecionado para cópia manual.";
+        }
+      });
+
+      const generationButton = grid.querySelector(kind === "image" ? "[data-generate-image]" : "[data-generate-video]");
+      generationButton?.addEventListener("click", async () => {
+        const client = window.LuminarAuth && window.LuminarAuth.client;
+        const libraryItemId = generationButton.dataset.libraryItemId;
+        if (!client || !libraryItemId) {
+          if (feedback) feedback.textContent = "Prepare o prompt e salve na Biblioteca antes de gerar.";
+          return;
+        }
+        generationButton.disabled = true;
+        const originalLabel = generationButton.dataset.originalLabel || generationButton.textContent.trim();
+        generationButton.dataset.originalLabel = originalLabel;
+        generationButton.textContent = kind === "video" && generationButton.dataset.jobId ? "Consultando..." : "Enviando...";
+        try {
+          const action = kind === "image" ? "image.generate" : (generationButton.dataset.jobId ? "video.poll" : "video.generate");
+          const requestBody = { action, libraryItemId };
+          if (action === "video.poll") requestBody.jobId = generationButton.dataset.jobId;
+          const { data, error } = await client.functions.invoke("luminar-generate", { body: requestBody });
+          if (error) {
+            let detail = "";
+            try { detail = (await error.context.clone().json())?.message || ""; } catch (_) {}
+            throw new Error(detail || error.message || "Serviço de geração indisponível.");
+          }
+          if (data?.jobId && kind === "video") generationButton.dataset.jobId = data.jobId;
+          if (data?.status === "queued" || data?.status === "processing") {
+            generationButton.textContent = "Verificar andamento";
+            generationButton.disabled = false;
+            if (feedback) feedback.textContent = data.message || "Vídeo em processamento. Consulte novamente em alguns segundos.";
+            return;
+          }
+          if (data?.status === "succeeded") {
+            if (data.outputUrl && kind === "image") {
+              const stage = grid.querySelector("[data-image-stage]");
+              const preview = stage?.querySelector(".visual-preview");
+              if (preview) preview.src = data.outputUrl;
+              stage?.classList.add("has-preview");
+            } else if (data.outputUrl && kind === "video") {
+              const frame = grid.querySelector(".video-frame");
+              const preview = frame?.querySelector(".generated-video-preview");
+              if (preview) preview.src = data.outputUrl;
+              frame?.classList.add("has-video-preview");
+              delete generationButton.dataset.jobId;
+            }
+            if (feedback) feedback.textContent = data.message || "Resultado salvo na Biblioteca.";
+            generationButton.textContent = kind === "video" ? "Gerar outro vídeo" : originalLabel;
+            generationButton.disabled = false;
+            return;
+          }
+          if (data?.status === "failed" || data?.status === "canceled") {
+            delete generationButton.dataset.jobId;
+            throw new Error(data.message || "A geração não foi concluída.");
+          }
+          throw new Error(data?.message || "O provedor retornou uma resposta inesperada.");
+        } catch (error) {
+          if (feedback) feedback.textContent = error.message || "Não foi possível concluir a geração.";
+          generationButton.textContent = originalLabel;
+          generationButton.disabled = false;
         }
       });
     }
