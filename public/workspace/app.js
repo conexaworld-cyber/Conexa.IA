@@ -234,14 +234,42 @@
 
     const filters = grid.querySelector("[data-filter-form]");
     if (filters) {
+      const storageKey = "luminar:garimpar:filters:v1";
+      const fields = {
+        category: filters.querySelector("#category-filter"),
+        price: filters.querySelector("#price-filter"),
+        sort: filters.querySelector("#sort-filter")
+      };
+      const feedback = filters.querySelector("[data-filter-feedback]");
+
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(storageKey) || "null");
+        if (saved && typeof saved === "object") {
+          Object.entries(fields).forEach(([key, field]) => {
+            if (field && typeof saved[key] === "string" &&
+                Array.from(field.options).some((option) => option.textContent === saved[key])) {
+              field.value = saved[key];
+            }
+          });
+          if (feedback) feedback.textContent = "Seus últimos critérios salvos neste dispositivo foram restaurados.";
+        }
+      } catch (_) {
+        if (feedback) feedback.textContent = "O armazenamento local está indisponível neste navegador.";
+      }
+
       filters.addEventListener("submit", (event) => {
         event.preventDefault();
-        const feedback = filters.querySelector("[data-filter-feedback]");
-        if (feedback) feedback.textContent = "Critérios guardados nesta prévia. A busca real será ativada quando a API estiver conectada.";
+        const values = Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field ? field.value : ""]));
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(values));
+          if (feedback) feedback.textContent = "Critérios salvos neste dispositivo. A busca por produtos será ativada quando a API oficial estiver conectada.";
+        } catch (_) {
+          if (feedback) feedback.textContent = "Não foi possível salvar neste navegador. Seus critérios continuam selecionados nesta tela.";
+        }
       });
       filters.addEventListener("reset", () => {
-        const feedback = filters.querySelector("[data-filter-feedback]");
-        if (feedback) feedback.textContent = "Filtros limpos. A busca real será ativada após a conexão da API.";
+        try { window.localStorage.removeItem(storageKey); } catch (_) {}
+        if (feedback) feedback.textContent = "Filtros limpos e critérios salvos removidos deste dispositivo.";
       });
     }
 
