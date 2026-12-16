@@ -28,14 +28,13 @@ Não colocar essas chaves em `public/`, no código do navegador, no GitHub, nem 
 
 A OpenAI pode exigir verificação da organização antes de liberar os modelos GPT Image. O Runway exige conta/API key e créditos disponíveis no provedor.
 
-## Publicação futura
+## Status da publicação
 
-A função está versionada em `supabase/functions/luminar-generate/index.ts`, mas **ainda não foi publicada no Supabase**. Antes de ativá-la:
+A Edge Function `luminar-generate` foi publicada no projeto Supabase em 15/12/2026 e está **ACTIVE (versão 1)**. A verificação JWT do gateway está ativada (`verify_jwt = true`): o cabeçalho `Authorization` recebe o JWT de sessão do usuário; a chave `sb_publishable` é usada como chave de aplicação (`apikey`), não como token Bearer. A função também valida a sessão com `auth.getUser()`.
 
-1. Adicionar os dois segredos no Supabase.
-2. Publicar a função `luminar-generate` com verificação JWT do gateway desativada (`verify_jwt = false`) porque a chave pública moderna `sb_publishable` não é um JWT. A própria função valida o token da sessão com `auth.getUser()`.
-3. Testar com uma conta autenticada, primeiro imagem sem referência, depois edição com imagem, e por fim vídeo com imagem de referência.
-4. Confirmar a geração e o download de cada arquivo na Biblioteca.
+O usuário confirmou que cadastrou os segredos `OPENAI_API_KEY` e `RUNWAYML_API_SECRET` no Supabase. Os valores não são lidos, exibidos nem versionados no repositório.
+
+**A publicação da função não executou nenhuma geração paga.** O teste de ponta a ponta ainda depende de uma versão da interface Luminar publicada na Vercel e de uma conta autenticada. Os deploys da Vercel seguem pausados até autorização do usuário.
 
 A função não usa uma chave administrativa para ler ou gravar dados do usuário; as operações passam pelo token autenticado e pelas políticas RLS.
 
@@ -44,7 +43,8 @@ A função não usa uma chave administrativa para ler ou gravar dados do usuári
 - Imagem: saída PNG quadrada de 1024 × 1024.
 - Vídeo: 8 segundos, resolução automática em 1080p, mantendo a proporção da imagem de referência.
 - O preço público do Kling 4.5 em 1080p está documentado em 24,6 créditos por segundo; 8 segundos correspondem a aproximadamente 197 créditos, sujeitos à tabela vigente e às regras de arredondamento do provedor.
-- Referência de imagem: deve estar salva na Biblioteca antes de gerar vídeo.
+- Referência de imagem: deve estar salva na Biblioteca antes de gerar vídeo; para Kling 4.5, usar JPG ou PNG, com até 30 MB.
+- Roteiro de vídeo: a função aplica limite de segurança de 20 mil caracteres para prompts em português.
 - Saídas de vídeo: limite de 50 MB para armazenamento local da Luminar.
 
 A duração, a qualidade, os modelos e os custos finais dependem da conta e das opções habilitadas por cada provedor. A geração só deve ser habilitada ao usuário depois que as chaves e a Edge Function estiverem configuradas.
