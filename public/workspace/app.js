@@ -283,15 +283,18 @@
       if (localRecords.length) {
         const payload = localRecords.map((item) => ({ user_id: userData.user.id, kind: item.kind, style: item.style || "", brief: item.brief || "", prompt: item.prompt, created_at: new Date(item.createdAt || Date.now()).toISOString() }));
         const { error: importError } = await client.from("creative_library").insert(payload);
-        if (!importError) { localStorage.removeItem(libraryStorageKey); }
+        if (importError) throw importError;
+        localStorage.removeItem(libraryStorageKey);
       }
       const { data, error } = await client.from("creative_library").select("id,kind,style,brief,prompt,created_at").order("created_at", { ascending: false }).limit(100);
       if (error) throw error;
+      if (document.body.dataset.view !== "biblioteca") return;
       libraryMode = "cloud";
       renderLibrary((data || []).map((item) => ({ id: item.id, kind: item.kind, style: item.style, brief: item.brief, prompt: item.prompt, createdAt: new Date(item.created_at).getTime() })));
       setLibraryStatus("Sincronizada com sua conta Luminar. Seus textos ficam disponíveis em outros dispositivos.");
       bindLibraryActions();
     } catch (error) {
+      if (document.body.dataset.view !== "biblioteca") return;
       libraryMode = "local";
       renderLibrary(readLibrary());
       setLibraryStatus("Não foi possível sincronizar agora. Exibindo os registros locais deste navegador.");
