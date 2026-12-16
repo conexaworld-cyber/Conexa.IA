@@ -212,3 +212,16 @@ body.auth-ready .app-shell { visibility: visible; }
 .generated-video-preview { display: none; width: 100%; height: 100%; max-height: 420px; object-fit: contain; background: #111; }
 .video-frame.has-video-preview .generated-video-preview { display: block; }
 .video-frame.has-video-preview .visual-preview, .video-frame.has-video-preview .video-frame-inner { display: none !important; }
+
+
+/* Ferramentas de organização da Biblioteca. */
+.library-toolbar { display: grid; grid-template-columns: minmax(0,1fr) 118px; gap: 9px; margin-bottom: 14px; }
+.library-search-label, .library-filter-label { display: grid; gap: 6px; color: #82786e; font-size: 8px; font-weight: 600; }
+.library-toolbar input, .library-toolbar select, .library-title-editor input { width: 100%; min-width: 0; min-height: 36px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 0; background: #fffefa; color: var(--ink); font-size: 9px; }
+.library-title-editor { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; margin-top: 10px; }
+.library-title-editor .button-secondary { min-height: 34px; padding-inline: 10px; font-size: 8px; }
+.library-empty-compact { min-height: 220px; }
+.library-item-actions [data-library-download] { min-height: 32px; font-size: 9px; }
+@media (max-width: 760px) {
+  .library-toolbar { grid-template-columns: minmax(0,1fr) 105px; }
+}
