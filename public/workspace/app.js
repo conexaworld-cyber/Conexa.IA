@@ -162,7 +162,7 @@
             <p class="mini-note" data-prompt-feedback aria-live="polite">Prompt preparado localmente.</p>
           </div>
         </div>
-        <p class="mini-note">A geração usa OpenAI GPT Image. Salve primeiro o prompt e a imagem de referência na Biblioteca. A chave do provedor precisa estar configurada no servidor.</p>
+        <p class="mini-note">A geração usa OpenAI GPT Image. O serviço de geração precisa ser publicado no Supabase e a chave configurada no servidor. Salve primeiro o prompt na Biblioteca.</p>
       </div>
     </aside>`;
 
@@ -229,7 +229,7 @@
             <p class="mini-note" data-prompt-feedback aria-live="polite">Roteiro preparado localmente.</p>
           </div>
         </div>
-        <p class="mini-note">A geração usa Runway Dev (Kling 4.5), com processamento assíncrono. Salve primeiro o roteiro e uma imagem de referência. A chave do provedor precisa estar configurada no servidor.</p>
+        <p class="mini-note">A geração usa Runway Dev (Kling 4.5), com processamento assíncrono. O serviço precisa ser publicado no Supabase e a chave configurada no servidor. Salve primeiro o roteiro e uma imagem de referência.</p>
       </div>
     </aside>`;
 
