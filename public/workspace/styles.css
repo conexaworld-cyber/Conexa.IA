@@ -172,3 +172,10 @@ body.auth-ready .app-shell { visibility: visible; }
 @media (max-width: 760px) {
   .main-content { padding-top: 14px; }
 }
+
+/* Ferramentas locais de preparação de prompts — sem chamada a provedores externos. */
+.prompt-tools { display: grid; gap: 10px; margin-top: 14px; }
+.prompt-tools [data-prompt-output-wrap] { display: grid; gap: 8px; margin-top: 2px; }
+.prompt-tools textarea { width: 100%; min-height: 150px; padding: 10px; border: 1px solid var(--line); border-radius: 0; background: #fffefa; color: var(--ink); font: 10px/1.65 var(--font); resize: vertical; }
+.prompt-tools .button-full { margin-top: 0; }
+.prompt-tools .mini-note { margin: 0; }
