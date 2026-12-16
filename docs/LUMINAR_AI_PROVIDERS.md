@@ -11,7 +11,7 @@ A API de vídeo Sora foi descontinuada em 24 de setembro de 2026 e não é utili
 
 ## Arquitetura
 
-`public/workspace/app.js` chama a Edge Function `luminar-generate` com a sessão do usuário. A função valida novamente a sessão no Supabase e usa o cliente autenticado do usuário, portanto as políticas RLS continuam aplicadas em consultas, uploads e atualizações.
+`public/workspace/app.js` chama a Edge Function `luminar-generate` com a sessão do usuário. A função valida novamente a sessão no Supabase, passando explicitamente o access token recebido a `auth.getUser(accessToken)`, e usa o cliente autenticado do usuário; assim, as políticas RLS continuam aplicadas em consultas, uploads e atualizações.
 
 A tabela `creative_generation_jobs` registra provedor, modelo, status, erro e caminho do arquivo final. As mídias geradas são guardadas no bucket privado `luminar-creative-assets` em uma pasta identificada pelo usuário.
 
@@ -43,7 +43,7 @@ A função não usa uma chave administrativa para ler ou gravar dados do usuári
 - Imagem: saída PNG quadrada de 1024 × 1024.
 - Vídeo: 8 segundos, resolução automática em 1080p, mantendo a proporção da imagem de referência.
 - O preço público do Kling 4.5 em 1080p está documentado em 24,6 créditos por segundo; 8 segundos correspondem a aproximadamente 197 créditos, sujeitos à tabela vigente e às regras de arredondamento do provedor.
-- Referência de imagem: deve estar salva na Biblioteca antes de gerar vídeo; para Kling 4.5, usar JPG ou PNG, com até 30 MB.
+- Referência de imagem: deve estar salva na Biblioteca antes de gerar vídeo; para Kling 4.5, usar JPG, PNG ou WebP, com até 15 MB (limite operacional abaixo do teto de 16 MB para URLs do Runway).
 - Roteiro de vídeo: a função aplica limite de segurança de 20 mil caracteres para prompts em português.
 - Saídas de vídeo: limite de 50 MB para armazenamento local da Luminar.
 
