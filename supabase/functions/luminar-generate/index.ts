@@ -211,11 +211,24 @@ async function startVideo(supabase: any, userId: string, item: any) {
     return reply(400, { code: "invalid_creation_type", message: "Selecione um roteiro do tipo vídeo." });
   }
 
+  // Kling 4.5 aceita prompts em português de até 22 mil caracteres; usamos margem de segurança.
+  if (Array.from(item.prompt).length > 20000) {
+    return reply(413, { code: "video_prompt_too_long", message: "O roteiro do vídeo ultrapassa 20 mil caracteres. Encurte o texto e tente novamente." });
+  }
+
   if (!item.media_path || !String(item.media_mime_type || "").startsWith("image/")) {
     return reply(422, {
       code: "reference_image_required",
       message: "Anexe e salve uma imagem do produto antes de gerar o vídeo.",
     });
+  }
+
+  const referenceMimeType = String(item.media_mime_type || "").toLowerCase();
+  if (!["image/jpeg", "image/png"].includes(referenceMimeType)) {
+    return reply(415, { code: "unsupported_reference_format", message: "Para gerar vídeo, envie a imagem de referência em JPG ou PNG. WebP não é aceito pelo modelo de vídeo." });
+  }
+  if (Number(item.media_size || 0) > 30 * 1024 * 1024) {
+    return reply(413, { code: "reference_image_too_large", message: "A imagem de referência para vídeo deve ter no máximo 30 MB." });
   }
 
   const { data: signed, error: signedError } = await supabase.storage
