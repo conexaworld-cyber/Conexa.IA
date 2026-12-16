@@ -192,7 +192,7 @@
       <div class="panel-header"><p class="panel-kicker">Prévia do vídeo</p><span class="panel-index">02 / 03</span></div>
       <div class="visual-panel-inner">
         <div class="video-frame">
-          <img class="visual-preview" alt="Imagem do produto enviada como referência para vídeo"><video class="generated-video-preview" controls preload="metadata" playsinline></video><div class="video-frame-inner"><span class="video-play" aria-hidden="true">▶</span><strong>Seu vídeo aparecerá aqui</strong><small>Formato vertical 9:16</small></div>
+          <img class="visual-preview" alt="Imagem do produto enviada como referência para vídeo"><video class="generated-video-preview" controls preload="metadata" playsinline></video><div class="video-frame-inner"><span class="video-play" aria-hidden="true">▶</span><strong>Seu vídeo aparecerá aqui</strong><small>Proporção conforme imagem de referência</small></div>
         </div>
         <p class="mini-note">A geração automática ainda depende da conexão do provedor.</p>
         <div class="field video-upload-field">
@@ -214,8 +214,8 @@
         <div class="field" style="margin-top:14px"><label for="video-script">Roteiro / orientação</label><textarea id="video-script" placeholder="Escreva uma ideia ou deixe o campo para um roteiro sugerido..."></textarea></div>
         <hr class="section-divider">
         <h3 class="subsection-title">Formato de saída <span>Padrão planejado</span></h3>
-        <div class="detail-row"><span>Proporção</span><strong>9:16 vertical</strong></div>
-        <div class="detail-row"><span>Resolução</span><strong>720p</strong></div>
+        <div class="detail-row"><span>Proporção</span><strong>Conforme referência</strong></div>
+        <div class="detail-row"><span>Resolução</span><strong>1080p automática</strong></div>
         <div class="detail-row"><span>Duração</span><strong>8 segundos</strong></div>
         <div class="detail-row"><span>Arquivo</span><strong>MP4</strong></div>
         <button class="button-primary button-full" type="button" data-generate-video disabled title="Salve o roteiro e a imagem de referência na Biblioteca para liberar a geração">Gerar vídeo <span aria-hidden="true">↗</span></button>
@@ -707,7 +707,7 @@
           "Prepare um vídeo vertical curto para divulgação de produto em e-commerce e afiliados.",
           "Estilo: " + style + ".",
           source,
-          "Formato 9:16, duração planejada de 8 segundos, resolução-alvo 720p, arquivo MP4 (sujeito aos recursos do provedor).",
+          "Mantenha a proporção da imagem de referência. Duração planejada de 8 segundos, resolução automática de até 1080p e saída MP4 (sujeito à disponibilidade do provedor).",
           "Mantenha a identidade visual e as características reais do produto durante todas as cenas. Não altere marca, formato, cor ou proporções; não invente funcionalidades nem resultados.",
           brief ? "Ideia ou roteiro do usuário: " + brief : "Estruture uma sequência objetiva: apresentação visual do produto, destaque de detalhes visíveis e encerramento com chamada para conhecer o produto, sem inventar benefícios."
         ];
