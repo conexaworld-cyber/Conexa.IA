@@ -228,11 +228,12 @@ async function startVideo(supabase: any, userId: string, item: any) {
   }
 
   const referenceMimeType = String(item.media_mime_type || "").toLowerCase();
-  if (!["image/jpeg", "image/png"].includes(referenceMimeType)) {
-    return reply(415, { code: "unsupported_reference_format", message: "Para gerar vídeo, envie a imagem de referência em JPG ou PNG. WebP não é aceito pelo modelo de vídeo." });
+  if (!["image/jpeg", "image/png", "image/webp"].includes(referenceMimeType)) {
+    return reply(415, { code: "unsupported_reference_format", message: "Use uma imagem JPG, PNG ou WebP como referência para o vídeo." });
   }
-  if (Number(item.media_size || 0) > 30 * 1024 * 1024) {
-    return reply(413, { code: "reference_image_too_large", message: "A imagem de referência para vídeo deve ter no máximo 30 MB." });
+  // Runway accepts up to 16 MB for image URLs; leave a margin for storage metadata.
+  if (Number(item.media_size || 0) > 15 * 1024 * 1024) {
+    return reply(413, { code: "reference_image_too_large", message: "A imagem de referência para vídeo deve ter até 15 MB." });
   }
 
   const { data: signed, error: signedError } = await supabase.storage
@@ -424,7 +425,8 @@ const handler = async (req: Request) => {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 
-  const { data: authData, error: authError } = await supabase.auth.getUser();
+  const accessToken = authorization.slice("Bearer ".length).trim();
+  const { data: authData, error: authError } = await supabase.auth.getUser(accessToken);
   const userId = authData?.user?.id;
   if (authError || !userId) {
     return reply(401, { code: "invalid_session", message: "Sua sessão expirou. Entre novamente na Luminar." });
