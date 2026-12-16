@@ -235,15 +235,20 @@
 
   const library = `
     <aside class="panel"><div class="panel-header"><p class="panel-kicker">Sua biblioteca</p><span class="panel-index">01 / 02</span></div><div class="panel-body">
-      <h2 class="panel-title">Criações organizadas em um só lugar</h2><p class="panel-copy">Salve prompts e roteiros preparados na Luminar para consultar, copiar ou excluir quando quiser.</p>
-      <div class="empty-list"><div class="empty-list-row"><span>Armazenamento</span><strong>Conta Luminar</strong></div><div class="empty-list-row"><span>Tipos salvos</span><strong>Prompts, roteiros e mídias</strong></div><div class="empty-list-row"><span>Arquivos</span><strong>Storage privado</strong></div></div>
-      <p class="mini-note" data-library-status>Conectando à sua biblioteca...</p><p class="mini-note">Imagens de referência ficam armazenadas em área privada da sua conta. Vídeos poderão ser associados quando a geração estiver conectada.</p></div></aside>
-    <section class="visual-panel library-panel"><div class="panel-header"><p class="panel-kicker">Itens salvos</p><span class="panel-index" data-library-count>0 itens</span></div><div class="panel-body"><div class="library-list" data-library-list aria-live="polite"></div></div></section>
+      <h2 class="panel-title">Criações organizadas em um só lugar</h2><p class="panel-copy">Pesquise, organize, renomeie e baixe suas criações e arquivos anexados.</p>
+      <div class="empty-list"><div class="empty-list-row"><span>Armazenamento</span><strong>Conta Luminar</strong></div><div class="empty-list-row"><span>Tipos salvos</span><strong>Imagem e vídeo</strong></div><div class="empty-list-row"><span>Arquivos</span><strong>Storage privado</strong></div></div>
+      <p class="mini-note" data-library-status>Conectando à sua biblioteca...</p><p class="mini-note">Os arquivos permanecem privados e são acessíveis somente pela sua conta.</p></div></aside>
+    <section class="visual-panel library-panel"><div class="panel-header"><p class="panel-kicker">Itens salvos</p><span class="panel-index" data-library-count>0 itens</span></div><div class="panel-body">
+      <div class="library-toolbar">
+        <label class="library-search-label">Pesquisar criações<input type="search" data-library-search placeholder="Nome, orientação ou prompt..." autocomplete="off"></label>
+        <label class="library-filter-label">Tipo<select data-library-filter><option value="all">Todos</option><option value="image">Imagens</option><option value="video">Vídeos</option></select></label>
+      </div>
+      <div class="library-list" data-library-list aria-live="polite"></div>
+    </div></section>
     <aside class="panel insights-panel"><div class="panel-header"><p class="panel-kicker">Como funciona</p><span class="panel-index">02 / 02</span></div><div class="panel-body">
       <h2 class="panel-title">Seu espaço de trabalho</h2><p class="panel-copy">Textos e arquivos associados ficam vinculados à sua conta e podem ser consultados em outros dispositivos.</p>
-      <hr class="section-divider"><div class="detail-row"><span>Salvar</span><strong>Ao preparar um prompt</strong></div><div class="detail-row"><span>Copiar</span><strong>Texto completo</strong></div><div class="detail-row"><span>Excluir</span><strong>A qualquer momento</strong></div>
+      <hr class="section-divider"><div class="detail-row"><span>Renomear</span><strong>Organize como preferir</strong></div><div class="detail-row"><span>Baixar mídia</span><strong>Arquivo original</strong></div><div class="detail-row"><span>Excluir</span><strong>Texto e mídia</strong></div>
       <button class="button-secondary button-full" type="button" data-go="imagem">Preparar imagem ↗</button><button class="button-secondary button-full" type="button" data-go="video">Preparar vídeo ↗</button></div></aside>`;
-
   const screens = {
     overview: { title: "Visão geral", content: overview },
     garimpar: { title: "Garimpar produtos", content: garimpar },
@@ -275,7 +280,7 @@
     catch (_) { return []; }
   }
   function escapeHTML(value) {
-    return String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+    return String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   }
   let libraryMode = "local";
   let libraryRecordsCache = [];
@@ -291,11 +296,21 @@
       if (userError || !userData.user) throw userError || new Error("Sessão não encontrada.");
       const localRecords = readLibrary();
       if (localRecords.length) {
-        const payload = localRecords.map((item) => ({ user_id: userData.user.id, kind: item.kind, style: item.style || "", brief: item.brief || "", prompt: item.prompt, created_at: new Date(item.createdAt || Date.now()).toISOString() }));
+        const payload = localRecords.map((item) => ({
+          user_id: userData.user.id,
+          kind: item.kind,
+          title: String(item.title || item.style || (item.kind === "image" ? "Criação de imagem" : "Roteiro de vídeo")).slice(0,80),
+          style: item.style || "",
+          brief: item.brief || "",
+          prompt: item.prompt,
+          created_at: new Date(item.createdAt || Date.now()).toISOString()
+        }));
         const { error: importError } = await client.from("creative_library").insert(payload);
         if (importError) throw importError;
       }
-      const { data, error } = await client.from("creative_library").select("id,kind,style,brief,prompt,created_at,media_path,media_name,media_mime_type,media_size").order("created_at", { ascending: false }).limit(100);
+      const { data, error } = await client.from("creative_library")
+        .select("id,kind,title,style,brief,prompt,created_at,media_path,media_name,media_mime_type,media_size")
+        .order("created_at", { ascending: false }).limit(100);
       if (error) throw error;
       if (localRecords.length) localStorage.removeItem(libraryStorageKey);
       if (document.body.dataset.view !== "biblioteca") return;
@@ -306,10 +321,15 @@
           const { data: signed, error: signedError } = await client.storage.from("luminar-creative-assets").createSignedUrl(item.media_path, 3600);
           if (!signedError) mediaUrl = signed?.signedUrl || "";
         }
-        return { id: item.id, kind: item.kind, style: item.style, brief: item.brief, prompt: item.prompt, createdAt: new Date(item.created_at).getTime(), mediaPath: item.media_path || "", mediaName: item.media_name || "", mediaMimeType: item.media_mime_type || "", mediaSize: Number(item.media_size || 0), mediaUrl };
+        return {
+          id: item.id, kind: item.kind, title: item.title || item.style || (item.kind === "image" ? "Criação de imagem" : "Roteiro de vídeo"),
+          style: item.style, brief: item.brief, prompt: item.prompt, createdAt: new Date(item.created_at).getTime(),
+          mediaPath: item.media_path || "", mediaName: item.media_name || "", mediaMimeType: item.media_mime_type || "",
+          mediaSize: Number(item.media_size || 0), mediaUrl
+        };
       }));
       renderLibrary(records);
-      setLibraryStatus("Sincronizada com sua conta Luminar. Seus textos ficam disponíveis em outros dispositivos.");
+      setLibraryStatus("Sincronizada com sua conta Luminar. Seus textos e arquivos ficam disponíveis em outros dispositivos.");
       bindLibraryActions();
     } catch (error) {
       if (document.body.dataset.view !== "biblioteca") return;
@@ -323,11 +343,36 @@
     const list = grid.querySelector("[data-library-list]");
     const count = grid.querySelector("[data-library-count]");
     if (!list) return;
-    records = records.slice().sort((a,b) => b.createdAt - a.createdAt);
-    libraryRecordsCache = records;
-    if (count) count.textContent = records.length + (records.length === 1 ? " item" : " itens");
-    if (!records.length) { list.innerHTML = '<div class="library-empty"><span class="visual-symbol">▤</span><h2>Sua biblioteca está vazia.</h2><p>Prepare um prompt e salve aqui para encontrá-lo depois.</p><button class="button-primary" type="button" data-go="imagem">Preparar primeiro conteúdo ↗</button></div>'; list.querySelector("[data-go]")?.addEventListener("click", () => setView("imagem")); return; }
-    list.innerHTML = records.map((r) => {
+    libraryRecordsCache = records.slice().sort((a,b) => b.createdAt - a.createdAt);
+    const query = String(grid.querySelector("[data-library-search]")?.value || "").trim().toLocaleLowerCase("pt-BR");
+    const type = grid.querySelector("[data-library-filter]")?.value || "all";
+    const filtered = libraryRecordsCache.filter((r) => {
+      if (type !== "all" && r.kind !== type) return false;
+      if (!query) return true;
+      const searchable = [r.title, r.style, r.brief, r.prompt, r.mediaName].join(" ").toLocaleLowerCase("pt-BR");
+      return searchable.includes(query);
+    });
+    if (count) count.textContent = filtered.length === libraryRecordsCache.length
+      ? filtered.length + (filtered.length === 1 ? " item" : " itens")
+      : filtered.length + " de " + libraryRecordsCache.length + " itens";
+    if (!libraryRecordsCache.length) {
+      list.innerHTML = '<div class="library-empty"><span class="visual-symbol">▤</span><h2>Sua biblioteca está vazia.</h2><p>Prepare um prompt e salve aqui para encontrá-lo depois.</p><button class="button-primary" type="button" data-go="imagem">Preparar primeiro conteúdo ↗</button></div>';
+      list.querySelector("[data-go]")?.addEventListener("click", () => setView("imagem"));
+      return;
+    }
+    if (!filtered.length) {
+      list.innerHTML = '<div class="library-empty library-empty-compact"><h2>Nenhuma criação encontrada.</h2><p>Experimente mudar o termo de pesquisa ou o filtro de tipo.</p><button class="text-action" type="button" data-library-clear>Limpar pesquisa e filtro</button></div>';
+      list.querySelector("[data-library-clear]")?.addEventListener("click", () => {
+        const search = grid.querySelector("[data-library-search]");
+        const filter = grid.querySelector("[data-library-filter]");
+        if (search) search.value = "";
+        if (filter) filter.value = "all";
+        renderLibrary(libraryRecordsCache);
+      });
+      return;
+    }
+    list.innerHTML = filtered.map((r) => {
+      const title = r.title || r.style || (r.kind === "image" ? "Criação de imagem" : "Roteiro de vídeo");
       const mediaMarkup = r.mediaUrl
         ? (String(r.mediaMimeType).startsWith("video/")
           ? '<video class="library-media" controls preload="metadata" src="' + escapeHTML(r.mediaUrl) + '"></video>'
@@ -336,13 +381,79 @@
       const mediaInfo = r.mediaName
         ? '<p class="library-media-name">Arquivo: ' + escapeHTML(r.mediaName) + (r.mediaSize ? ' · ' + (r.mediaSize / 1048576).toFixed(1).replace(".", ",") + ' MB' : '') + '</p>'
         : "";
-      return '<article class="library-item"><div class="library-item-header"><div><span class="library-type">' + (r.kind === "image" ? "Imagem" : "Vídeo") + '</span><h3>' + escapeHTML(r.style || "Sem estilo") + '</h3></div><time>' + new Date(r.createdAt).toLocaleString("pt-BR") + '</time></div><p class="library-brief">' + escapeHTML(r.brief || "Sem orientação adicional.") + '</p>' + mediaMarkup + mediaInfo + '<details><summary>Ver prompt completo</summary><pre>' + escapeHTML(r.prompt) + '</pre></details><div class="library-item-actions"><button class="button-secondary" type="button" data-library-copy="' + escapeHTML(r.id) + '">Copiar texto</button><button class="text-action" type="button" data-library-delete="' + escapeHTML(r.id) + '">Excluir</button></div></article>';
+      const downloadButton = r.mediaPath
+        ? '<button class="button-secondary" type="button" data-library-download="' + escapeHTML(r.id) + '">Baixar arquivo</button>'
+        : "";
+      return '<article class="library-item" data-library-item="' + escapeHTML(r.id) + '">' +
+        '<div class="library-item-header"><div><span class="library-type">' + (r.kind === "image" ? "Imagem" : "Vídeo") + '</span><time>' + new Date(r.createdAt).toLocaleString("pt-BR") + '</time></div></div>' +
+        '<div class="library-title-editor"><input type="text" maxlength="80" value="' + escapeHTML(title) + '" data-library-title aria-label="Nome da criação"><button class="button-secondary" type="button" data-library-rename="' + escapeHTML(r.id) + '">Salvar nome</button></div>' +
+        '<p class="library-brief">' + escapeHTML(r.brief || "Sem orientação adicional.") + '</p>' + mediaMarkup + mediaInfo +
+        '<details><summary>Ver prompt completo</summary><pre>' + escapeHTML(r.prompt) + '</pre></details>' +
+        '<div class="library-item-actions"><button class="button-secondary" type="button" data-library-copy="' + escapeHTML(r.id) + '">Copiar texto</button>' + downloadButton + '<button class="text-action" type="button" data-library-delete="' + escapeHTML(r.id) + '">Excluir</button></div></article>';
     }).join("");
   }
   function bindLibraryActions() {
+    grid.querySelector("[data-library-search]")?.addEventListener("input", () => renderLibrary(libraryRecordsCache));
+    grid.querySelector("[data-library-filter]")?.addEventListener("change", () => renderLibrary(libraryRecordsCache));
     grid.querySelectorAll("[data-library-copy]").forEach((b) => b.addEventListener("click", async () => {
-      const r = libraryRecordsCache.find((x) => x.id === b.dataset.libraryCopy); if (!r) return;
-      try { await navigator.clipboard.writeText(r.prompt); b.textContent = "Copiado"; } catch (_) { b.textContent = "Copie pelo campo expandido"; }
+      const r = libraryRecordsCache.find((x) => x.id === b.dataset.libraryCopy);
+      if (!r) return;
+      try { await navigator.clipboard.writeText(r.prompt); b.textContent = "Copiado"; }
+      catch (_) { b.textContent = "Copie pelo campo expandido"; }
+    }));
+    grid.querySelectorAll("[data-library-rename]").forEach((b) => b.addEventListener("click", async () => {
+      const record = libraryRecordsCache.find((x) => x.id === b.dataset.libraryRename);
+      const input = b.closest("[data-library-item]")?.querySelector("[data-library-title]");
+      const title = String(input?.value || "").trim().slice(0,80);
+      if (!record || !title) { if (input) input.focus(); return; }
+      b.disabled = true;
+      const original = b.textContent;
+      b.textContent = "Salvando...";
+      try {
+        if (libraryMode === "cloud") {
+          const client = window.LuminarAuth && window.LuminarAuth.client;
+          const { error } = await client.from("creative_library").update({ title }).eq("id", record.id);
+          if (error) throw error;
+        } else {
+          const local = readLibrary().map((x) => x.id === record.id ? { ...x, title } : x);
+          localStorage.setItem(libraryStorageKey, JSON.stringify(local));
+        }
+        record.title = title;
+        renderLibrary(libraryRecordsCache);
+        bindLibraryActions();
+        setLibraryStatus("Nome da criação atualizado.");
+      } catch (_) {
+        b.disabled = false;
+        b.textContent = original;
+        window.alert("Não foi possível atualizar o nome. Tente novamente.");
+      }
+    }));
+    grid.querySelectorAll("[data-library-download]").forEach((b) => b.addEventListener("click", async () => {
+      const record = libraryRecordsCache.find((x) => x.id === b.dataset.libraryDownload);
+      if (!record?.mediaPath) return;
+      b.disabled = true;
+      const original = b.textContent;
+      b.textContent = "Preparando...";
+      try {
+        const client = window.LuminarAuth && window.LuminarAuth.client;
+        if (!client) throw new Error("Sessão indisponível.");
+        const { data, error } = await client.storage.from("luminar-creative-assets").download(record.mediaPath);
+        if (error || !data) throw error || new Error("Arquivo indisponível.");
+        const url = URL.createObjectURL(data);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = record.mediaName || "luminar-arquivo";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        b.textContent = "Download iniciado";
+      } catch (_) {
+        b.textContent = "Falha no download";
+      } finally {
+        b.disabled = false;
+        window.setTimeout(() => { if (b.isConnected) b.textContent = original; }, 1800);
+      }
     }));
     grid.querySelectorAll("[data-library-delete]").forEach((b) => b.addEventListener("click", async () => {
       b.disabled = true;
@@ -541,7 +652,7 @@
         button.disabled = true;
         const originalLabel = button.textContent;
         button.textContent = "Salvando...";
-        const record = { id: "cr-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8), kind, style: styleField?.selectedOptions?.[0]?.textContent || "", brief: String(briefField?.value || "").trim(), prompt: output.value, createdAt: Date.now() };
+        const record = { id: "cr-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8), kind, title: kind === "image" ? "Criação de imagem" : "Roteiro de vídeo", style: styleField?.selectedOptions?.[0]?.textContent || "", brief: String(briefField?.value || "").trim(), prompt: output.value, createdAt: Date.now() };
         const videoFile = kind === "video" ? (grid.querySelector("[data-video-upload]")?.files?.[0] || null) : null;
         const imageFile = grid.querySelector("[data-image-upload]")?.files?.[0] || null;
         const file = videoFile || imageFile;
@@ -572,6 +683,7 @@
           const { error: insertError } = await client.from("creative_library").insert({
             user_id: userData.user.id,
             kind: record.kind,
+            title: record.title,
             style: record.style,
             brief: record.brief,
             prompt: record.prompt,
