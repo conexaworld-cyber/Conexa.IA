@@ -234,3 +234,7 @@ body.auth-ready .app-shell { visibility: visible; }
 .library-generation-meta { margin: 6px 0 8px; color: #9a9086; font-size: 8px; }
 .library-generation-error { margin: 8px 0; color: #a34532; font-size: 8px; line-height: 1.5; }
 .library-generation .library-media { margin-top: 8px; max-height: 340px; }
+
+
+/* Aviso de consumo do provedor de vídeo. */
+.generation-cost-warning { margin: 10px 0 0; padding: 10px 11px; border: 1px solid rgba(208,58,32,.22); background: rgba(208,58,32,.045); color: #92503e; font-size: 8px; line-height: 1.65; }
