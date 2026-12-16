@@ -44,7 +44,24 @@ async function loadLibraryItem(supabase: any, userId: string, itemId: string) {
   return data;
 }
 
+async function enforceGenerationLimit(supabase: any, userId: string) {
+  const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+  const { count, error } = await supabase
+    .from("creative_generation_jobs")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .gte("created_at", since);
+  if (error) throw new Error("Não foi possível validar o limite de gerações.");
+  if ((count || 0) >= 5) {
+    throw new Error("Limite temporário atingido: aguarde alguns minutos antes de iniciar outra geração.");
+  }
+}
+
 async function createJob(supabase: any, userId: string, item: any, kind: "image" | "video", provider: string, model: string) {
+  if (typeof item.prompt !== "string" || !item.prompt.trim() || item.prompt.length > 32000) {
+    throw new Error("O prompt está vazio ou ultrapassa o limite aceito pelo provedor.");
+  }
+  await enforceGenerationLimit(supabase, userId);
   const { data, error } = await supabase
     .from("creative_generation_jobs")
     .insert({
@@ -313,7 +330,8 @@ async function pollVideo(supabase: any, userId: string, jobId: string) {
     const bytes = new Uint8Array(await videoResponse.arrayBuffer());
     if (bytes.byteLength > 50 * 1024 * 1024) throw new Error("O vídeo retornado ultrapassa o limite de 50 MB.");
 
-    const contentType = (videoResponse.headers.get("content-type") || "video/mp4").split(";")[0];
+    const responseType = (videoResponse.headers.get("content-type") || "").split(";")[0].toLowerCase();
+    const contentType = responseType === "video/webm" ? "video/webm" : "video/mp4";
     const extension = contentType === "video/webm" ? "webm" : "mp4";
     const outputPath = userId + "/generated/" + jobId + "." + extension;
     const { error: uploadError } = await supabase.storage.from(BUCKET).upload(outputPath, bytes, {
