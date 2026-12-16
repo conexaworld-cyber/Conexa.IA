@@ -157,6 +157,7 @@
           <div data-prompt-output-wrap hidden>
             <label class="field-label" for="image-prompt-output">Prompt preparado</label>
             <textarea id="image-prompt-output" data-prompt-output readonly rows="7"></textarea>
+            <button class="button-secondary button-full" type="button" data-save-prompt>Salvar na biblioteca</button>
             <button class="button-secondary button-full" type="button" data-copy-prompt>Copiar prompt</button>
             <p class="mini-note" data-prompt-feedback aria-live="polite">Prompt preparado localmente.</p>
           </div>
@@ -214,6 +215,7 @@
           <div data-prompt-output-wrap hidden>
             <label class="field-label" for="video-prompt-output">Roteiro preparado</label>
             <textarea id="video-prompt-output" data-prompt-output readonly rows="8"></textarea>
+            <button class="button-secondary button-full" type="button" data-save-prompt>Salvar na biblioteca</button>
             <button class="button-secondary button-full" type="button" data-copy-prompt>Copiar roteiro</button>
             <p class="mini-note" data-prompt-feedback aria-live="polite">Roteiro preparado localmente.</p>
           </div>
@@ -222,11 +224,23 @@
       </div>
     </aside>`;
 
+  const library = `
+    <aside class="panel"><div class="panel-header"><p class="panel-kicker">Sua biblioteca</p><span class="panel-index">01 / 02</span></div><div class="panel-body">
+      <h2 class="panel-title">Criações organizadas em um só lugar</h2><p class="panel-copy">Salve prompts e roteiros preparados na Luminar para consultar, copiar ou excluir quando quiser.</p>
+      <div class="empty-list"><div class="empty-list-row"><span>Armazenamento</span><strong>Este dispositivo</strong></div><div class="empty-list-row"><span>Tipos salvos</span><strong>Imagem e vídeo</strong></div><div class="empty-list-row"><span>Arquivos de mídia</span><strong>Não armazenados</strong></div></div>
+      <p class="mini-note">Por enquanto, a biblioteca guarda apenas textos neste navegador. Não sincroniza entre dispositivos nem armazena imagens ou vídeos.</p></div></aside>
+    <section class="visual-panel library-panel"><div class="panel-header"><p class="panel-kicker">Itens salvos</p><span class="panel-index" data-library-count>0 itens</span></div><div class="panel-body"><div class="library-list" data-library-list aria-live="polite"></div></div></section>
+    <aside class="panel insights-panel"><div class="panel-header"><p class="panel-kicker">Como funciona</p><span class="panel-index">02 / 02</span></div><div class="panel-body">
+      <h2 class="panel-title">Seu espaço de trabalho</h2><p class="panel-copy">Os prompts ficam disponíveis neste navegador mesmo depois de sair e entrar novamente na sua conta.</p>
+      <hr class="section-divider"><div class="detail-row"><span>Salvar</span><strong>Ao preparar um prompt</strong></div><div class="detail-row"><span>Copiar</span><strong>Texto completo</strong></div><div class="detail-row"><span>Excluir</span><strong>A qualquer momento</strong></div>
+      <button class="button-secondary button-full" type="button" data-go="imagem">Preparar imagem ↗</button><button class="button-secondary button-full" type="button" data-go="video">Preparar vídeo ↗</button></div></aside>`;
+
   const screens = {
     overview: { title: "Visão geral", content: overview },
     garimpar: { title: "Garimpar produtos", content: garimpar },
     imagem: { title: "Gerar imagem", content: imagem },
-    video: { title: "Gerar vídeo", content: video }
+    video: { title: "Gerar vídeo", content: video },
+    biblioteca: { title: "Minha biblioteca", content: library }
   };
 
   function setView(view) {
@@ -243,6 +257,35 @@
       else item.removeAttribute("aria-current");
     });
     bindScreenActions();
+    if (view === "biblioteca") { renderLibrary(); bindLibraryActions(); }
+  }
+
+  const libraryStorageKey = "luminar:library:v1";
+  function readLibrary() {
+    try { const data = JSON.parse(localStorage.getItem(libraryStorageKey) || "[]"); return Array.isArray(data) ? data : []; }
+    catch (_) { return []; }
+  }
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+  }
+  function renderLibrary() {
+    const list = grid.querySelector("[data-library-list]");
+    const count = grid.querySelector("[data-library-count]");
+    if (!list) return;
+    const records = readLibrary().sort((a,b) => b.createdAt - a.createdAt);
+    if (count) count.textContent = records.length + (records.length === 1 ? " item" : " itens");
+    if (!records.length) { list.innerHTML = '<div class="library-empty"><span class="visual-symbol">▤</span><h2>Sua biblioteca está vazia.</h2><p>Prepare um prompt e salve aqui para encontrá-lo depois.</p><button class="button-primary" type="button" data-go="imagem">Preparar primeiro conteúdo ↗</button></div>'; return; }
+    list.innerHTML = records.map((r) => '<article class="library-item"><div class="library-item-header"><div><span class="library-type">' + (r.kind === "image" ? "Imagem" : "Vídeo") + '</span><h3>' + escapeHTML(r.style || "Sem estilo") + '</h3></div><time>' + new Date(r.createdAt).toLocaleString("pt-BR") + '</time></div><p class="library-brief">' + escapeHTML(r.brief || "Sem orientação adicional.") + '</p><details><summary>Ver prompt completo</summary><pre>' + escapeHTML(r.prompt) + '</pre></details><div class="library-item-actions"><button class="button-secondary" type="button" data-library-copy="' + escapeHTML(r.id) + '">Copiar texto</button><button class="text-action" type="button" data-library-delete="' + escapeHTML(r.id) + '">Excluir</button></div></article>').join("");
+  }
+  function bindLibraryActions() {
+    grid.querySelectorAll("[data-library-copy]").forEach((b) => b.addEventListener("click", async () => {
+      const r = readLibrary().find((x) => x.id === b.dataset.libraryCopy); if (!r) return;
+      try { await navigator.clipboard.writeText(r.prompt); b.textContent = "Copiado"; } catch (_) { b.textContent = "Copie pelo campo expandido"; }
+    }));
+    grid.querySelectorAll("[data-library-delete]").forEach((b) => b.addEventListener("click", () => {
+      try { localStorage.setItem(libraryStorageKey, JSON.stringify(readLibrary().filter((x) => x.id !== b.dataset.libraryDelete))); renderLibrary(); bindLibraryActions(); }
+      catch (_) { window.alert("Não foi possível atualizar a biblioteca."); }
+    }));
   }
 
   function bindScreenActions() {
@@ -367,6 +410,12 @@
         } catch (_) {}
       });
 
+      promptTools.querySelector("[data-save-prompt]")?.addEventListener("click", () => {
+        if (!output?.value) return;
+        const record = { id: "cr-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8), kind, style: styleField?.selectedOptions?.[0]?.textContent || "", brief: String(briefField?.value || "").trim(), prompt: output.value, createdAt: Date.now() };
+        try { const records = readLibrary(); records.unshift(record); localStorage.setItem(libraryStorageKey, JSON.stringify(records.slice(0,100))); if (feedback) feedback.textContent = "Salvo na biblioteca deste dispositivo."; }
+        catch (_) { if (feedback) feedback.textContent = "Não foi possível salvar: armazenamento local cheio ou indisponível."; }
+      });
       promptTools.querySelector("[data-copy-prompt]")?.addEventListener("click", async () => {
         if (!output?.value) return;
         try {
