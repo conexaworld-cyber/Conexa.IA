@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#DAC9DF">
+  <meta name="description" content="Confirmação de e-mail da sua conta Luminar.">
+  <title>Confirmando seu e-mail — Luminar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/reference-design.css">
+</head>
+<body class="confirm-page">
+  <main class="confirm-card" aria-live="polite">
+    <a class="confirm-brand" href="/" aria-label="Luminar">Luminar</a>
+    <div class="confirm-symbol" id="confirm-symbol" aria-hidden="true">✓</div>
+    <p class="confirm-kicker" id="confirm-kicker">VALIDANDO SEU E-MAIL</p>
+    <h1 id="confirm-title">Só um instante<span>...</span></h1>
+    <p class="confirm-description" id="confirm-description">Estamos confirmando seu endereço de e-mail com segurança.</p>
+    <div class="confirm-countdown" id="confirm-countdown" hidden>
+      <span>Você será direcionado ao login em</span>
+      <strong id="countdown-number">5</strong>
+      <span>segundos</span>
+    </div>
+    <div class="confirm-progress" id="confirm-progress" hidden><span></span></div>
+    <a class="confirm-login-link" id="confirm-login-link" href="/login/" hidden>Ir para o login agora</a>
+    <div class="confirm-error-actions" id="confirm-error-actions" hidden><a href="/cadastro/">Voltar ao cadastro</a></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="/supabase-config.js"></script>
+  <script src="/auth-client.js"></script>
+  <script src="/confirm-email.js"></script>
+</body>
+</html>
