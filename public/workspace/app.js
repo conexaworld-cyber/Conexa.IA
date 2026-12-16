@@ -152,6 +152,15 @@
         <div class="detail-row"><span>Proporção</span><strong>1:1</strong></div>
         <div class="detail-row"><span>Produto original</span><strong>Preservado</strong></div>
         <button class="button-primary button-full" type="button" disabled title="A geração será habilitada após a conexão do provedor">Gerar imagem <span aria-hidden="true">↗</span></button>
+        <div class="prompt-tools" data-prompt-tools="image">
+          <button class="button-secondary button-full" type="button" data-build-prompt>Preparar prompt de imagem</button>
+          <div data-prompt-output-wrap hidden>
+            <label class="field-label" for="image-prompt-output">Prompt preparado</label>
+            <textarea id="image-prompt-output" data-prompt-output readonly rows="7"></textarea>
+            <button class="button-secondary button-full" type="button" data-copy-prompt>Copiar prompt</button>
+            <p class="mini-note" data-prompt-feedback aria-live="polite">Prompt preparado localmente.</p>
+          </div>
+        </div>
         <p class="mini-note">Provedor de geração ainda não conectado. Nenhuma imagem será gerada nesta prévia.</p>
       </div>
     </aside>`;
@@ -200,6 +209,15 @@
         <div class="detail-row"><span>Duração</span><strong>8 segundos</strong></div>
         <div class="detail-row"><span>Arquivo</span><strong>MP4</strong></div>
         <button class="button-primary button-full" type="button" disabled title="A geração será habilitada após a conexão do provedor">Gerar vídeo <span aria-hidden="true">↗</span></button>
+        <div class="prompt-tools" data-prompt-tools="video">
+          <button class="button-secondary button-full" type="button" data-build-prompt>Preparar roteiro de vídeo</button>
+          <div data-prompt-output-wrap hidden>
+            <label class="field-label" for="video-prompt-output">Roteiro preparado</label>
+            <textarea id="video-prompt-output" data-prompt-output readonly rows="8"></textarea>
+            <button class="button-secondary button-full" type="button" data-copy-prompt>Copiar roteiro</button>
+            <p class="mini-note" data-prompt-feedback aria-live="polite">Roteiro preparado localmente.</p>
+          </div>
+        </div>
         <p class="mini-note">Esses parâmetros são os padrões planejados; dependem da disponibilidade do provedor.</p>
       </div>
     </aside>`;
@@ -292,6 +310,75 @@
         stage.classList.add("has-preview");
       });
     });
+
+    const promptTools = grid.querySelector("[data-prompt-tools]");
+    if (promptTools) {
+      const kind = promptTools.dataset.promptTools;
+      const styleField = grid.querySelector(kind === "image" ? "#image-style" : "#video-style");
+      const briefField = grid.querySelector(kind === "image" ? "#image-prompt" : "#video-script");
+      const outputWrap = promptTools.querySelector("[data-prompt-output-wrap]");
+      const output = promptTools.querySelector("[data-prompt-output]");
+      const feedback = promptTools.querySelector("[data-prompt-feedback]");
+      const storageKey = "luminar:creative:" + kind + ":v1";
+
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(storageKey) || "null");
+        if (saved && typeof saved === "object") {
+          if (styleField && typeof saved.style === "string" &&
+              Array.from(styleField.options).some((option) => option.textContent === saved.style)) styleField.value = saved.style;
+          if (briefField && typeof saved.brief === "string") briefField.value = saved.brief;
+        }
+      } catch (_) {}
+
+      const makePrompt = () => {
+        const style = styleField?.selectedOptions?.[0]?.textContent || "Padrão";
+        const brief = String(briefField?.value || "").trim();
+        const file = grid.querySelector("[data-image-upload]")?.files?.[0];
+        const source = file ? "Use a imagem de referência enviada (" + file.name + ")." : "A imagem do produto será fornecida como referência pelo usuário.";
+        const lines = kind === "image" ? [
+          "Crie uma peça promocional de produto para e-commerce e afiliados.",
+          "Estilo visual: " + style + ".",
+          source,
+          "Preserve fielmente o produto original: formato, proporções, materiais, cores, detalhes, marca e logotipo. Não invente características, acessórios, textos, selos ou certificações.",
+          "Composição limpa, iluminação profissional, produto como protagonista, acabamento comercial de alta qualidade.",
+          "Formato quadrado 1:1. Não inclua preço, desconto ou alegações não fornecidas.",
+          brief ? "Orientação criativa adicional: " + brief : "Use uma composição elegante e objetiva, adequada para divulgação em redes sociais."
+        ] : [
+          "Prepare um vídeo vertical curto para divulgação de produto em e-commerce e afiliados.",
+          "Estilo: " + style + ".",
+          source,
+          "Formato 9:16, duração planejada de 8 segundos, resolução-alvo 720p, arquivo MP4 (sujeito aos recursos do provedor).",
+          "Mantenha a identidade visual e as características reais do produto durante todas as cenas. Não altere marca, formato, cor ou proporções; não invente funcionalidades nem resultados.",
+          brief ? "Ideia ou roteiro do usuário: " + brief : "Estruture uma sequência objetiva: apresentação visual do produto, destaque de detalhes visíveis e encerramento com chamada para conhecer o produto, sem inventar benefícios."
+        ];
+        return lines.join("\\n\\n");
+      };
+
+      promptTools.querySelector("[data-build-prompt]")?.addEventListener("click", () => {
+        if (!output || !outputWrap) return;
+        output.value = makePrompt();
+        outputWrap.hidden = false;
+        if (feedback) feedback.textContent = "Prompt preparado localmente. Revise antes de usar em um provedor de geração.";
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify({
+            style: styleField?.selectedOptions?.[0]?.textContent || "",
+            brief: String(briefField?.value || "")
+          }));
+        } catch (_) {}
+      });
+
+      promptTools.querySelector("[data-copy-prompt]")?.addEventListener("click", async () => {
+        if (!output?.value) return;
+        try {
+          await navigator.clipboard.writeText(output.value);
+          if (feedback) feedback.textContent = "Prompt copiado para a área de transferência.";
+        } catch (_) {
+          output.focus();
+          output.select();
+          if (feedback) feedback.textContent = "Não foi possível copiar automaticamente. O texto está selecionado para cópia manual.";
+        }
+      });
+    }
   }
 
   navItems.forEach((item) => item.addEventListener("click", () => setView(item.dataset.view)));
