@@ -180,7 +180,7 @@
               ${iconUpload}
               <strong>Adicionar imagem</strong>
               <span>PNG ou JPG · arquivo local</span>
-              <input id="video-source-upload" type="file" accept="image/png,image/jpeg,image/webp" data-image-upload>
+              <input id="video-source-upload" type="file" accept="image/png,image/jpeg" data-image-upload>
             </label>
           </div>
           <p class="mini-note">O produto deve permanecer fiel à imagem original durante a criação.</p>
