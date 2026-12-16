@@ -393,8 +393,16 @@
     }).join("");
   }
   function bindLibraryActions() {
-    grid.querySelector("[data-library-search]")?.addEventListener("input", () => renderLibrary(libraryRecordsCache));
-    grid.querySelector("[data-library-filter]")?.addEventListener("change", () => renderLibrary(libraryRecordsCache));
+    const searchField = grid.querySelector("[data-library-search]");
+    if (searchField && !searchField.dataset.bound) {
+      searchField.dataset.bound = "true";
+      searchField.addEventListener("input", () => renderLibrary(libraryRecordsCache));
+    }
+    const typeFilter = grid.querySelector("[data-library-filter]");
+    if (typeFilter && !typeFilter.dataset.bound) {
+      typeFilter.dataset.bound = "true";
+      typeFilter.addEventListener("change", () => renderLibrary(libraryRecordsCache));
+    }
     grid.querySelectorAll("[data-library-copy]").forEach((b) => b.addEventListener("click", async () => {
       const r = libraryRecordsCache.find((x) => x.id === b.dataset.libraryCopy);
       if (!r) return;
