@@ -316,6 +316,7 @@ async function pollVideo(supabase: any, userId: string, jobId: string) {
 
   const taskStatus = String(task?.status || "PENDING").toUpperCase();
   if (taskStatus === "SUCCEEDED") {
+    let uploadedOutputPath = "";
     try {
     const rawOutput = Array.isArray(task.output) ? task.output[0] : task.output;
     const outputUrl = typeof rawOutput === "string" ? rawOutput : rawOutput?.url;
@@ -335,6 +336,7 @@ async function pollVideo(supabase: any, userId: string, jobId: string) {
     const contentType = responseType === "video/webm" ? "video/webm" : "video/mp4";
     const extension = contentType === "video/webm" ? "webm" : "mp4";
     const outputPath = userId + "/generated/" + jobId + "." + extension;
+    uploadedOutputPath = outputPath;
     const { error: uploadError } = await supabase.storage.from(BUCKET).upload(outputPath, bytes, {
       contentType,
       cacheControl: "3600",
@@ -342,6 +344,7 @@ async function pollVideo(supabase: any, userId: string, jobId: string) {
     });
     if (uploadError) throw new Error("O vídeo foi gerado, mas não pôde ser salvo na Biblioteca.");
 
+    const outputUrl = await signedOutputUrl(supabase, outputPath);
     await updateJob(supabase, userId, jobId, {
       status: "succeeded",
       output_path: outputPath,
@@ -353,10 +356,13 @@ async function pollVideo(supabase: any, userId: string, jobId: string) {
     return reply(200, {
       jobId,
       status: "succeeded",
-      outputUrl: await signedOutputUrl(supabase, outputPath),
+      outputUrl,
       message: "Vídeo gerado e salvo na sua Biblioteca.",
     });
     } catch (error) {
+      if (uploadedOutputPath) {
+        await supabase.storage.from(BUCKET).remove([uploadedOutputPath]).catch(() => undefined);
+      }
       const message = cleanMessage((error as Error)?.message, "Não foi possível salvar o vídeo gerado.");
       await updateJob(supabase, userId, jobId, { status: "failed", error_message: message }).catch(() => undefined);
       return reply(502, { code: "video_output_save_failed", message });
