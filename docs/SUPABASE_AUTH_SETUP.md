@@ -25,6 +25,13 @@ Na branch de preview, os links usam o domínio estável da branch para não depe
 
 Em **Authentication → Providers → Email**, manter o provedor de e-mail habilitado e a confirmação de e-mail ativa. Para uso público em produção, configurar um SMTP próprio e testar a entrega dos e-mails.
 
+## Confirmação de e-mail e proteção do preview
+
+- O cadastro direciona o e-mail de confirmação para `/confirm-email/` no domínio da branch de preview.
+- A página valida a sessão retornada pelo Supabase, confere `email_confirmed_at`, encerra a sessão temporária e exibe confirmação com contagem regressiva de cinco segundos antes de encaminhar ao login.
+- O cliente está em fluxo implicit, adequado a este site estático client-only; o SDK detecta e processa o retorno no fragmento da URL.
+- A proteção SSO da Vercel foi sobrescrita somente para o alias estável da branch de preview, para que o link de e-mail possa abrir a página pública. A configuração global do projeto e a produção não foram alteradas.
+
 ## Fluxos implementados
 
 1. Cadastro com nome, e-mail e senha; envia link de confirmação.
