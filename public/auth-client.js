@@ -28,7 +28,7 @@
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: true,
-      flowType: "pkce"
+      flowType: "implicit"
     }
   });
 
@@ -137,7 +137,7 @@
             password,
             options: {
               data: { full_name: fullName },
-              emailRedirectTo: absoluteRedirect("/workspace/")
+              emailRedirectTo: absoluteRedirect("/confirm-email/")
             }
           });
           if (result.error) throw result.error;
