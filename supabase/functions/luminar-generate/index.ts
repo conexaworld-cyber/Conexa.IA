@@ -337,13 +337,13 @@ async function pollVideo(supabase: any, userId: string, jobId: string) {
     let uploadedOutputPath = "";
     try {
     const rawOutput = Array.isArray(task.output) ? task.output[0] : task.output;
-    const outputUrl = typeof rawOutput === "string" ? rawOutput : rawOutput?.url;
-    if (!outputUrl || typeof outputUrl !== "string" || !outputUrl.startsWith("https://")) {
+    const providerOutputUrl = typeof rawOutput === "string" ? rawOutput : rawOutput?.url;
+    if (!providerOutputUrl || typeof providerOutputUrl !== "string" || !providerOutputUrl.startsWith("https://")) {
       await updateJob(supabase, userId, jobId, { status: "failed", error_message: "O provedor concluiu a tarefa sem retornar um vídeo válido." });
       return reply(502, { code: "invalid_provider_output", message: "O provedor não retornou um vídeo válido." });
     }
 
-    const videoResponse = await fetch(outputUrl);
+    const videoResponse = await fetch(providerOutputUrl);
     if (!videoResponse.ok) throw new Error("Não foi possível baixar o resultado do provedor.");
     const contentLength = Number(videoResponse.headers.get("content-length") || 0);
     if (contentLength > 50 * 1024 * 1024) throw new Error("O vídeo retornado ultrapassa o limite de 50 MB.");
