@@ -15,7 +15,7 @@ A API de vídeo Sora foi descontinuada em 24 de setembro de 2026 e não é utili
 
 A tabela `creative_generation_jobs` registra provedor, modelo, status, erro e caminho do arquivo final. As mídias geradas são guardadas no bucket privado `luminar-creative-assets` em uma pasta identificada pelo usuário.
 
-A interface libera o botão de gerar somente depois que o prompt for salvo na Biblioteca. Para vídeo, é necessário salvar também uma imagem de referência do produto. O processamento do Runway é consultado manualmente, respeitando intervalo mínimo de cinco segundos.
+A interface libera o botão de gerar somente depois que o prompt for salvo na Biblioteca. Para vídeo, é necessário salvar também uma imagem de referência do produto. O processamento do Runway é consultado manualmente, respeitando intervalo mínimo de cinco segundos. A função limita o início a cinco gerações por usuário a cada dez minutos para reduzir abuso e custos inesperados.
 
 ## Segredos necessários
 
