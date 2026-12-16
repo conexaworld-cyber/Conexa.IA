@@ -192,9 +192,18 @@
       <div class="panel-header"><p class="panel-kicker">Prévia do vídeo</p><span class="panel-index">02 / 03</span></div>
       <div class="visual-panel-inner">
         <div class="video-frame">
-          <img class="visual-preview" alt="Imagem do produto enviada como referência para vídeo"><div class="video-frame-inner"><span class="video-play" aria-hidden="true">▶</span><strong>Seu vídeo aparecerá aqui</strong><small>Formato vertical 9:16</small></div>
+          <img class="visual-preview" alt="Imagem do produto enviada como referência para vídeo"><video class="generated-video-preview" controls preload="metadata" playsinline></video><div class="video-frame-inner"><span class="video-play" aria-hidden="true">▶</span><strong>Seu vídeo aparecerá aqui</strong><small>Formato vertical 9:16</small></div>
         </div>
-        <p class="mini-note">A geração e a reprodução estarão disponíveis após a conexão do provedor.</p>
+        <p class="mini-note">A geração automática ainda depende da conexão do provedor.</p>
+        <div class="field video-upload-field">
+          <span class="field-label">Anexar vídeo pronto (opcional)</span>
+          <label class="upload-box" for="video-file-upload">
+            ${iconUpload}
+            <strong>Adicionar vídeo MP4 ou WebM</strong>
+            <span>Até 50 MB · arquivo salvo na sua Biblioteca</span>
+            <input id="video-file-upload" type="file" accept="video/mp4,video/webm" data-video-upload>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -245,7 +254,7 @@
 
   function setView(view) {
     const screen = screens[view] || screens.overview;
-    grid.querySelectorAll("img[data-object-url]").forEach((image) => URL.revokeObjectURL(image.dataset.objectUrl));
+    grid.querySelectorAll("img[data-object-url], video[data-object-url]").forEach((image) => URL.revokeObjectURL(image.dataset.objectUrl));
     grid.innerHTML = screen.content;
     if (title) title.textContent = screen.title;
     document.title = screen.title + " — Luminar";
@@ -419,6 +428,12 @@
         const uploadLabel = input.closest("label");
         const uploadTitle = uploadLabel?.querySelector("strong");
         if (uploadTitle) uploadTitle.textContent = file.name;
+        const videoInput = grid.querySelector("[data-video-upload]");
+        if (videoInput?.files?.length) videoInput.value = "";
+        const videoPreview = grid.querySelector(".generated-video-preview");
+        if (videoPreview?.dataset.objectUrl) URL.revokeObjectURL(videoPreview.dataset.objectUrl);
+        if (videoPreview) { videoPreview.removeAttribute("src"); delete videoPreview.dataset.objectUrl; }
+        grid.querySelector(".video-frame")?.classList.remove("has-video-preview");
         const stage = grid.querySelector(".visual-panel");
         const preview = stage?.querySelector(".visual-preview");
         if (!stage || !preview) return;
@@ -427,6 +442,39 @@
         preview.src = objectUrl;
         preview.dataset.objectUrl = objectUrl;
         stage.classList.add("has-preview");
+      });
+    });
+
+    grid.querySelectorAll("[data-video-upload]").forEach((input) => {
+      input.addEventListener("change", () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        if (!["video/mp4", "video/webm"].includes(file.type)) {
+          input.value = "";
+          window.alert("Envie um vídeo MP4 ou WebM.");
+          return;
+        }
+        if (file.size > 50 * 1024 * 1024) {
+          input.value = "";
+          window.alert("O vídeo deve ter até 50 MB.");
+          return;
+        }
+        const imageInput = grid.querySelector("[data-image-upload]");
+        if (imageInput?.files?.length) imageInput.value = "";
+        const imagePreview = grid.querySelector(".visual-preview");
+        if (imagePreview?.dataset.objectUrl) URL.revokeObjectURL(imagePreview.dataset.objectUrl);
+        if (imagePreview) { imagePreview.removeAttribute("src"); delete imagePreview.dataset.objectUrl; }
+        grid.querySelector(".visual-panel")?.classList.remove("has-preview");
+        const frame = grid.querySelector(".video-frame");
+        const preview = frame?.querySelector(".generated-video-preview");
+        if (!frame || !preview) return;
+        if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+        const objectUrl = URL.createObjectURL(file);
+        preview.src = objectUrl;
+        preview.dataset.objectUrl = objectUrl;
+        frame.classList.add("has-video-preview");
+        const uploadTitle = input.closest("label")?.querySelector("strong");
+        if (uploadTitle) uploadTitle.textContent = file.name;
       });
     });
 
@@ -494,19 +542,23 @@
         const originalLabel = button.textContent;
         button.textContent = "Salvando...";
         const record = { id: "cr-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8), kind, style: styleField?.selectedOptions?.[0]?.textContent || "", brief: String(briefField?.value || "").trim(), prompt: output.value, createdAt: Date.now() };
-        const file = grid.querySelector("[data-image-upload]")?.files?.[0] || null;
+        const videoFile = kind === "video" ? (grid.querySelector("[data-video-upload]")?.files?.[0] || null) : null;
+        const imageFile = grid.querySelector("[data-image-upload]")?.files?.[0] || null;
+        const file = videoFile || imageFile;
         let uploadedPath = "";
         try {
-          if (file && (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 15 * 1024 * 1024)) {
-            throw new Error("Imagem inválida ou acima de 15 MB.");
-          }
+          const isImage = Boolean(file && /^image\/(png|jpeg|webp)$/.test(file.type));
+          const isVideo = Boolean(file && ["video/mp4", "video/webm"].includes(file.type));
+          if (file && !isImage && !isVideo) throw new Error("Tipo de mídia não permitido.");
+          if (isImage && file.size > 15 * 1024 * 1024) throw new Error("Imagem acima de 15 MB.");
+          if (isVideo && file.size > 50 * 1024 * 1024) throw new Error("Vídeo acima de 50 MB.");
           const client = window.LuminarAuth && window.LuminarAuth.client;
           if (!client) throw new Error("Conexão com a conta indisponível.");
           const { data: userData, error: userError } = await client.auth.getUser();
           if (userError || !userData.user) throw userError || new Error("Sessão não encontrada.");
           let media = {};
           if (file) {
-            const extension = ({ "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" })[file.type];
+            const extension = ({ "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "video/mp4": "mp4", "video/webm": "webm" })[file.type];
             const randomName = window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,10);
             uploadedPath = userData.user.id + "/" + randomName + "." + extension;
             const { error: uploadError } = await client.storage.from("luminar-creative-assets").upload(uploadedPath, file, {
@@ -527,7 +579,7 @@
           });
           if (insertError) throw insertError;
           if (feedback) feedback.textContent = file
-            ? "Prompt e imagem de referência salvos na sua conta Luminar."
+            ? (isVideo ? "Roteiro e vídeo anexado salvos na sua Biblioteca." : "Prompt e imagem de referência salvos na sua Biblioteca.")
             : "Prompt salvo na sua conta Luminar. Você poderá acessar em outros dispositivos.";
         } catch (error) {
           if (uploadedPath) {
