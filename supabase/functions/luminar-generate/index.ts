@@ -316,6 +316,7 @@ async function pollVideo(supabase: any, userId: string, jobId: string) {
 
   const taskStatus = String(task?.status || "PENDING").toUpperCase();
   if (taskStatus === "SUCCEEDED") {
+    try {
     const rawOutput = Array.isArray(task.output) ? task.output[0] : task.output;
     const outputUrl = typeof rawOutput === "string" ? rawOutput : rawOutput?.url;
     if (!outputUrl || typeof outputUrl !== "string" || !outputUrl.startsWith("https://")) {
@@ -355,6 +356,11 @@ async function pollVideo(supabase: any, userId: string, jobId: string) {
       outputUrl: await signedOutputUrl(supabase, outputPath),
       message: "Vídeo gerado e salvo na sua Biblioteca.",
     });
+    } catch (error) {
+      const message = cleanMessage((error as Error)?.message, "Não foi possível salvar o vídeo gerado.");
+      await updateJob(supabase, userId, jobId, { status: "failed", error_message: message }).catch(() => undefined);
+      return reply(502, { code: "video_output_save_failed", message });
+    }
   }
 
   if (taskStatus === "FAILED" || taskStatus === "CANCELED") {
